@@ -36,6 +36,7 @@ type EffectRow = {
 };
 
 type SelectionSource = "search" | "type" | null;
+type Perspective = "defense" | "offense";
 
 const TYPES: Array<{ key: TypeKey; label: string }> = [
   { key: "normal", label: "普通" },
@@ -89,6 +90,13 @@ const EFFECT_ROWS: EffectRow[] = [
   { title: "有效选择", note: "2×伤害", multiplier: 2, className: "effective" },
   { title: "普通效果", note: "1×伤害", multiplier: 1, className: "normal" },
   { title: "不推荐", note: "½×或¼×", multiplier: 0.5, className: "poor" },
+  { title: "完全无效", note: "0×伤害", multiplier: 0, className: "immune" },
+];
+
+const OFFENSE_EFFECT_ROWS: EffectRow[] = [
+  { title: "效果绝佳", note: "2×伤害", multiplier: 2, className: "effective" },
+  { title: "普通效果", note: "1×伤害", multiplier: 1, className: "normal" },
+  { title: "效果不佳", note: "½×伤害", multiplier: 0.5, className: "poor" },
   { title: "完全无效", note: "0×伤害", multiplier: 0, className: "immune" },
 ];
 
@@ -183,6 +191,8 @@ function TypeBadge({ type, compact = false }: { type: TypeKey; compact?: boolean
 }
 
 export default function Prototype() {
+  const [perspective, setPerspective] = useState<Perspective>("defense");
+  const [selectedAttackType, setSelectedAttackType] = useState<TypeKey>("fire");
   const [pokemon, setPokemon] = useState<Pokemon[]>([]);
   const [query, setQuery] = useState("喷火龙");
   const [focused, setFocused] = useState(false);
@@ -230,7 +240,7 @@ export default function Prototype() {
       .slice(0, 30);
   }, [query, searchIndex]);
 
-  const results = useMemo(
+  const defenseResults = useMemo(
     () =>
       TYPES.map((type, order) => ({
         ...type,
@@ -238,6 +248,15 @@ export default function Prototype() {
         multiplier: damageMultiplier(type.key, selectedTypes),
       })),
     [selectedTypes],
+  );
+
+  const offenseResults = useMemo(
+    () => TYPES.map((type, order) => ({
+        ...type,
+        order,
+        multiplier: damageMultiplier(selectedAttackType, [type.key]),
+      })),
+    [selectedAttackType],
   );
 
   const pokemonByPinyin = useMemo(
@@ -254,8 +273,10 @@ export default function Prototype() {
     return pokemonByPinyin.filter((item) => selectedTypes.every((type) => item.types.includes(type)));
   }, [pokemonByPinyin, selectedPokemon, selectedTypes, selectionSource]);
 
-  const opponentName = selectedPokemon?.display ??
-    (selectionSource === "search" && query.trim() ? query.trim() : "自定义对手");
+  const activePokemonName = selectedPokemon?.display ??
+    (selectionSource === "search" && query.trim()
+      ? query.trim()
+      : perspective === "defense" ? "自定义对手" : "自定义我方");
 
   const choosePokemon = (item: Pokemon) => {
     setSelectedPokemon(item);
@@ -266,6 +287,11 @@ export default function Prototype() {
   };
 
   const toggleType = (type: TypeKey) => {
+    if (perspective === "offense") {
+      setSelectedAttackType(type);
+      return;
+    }
+
     setFocused(false);
     setSelectedPokemon(null);
     setSelectionSource(null);
@@ -288,86 +314,120 @@ export default function Prototype() {
           <span className="generation-tag">18属性</span>
         </header>
 
-        <section className="search-section" aria-labelledby="search-title">
-          <div className="section-heading">
-            <div>
-              <h2 id="search-title">对手是谁？</h2>
-              <p>支持中文、拼音、首字母和常见昵称</p>
-            </div>
-          </div>
+        <section className="perspective-switch" aria-label="选择查询视角">
+          <button
+            type="button"
+            className={perspective === "defense" ? "is-active" : ""}
+            aria-pressed={perspective === "defense"}
+            onClick={() => setPerspective("defense")}
+          >
+            <strong>对手是谁</strong>
+            <span>看什么属性克制它</span>
+          </button>
+          <button
+            type="button"
+            className={perspective === "offense" ? "is-active" : ""}
+            aria-pressed={perspective === "offense"}
+            onClick={() => setPerspective("offense")}
+          >
+            <strong>我方是谁</strong>
+            <span>看它能克制什么属性</span>
+          </button>
+        </section>
 
-          <div className="search-box-wrap">
-            <span className="search-icon" aria-hidden="true" />
-            <input
-              className="pokemon-search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setSelectedPokemon(null);
-                setSelectionSource(null);
-              }}
-              onFocus={(event) => {
-                setFocused(true);
-                event.currentTarget.select();
-              }}
-              onBlur={() => {
-                window.setTimeout(() => {
-                  setFocused(false);
-                }, 120);
-              }}
-              placeholder="如：耿鬼 / genggui / gg"
-              autoComplete="off"
-              aria-label="搜索宝可梦名称"
-              data-testid="pokemon-search"
-            />
-            {query && (
-              <button
-                className="clear-search"
-                type="button"
-                aria-label="清空搜索"
-                onClick={() => {
-                  setQuery("");
+        {perspective === "defense" ? (
+          <section className="search-section" aria-labelledby="search-title">
+            <div className="section-heading">
+              <div>
+                <h2 id="search-title">对手是谁？</h2>
+                <p>支持中文、拼音、首字母和常见昵称</p>
+              </div>
+            </div>
+
+            <div className="search-box-wrap">
+              <span className="search-icon" aria-hidden="true" />
+              <input
+                className="pokemon-search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
                   setSelectedPokemon(null);
                   setSelectionSource(null);
                 }}
-              >
-                ×
-              </button>
-            )}
+                onFocus={(event) => {
+                  setFocused(true);
+                  event.currentTarget.select();
+                }}
+                onBlur={() => {
+                  window.setTimeout(() => {
+                    setFocused(false);
+                  }, 120);
+                }}
+                placeholder="如：耿鬼 / genggui / gg"
+                autoComplete="off"
+                aria-label="搜索宝可梦名称"
+                data-testid="pokemon-search"
+              />
+              {query && (
+                <button
+                  className="clear-search"
+                  type="button"
+                  aria-label="清空搜索"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedPokemon(null);
+                    setSelectionSource(null);
+                  }}
+                >
+                  ×
+                </button>
+              )}
 
-            {focused && query.trim() && (
-              <div className="suggestion-panel" role="listbox" aria-label="宝可梦联想结果">
-                {suggestions.length > 0 ? (
-                  suggestions.map(({ item }) => (
-                    <button
-                      type="button"
-                      className="suggestion-item"
-                      key={`${item.id}-${item.key}`}
-                      role="option"
-                      onPointerDown={(event) => event.preventDefault()}
-                      onClick={() => choosePokemon(item)}
-                    >
-                      <span className="suggestion-name">{item.display}</span>
-                      <span className="suggestion-types">
-                        {item.types.map((type) => (
-                          <TypeBadge key={type} type={type} compact />
-                        ))}
-                      </span>
-                    </button>
-                  ))
-                ) : (
-                  <p className="no-suggestion">没有匹配结果，可直接选择属性</p>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
+              {focused && query.trim() && (
+                <div className="suggestion-panel" role="listbox" aria-label="宝可梦联想结果">
+                  {suggestions.length > 0 ? (
+                    suggestions.map(({ item }) => (
+                      <button
+                        type="button"
+                        className="suggestion-item"
+                        key={`${item.id}-${item.key}`}
+                        role="option"
+                        onPointerDown={(event) => event.preventDefault()}
+                        onClick={() => choosePokemon(item)}
+                      >
+                        <span className="suggestion-name">{item.display}</span>
+                        <span className="suggestion-types">
+                          {item.types.map((type) => (
+                            <TypeBadge key={type} type={type} compact />
+                          ))}
+                        </span>
+                      </button>
+                    ))
+                  ) : (
+                    <p className="no-suggestion">没有匹配结果，可直接选择属性</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </section>
+        ) : (
+          <section className="section-heading offense-heading" aria-labelledby="move-type-title">
+            <div>
+              <h2 id="move-type-title">招式是什么属性？</h2>
+              <p>单选一个招式属性，查看它能克制哪些属性</p>
+            </div>
+          </section>
+        )}
 
-        <div className="or-divider"><span>或者直接选 1–2 个属性</span></div>
+        <div className="or-divider">
+          <span>{perspective === "defense" ? "或者直接选 1–2 个属性" : "选择 1 个招式属性"}</span>
+        </div>
 
-        <section className="type-picker" aria-label="选择对手属性">
+        <section className="type-picker" aria-label={perspective === "defense" ? "选择对手属性" : "选择招式属性"}>
           {TYPES.map((type) => {
-            const selected = selectedTypes.includes(type.key);
+            const selected = perspective === "defense"
+              ? selectedTypes.includes(type.key)
+              : selectedAttackType === type.key;
             return (
               <button
                 key={type.key}
@@ -383,85 +443,121 @@ export default function Prototype() {
           })}
         </section>
 
-        <section className="target-summary" aria-live="polite" data-testid="target-summary">
-          <div className="target-overview">
-            <div className="target-identity">
-              <p className="summary-label">当前对手</p>
-              <div className="target-name-row">
-                <strong>{opponentName}</strong>
-                {selectedPokemon && (
-                  <img
-                    className="opponent-sprite"
-                    src={pokemonSprite(selectedPokemon)}
-                    alt={`${selectedPokemon.display}像素图`}
-                    onError={(event) => { event.currentTarget.hidden = true; }}
-                  />
-                )}
+        {perspective === "defense" ? (
+          <section className="target-summary" aria-live="polite" data-testid="target-summary">
+            <div className="target-overview">
+              <div className="target-identity">
+                <p className="summary-label">当前对手</p>
+                <div className="target-name-row">
+                  <strong>{activePokemonName}</strong>
+                  {selectedPokemon && (
+                    <img
+                      className="pokemon-sprite"
+                      src={pokemonSprite(selectedPokemon)}
+                      alt={`${selectedPokemon.display}像素图`}
+                      onError={(event) => { event.currentTarget.hidden = true; }}
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="summary-types">
+                {selectedTypes.map((type) => <TypeBadge key={type} type={type} />)}
               </div>
             </div>
-            <div className="summary-types">
-              {selectedTypes.map((type) => <TypeBadge key={type} type={type} />)}
+            <label className="opponent-picker">
+              <span>{selectionSource === "search" ? (selectedPokemon ? "已由顶部搜索锁定" : "正在加载顶部搜索结果") : `选择符合属性的宝可梦（${matchingPokemon.length}）`}</span>
+              <select
+                value={selectedPokemon ? pokemonValue(selectedPokemon) : ""}
+                disabled={selectionSource === "search" && !selectedPokemon}
+                onChange={(event) => {
+                  const item = matchingPokemon.find((candidate) => pokemonValue(candidate) === event.target.value) ?? null;
+                  setSelectedPokemon(item);
+                  setSelectionSource(item ? "type" : null);
+                }}
+                aria-label="选择符合当前属性的对手宝可梦"
+                data-testid="opponent-picker"
+              >
+                {!selectedPokemon && <option value="">{selectionSource === "search" ? "正在加载…" : "请选择宝可梦"}</option>}
+                {matchingPokemon.map((item) => (
+                  <option key={pokemonValue(item)} value={pokemonValue(item)}>{item.display}</option>
+                ))}
+              </select>
+            </label>
+          </section>
+        ) : (
+          <section className="target-summary move-summary" aria-live="polite" data-testid="target-summary">
+            <div className="target-overview">
+              <div className="target-identity">
+                <p className="summary-label">当前招式属性</p>
+                <div className="target-name-row">
+                  <strong>{TYPE_BY_KEY[selectedAttackType].label}属性招式</strong>
+                </div>
+              </div>
+              <div className="summary-types">
+                <TypeBadge type={selectedAttackType} />
+              </div>
             </div>
-          </div>
-          <label className="opponent-picker">
-            <span>{selectionSource === "search" ? (selectedPokemon ? "已由顶部搜索锁定" : "正在加载顶部搜索结果") : `选择符合属性的宝可梦（${matchingPokemon.length}）`}</span>
-            <select
-              value={selectedPokemon ? pokemonValue(selectedPokemon) : ""}
-              disabled={selectionSource === "search" && !selectedPokemon}
-              onChange={(event) => {
-                const item = matchingPokemon.find((candidate) => pokemonValue(candidate) === event.target.value) ?? null;
-                setSelectedPokemon(item);
-                setSelectionSource(item ? "type" : null);
-              }}
-              aria-label="选择符合当前属性的宝可梦"
-              data-testid="opponent-picker"
-            >
-              {!selectedPokemon && <option value="">{selectionSource === "search" ? "正在加载…" : "请选择宝可梦"}</option>}
-              {matchingPokemon.map((item) => (
-                <option key={pokemonValue(item)} value={pokemonValue(item)}>{item.display}</option>
-              ))}
-            </select>
-          </label>
-        </section>
+          </section>
+        )}
 
         <section className="effect-card" aria-label="克制结果" data-testid="effect-results">
           <div className="result-title-row">
             <div>
-              <p className="eyebrow">推荐攻击属性</p>
-              <h2>克制结果</h2>
+              <p className="eyebrow">{perspective === "defense" ? "推荐攻击属性" : "招式攻击效果"}</p>
+              <h2>{perspective === "defense" ? "防守方克制结果" : `${TYPE_BY_KEY[selectedAttackType].label}属性招式克制结果`}</h2>
             </div>
-            <span>按伤害倍率</span>
+            <span>{perspective === "defense" ? "攻击属性 → 当前属性" : "招式属性 → 防守属性"}</span>
           </div>
 
-          {EFFECT_ROWS.map((row) => {
-            const members = results.filter((item) =>
+          {perspective === "defense" ? EFFECT_ROWS.map((row) => {
+            const members = defenseResults.filter((item) =>
               row.multiplier === 0.5
                 ? item.multiplier === 0.5 || item.multiplier === 0.25
                 : item.multiplier === row.multiplier,
             );
 
-            return (
-              <div className={`effect-row ${row.className}`} key={row.title}>
-                <div className="effect-label">
-                  <strong>{row.title}</strong>
-                  <span>{row.note}</span>
-                </div>
-                <div className="effect-types">
-                  {members.length ? members.map((item) => (
-                    <span className="result-chip" key={item.key}>
-                      <img src={typeIcon(item.key)} alt="" draggable={false} />
-                      <span>{item.label}</span>
-                      <b>{formatMultiplier(item.multiplier)}</b>
-                    </span>
-                  )) : <span className="empty-row">—</span>}
-                </div>
-              </div>
-            );
-          })}
+            return <EffectResultRow key={row.title} row={row} members={members} />;
+          }) : OFFENSE_EFFECT_ROWS.map((row) => (
+            <EffectResultRow
+              key={row.title}
+              row={row}
+              members={offenseResults.filter((item) => item.multiplier === row.multiplier)}
+            />
+          ))}
         </section>
 
-        <p className="helper-note">双属性倍率会相乘：两个弱点叠加为 4×，弱点与抗性抵消为 1×。</p>
+        <p className="helper-note">
+          {perspective === "defense"
+            ? "双属性倍率会相乘：两个弱点叠加为 4×，弱点与抗性抵消为 1×。"
+            : "属性相克由招式属性决定：效果绝佳为 2×，效果不佳为 ½×，无效为 0×。"}
+        </p>
       </main>
+    </div>
+  );
+}
+
+function EffectResultRow({
+  row,
+  members,
+}: {
+  row: EffectRow;
+  members: Array<{ key: TypeKey; label: string; multiplier: number }>;
+}) {
+  return (
+    <div className={`effect-row ${row.className}`}>
+      <div className="effect-label">
+        <strong>{row.title}</strong>
+        <span>{row.note}</span>
+      </div>
+      <div className="effect-types">
+        {members.length ? members.map((item) => (
+          <span className="result-chip" key={item.key}>
+            <img src={typeIcon(item.key)} alt="" draggable={false} />
+            <span>{item.label}</span>
+            <b>{formatMultiplier(item.multiplier)}</b>
+          </span>
+        )) : <span className="empty-row">—</span>}
+      </div>
     </div>
   );
 }

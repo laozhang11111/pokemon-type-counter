@@ -19,7 +19,7 @@ async function drag(page: Page, locator: Locator, deltaX: number, deltaY: number
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/tests/runtime-fixture.html");
+  await page.goto("/pokemon-counter/tests/runtime-fixture.html");
 });
 
 test("horizontal intent stays in Carousel and cannot create parent momentum", async ({ page }) => {
@@ -98,7 +98,7 @@ test("BottomSheet remains mounted while its default exit animation plays", async
 });
 
 test("keyboard and its attached footer dismiss on the same transition", async ({ page }) => {
-  await page.goto("/tests/runtime-fixture.html?fixture=keyboard");
+  await page.goto("/pokemon-counter/tests/runtime-fixture.html?fixture=keyboard");
   const input = page.getByLabel("Message");
   const footer = page.getByTestId("flow-fixed-footer");
   const keyboard = page.getByTestId("keyboard-dock");
@@ -127,7 +127,7 @@ test("keyboard and its attached footer dismiss on the same transition", async ({
 });
 
 test("switching to Pixel keeps the composer above Android navigation", async ({ page }) => {
-  await page.goto("/tests/runtime-fixture.html?fixture=keyboard");
+  await page.goto("/pokemon-counter/tests/runtime-fixture.html?fixture=keyboard");
   const input = page.getByLabel("Message");
   await input.evaluate((element: HTMLInputElement) => {
     element.value = "Draft message";
@@ -146,12 +146,12 @@ test("switching to Pixel keeps the composer above Android navigation", async ({ 
   await expect(screen).toHaveAttribute("data-device", "pixel-10");
   await expect(page.locator(".phone-bezel")).toHaveAttribute(
     "src",
-    "/assets/android/Pixel10.png",
+    "/pokemon-counter/assets/android/Pixel10.png",
   );
   await expect(statusIndicators).toHaveAttribute("data-platform", "android");
   await expect(statusIndicators).toHaveAttribute(
     "src",
-    "/assets/status/status-icons.svg",
+    "/pokemon-counter/assets/status/status-icons.svg",
   );
   await expect(navigation).toBeVisible();
   await expect(page.getByTestId("home-indicator")).toHaveCount(0);
@@ -214,7 +214,7 @@ test("switching to Pixel keeps the composer above Android navigation", async ({ 
 });
 
 test("FlowStack pushes and pops screens while dismissing the keyboard", async ({ page }) => {
-  await page.goto("/tests/runtime-fixture.html?fixture=flow");
+  await page.goto("/pokemon-counter/tests/runtime-fixture.html?fixture=flow");
   await page.getByLabel("Flow message").click();
   await expect(page.getByTestId("keyboard-dock")).toHaveAttribute("data-visible", "true");
 

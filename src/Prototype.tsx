@@ -35,6 +35,8 @@ type EffectRow = {
   className: string;
 };
 
+type SelectionSource = "search" | "type" | null;
+
 const TYPES: Array<{ key: TypeKey; label: string }> = [
   { key: "normal", label: "普通" },
   { key: "fire", label: "火" },
@@ -123,6 +125,13 @@ function pinyinTerms(value: string) {
   return [syllables.join(""), syllables.map((item) => item[0]).join(""), ...syllables].filter(Boolean);
 }
 
+function pinyinSortKey(value: string) {
+  return pinyin(value, { toneType: "none", type: "array" })
+    .map((item) => normalizeSearchText(item))
+    .filter(Boolean)
+    .join("");
+}
+
 function searchTerms(item: Pokemon) {
   const aliases = Object.entries(SEARCH_ALIASES)
     .filter(([name]) => item.display === name || item.display.startsWith(`${name}（`))
@@ -138,6 +147,14 @@ function searchTerms(item: Pokemon) {
 
 function typeIcon(type: TypeKey) {
   return `${import.meta.env.BASE_URL}assets/types/${type}.svg`;
+}
+
+function pokemonSprite(item: Pokemon) {
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${item.id}.png`;
+}
+
+function pokemonValue(item: Pokemon) {
+  return `${item.id}:${item.key}`;
 }
 
 function damageMultiplier(attack: TypeKey, defenders: TypeKey[]) {
@@ -170,6 +187,7 @@ export default function Prototype() {
   const [query, setQuery] = useState("喷火龙");
   const [focused, setFocused] = useState(false);
   const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
+  const [selectionSource, setSelectionSource] = useState<SelectionSource>("search");
   const [selectedTypes, setSelectedTypes] = useState<TypeKey[]>(["fire", "flying"]);
 
   useEffect(() => {
@@ -222,16 +240,32 @@ export default function Prototype() {
     [selectedTypes],
   );
 
+  const pokemonByPinyin = useMemo(
+    () => [...pokemon].sort((left, right) =>
+      pinyinSortKey(left.display).localeCompare(pinyinSortKey(right.display), "en") ||
+      left.display.localeCompare(right.display, "zh-CN") ||
+      left.id - right.id,
+    ),
+    [pokemon],
+  );
+
+  const matchingPokemon = useMemo(() => {
+    if (selectionSource === "search" && selectedPokemon) return [selectedPokemon];
+    return pokemonByPinyin.filter((item) => selectedTypes.every((type) => item.types.includes(type)));
+  }, [pokemonByPinyin, selectedPokemon, selectedTypes, selectionSource]);
+
   const choosePokemon = (item: Pokemon) => {
     setSelectedPokemon(item);
     setSelectedTypes(item.types.slice(0, 2));
     setQuery(item.display);
     setFocused(false);
+    setSelectionSource("search");
   };
 
   const toggleType = (type: TypeKey) => {
     setFocused(false);
     setSelectedPokemon(null);
+    setSelectionSource(null);
     setQuery("");
     setSelectedTypes((current) => {
       if (current.includes(type)) return current.length === 1 ? current : current.filter((item) => item !== type);
@@ -267,6 +301,7 @@ export default function Prototype() {
               onChange={(event) => {
                 setQuery(event.target.value);
                 setSelectedPokemon(null);
+                setSelectionSource(null);
               }}
               onFocus={(event) => {
                 setFocused(true);
@@ -290,6 +325,7 @@ export default function Prototype() {
                 onClick={() => {
                   setQuery("");
                   setSelectedPokemon(null);
+                  setSelectionSource(null);
                 }}
               >
                 ×
@@ -345,13 +381,43 @@ export default function Prototype() {
         </section>
 
         <section className="target-summary" aria-live="polite" data-testid="target-summary">
-          <div>
-            <p className="summary-label">当前对手</p>
-            <strong>{selectedPokemon?.display ?? "自定义属性"}</strong>
+          <div className="target-overview">
+            <div className="target-identity">
+              <p className="summary-label">当前对手</p>
+              <div className="target-name-row">
+                <strong>{selectedPokemon?.display ?? "自定义对手"}</strong>
+                {selectedPokemon && (
+                  <img
+                    className="opponent-sprite"
+                    src={pokemonSprite(selectedPokemon)}
+                    alt={`${selectedPokemon.display}像素图`}
+                    onError={(event) => { event.currentTarget.hidden = true; }}
+                  />
+                )}
+              </div>
+            </div>
+            <div className="summary-types">
+              {selectedTypes.map((type) => <TypeBadge key={type} type={type} />)}
+            </div>
           </div>
-          <div className="summary-types">
-            {selectedTypes.map((type) => <TypeBadge key={type} type={type} />)}
-          </div>
+          <label className="opponent-picker">
+            <span>{selectionSource === "search" ? "已由顶部搜索锁定" : `选择符合属性的宝可梦（${matchingPokemon.length}）`}</span>
+            <select
+              value={selectedPokemon ? pokemonValue(selectedPokemon) : ""}
+              onChange={(event) => {
+                const item = matchingPokemon.find((candidate) => pokemonValue(candidate) === event.target.value) ?? null;
+                setSelectedPokemon(item);
+                setSelectionSource(item ? "type" : null);
+              }}
+              aria-label="选择符合当前属性的宝可梦"
+              data-testid="opponent-picker"
+            >
+              {!selectedPokemon && <option value="">请选择宝可梦</option>}
+              {matchingPokemon.map((item) => (
+                <option key={pokemonValue(item)} value={pokemonValue(item)}>{item.display}</option>
+              ))}
+            </select>
+          </label>
         </section>
 
         <section className="effect-card" aria-label="克制结果" data-testid="effect-results">

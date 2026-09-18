@@ -17,7 +17,7 @@ The supplied image is used as a visual reference for the result component: five 
 - Typography: passed. Chinese labels remain legible at mobile size and multipliers stay visually attached to their types.
 - Icon treatment: passed. Official type pictograms are small and slightly muted so text remains primary.
 - Responsive behavior: passed. Content uses the browser viewport directly, stays centered on desktop, and has no horizontal overflow on mobile.
-- Interaction: passed. Chinese, full-Pinyin, initials, Pinyin-syllable and nickname autocomplete, suggestion selection, manual one-to-two-type selection, and result recalculation were verified.
+- Interaction: passed. Chinese, full-Pinyin, initials, Pinyin-syllable and nickname autocomplete, suggestion selection, manual one-to-two-type selection, Pinyin-sorted matching-Pokémon selection, pixel-sprite display, and result recalculation were verified.
 - Runtime: passed. No console errors; only Vite and React development messages were present.
 
 final result: passed

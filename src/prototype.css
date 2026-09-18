@@ -40,7 +40,6 @@ body {
 
 .app-header,
 .section-heading,
-.target-summary,
 .result-title-row {
   display: flex;
   align-items: center;
@@ -327,14 +326,34 @@ h2 {
 }
 
 .target-summary {
-  min-height: 66px;
+  display: grid;
+  gap: 13px;
+  min-height: 112px;
   margin: 20px 0 12px;
-  padding: 11px 13px;
+  padding: 13px;
   border: 1px solid #252521;
   border-radius: 16px;
   background: var(--accent-dark);
   color: #fff;
   box-shadow: 0 8px 22px rgba(20, 20, 18, 0.12);
+}
+
+.target-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+}
+
+.target-identity {
+  min-width: 0;
+}
+
+.target-name-row {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
 }
 
 .target-summary .summary-label {
@@ -343,17 +362,59 @@ h2 {
 
 .target-summary strong {
   display: block;
-  max-width: 160px;
+  max-width: 260px;
   overflow: hidden;
   font-size: 18px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.opponent-sprite {
+  width: 58px;
+  height: 58px;
+  margin: -9px 0 -9px 8px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
 .target-summary .type-badge {
   border-color: rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.11);
   color: #fff;
+}
+
+.opponent-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.opponent-picker > span {
+  color: #e4c96e;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.opponent-picker select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 34px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #1d1d1b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.opponent-picker select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(232, 185, 38, 0.42);
 }
 
 .effect-card {
@@ -498,6 +559,19 @@ button {
   .effect-row {
     grid-template-columns: 78px 1fr;
     gap: 10px;
+  }
+
+  .target-overview {
+    align-items: flex-start;
+  }
+
+  .target-summary strong {
+    max-width: 150px;
+  }
+
+  .opponent-picker {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 
   .result-chip {

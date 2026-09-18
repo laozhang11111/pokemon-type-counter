@@ -5,6 +5,8 @@
 - This project is now a direct responsive website. Do not restore `PhoneFrame`, the device picker, the status bar, the home indicator, or the simulated keyboard unless the user explicitly reverses this decision.
 - Keep the query interface directly usable at the page root on both mobile and desktop widths.
 - Name search supports Chinese names, full Pinyin, Pinyin initials, English keys, Pinyin syllable matches, and a maintained common-nickname map.
+- Manual type selection exposes a Pokémon selector containing every matching Pokémon sorted by full Pinyin. A Pokémon chosen from the top search locks this selector to that one choice.
+- Show the selected opponent's transparent pixel sprite beside its name. Keep a missing-sprite fallback so the text interface remains usable.
 
 ## Prototype Instructions
 

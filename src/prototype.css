@@ -417,6 +417,12 @@ h2 {
   box-shadow: 0 0 0 3px rgba(232, 185, 38, 0.42);
 }
 
+.opponent-picker select:disabled {
+  color: #77746d;
+  background: #eeeeda;
+  cursor: wait;
+}
+
 .effect-card {
   overflow: hidden;
   border: 1px solid #c9c8c2;

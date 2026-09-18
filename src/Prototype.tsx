@@ -254,6 +254,9 @@ export default function Prototype() {
     return pokemonByPinyin.filter((item) => selectedTypes.every((type) => item.types.includes(type)));
   }, [pokemonByPinyin, selectedPokemon, selectedTypes, selectionSource]);
 
+  const opponentName = selectedPokemon?.display ??
+    (selectionSource === "search" && query.trim() ? query.trim() : "自定义对手");
+
   const choosePokemon = (item: Pokemon) => {
     setSelectedPokemon(item);
     setSelectedTypes(item.types.slice(0, 2));
@@ -385,7 +388,7 @@ export default function Prototype() {
             <div className="target-identity">
               <p className="summary-label">当前对手</p>
               <div className="target-name-row">
-                <strong>{selectedPokemon?.display ?? "自定义对手"}</strong>
+                <strong>{opponentName}</strong>
                 {selectedPokemon && (
                   <img
                     className="opponent-sprite"
@@ -401,9 +404,10 @@ export default function Prototype() {
             </div>
           </div>
           <label className="opponent-picker">
-            <span>{selectionSource === "search" ? "已由顶部搜索锁定" : `选择符合属性的宝可梦（${matchingPokemon.length}）`}</span>
+            <span>{selectionSource === "search" ? (selectedPokemon ? "已由顶部搜索锁定" : "正在加载顶部搜索结果") : `选择符合属性的宝可梦（${matchingPokemon.length}）`}</span>
             <select
               value={selectedPokemon ? pokemonValue(selectedPokemon) : ""}
+              disabled={selectionSource === "search" && !selectedPokemon}
               onChange={(event) => {
                 const item = matchingPokemon.find((candidate) => pokemonValue(candidate) === event.target.value) ?? null;
                 setSelectedPokemon(item);
@@ -412,7 +416,7 @@ export default function Prototype() {
               aria-label="选择符合当前属性的宝可梦"
               data-testid="opponent-picker"
             >
-              {!selectedPokemon && <option value="">请选择宝可梦</option>}
+              {!selectedPokemon && <option value="">{selectionSource === "search" ? "正在加载…" : "请选择宝可梦"}</option>}
               {matchingPokemon.map((item) => (
                 <option key={pokemonValue(item)} value={pokemonValue(item)}>{item.display}</option>
               ))}

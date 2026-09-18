@@ -1,5 +1,11 @@
 # Mobile Prototype Agent Guide
 
+## Project-specific production decision
+
+- This project is now a direct responsive website. Do not restore `PhoneFrame`, the device picker, the status bar, the home indicator, or the simulated keyboard unless the user explicitly reverses this decision.
+- Keep the query interface directly usable at the page root on both mobile and desktop widths.
+- Name search supports Chinese names, full Pinyin, Pinyin initials, English keys, Pinyin syllable matches, and a maintained common-nickname map.
+
 ## Prototype Instructions
 
 In ChatGPT Work Mode, run `sites-preview start "$PWD"`, open `http://terminal.local:4173/` in the cloud browser, and verify the rendered app and its primary interactions. Keep that preview open and tell the user to inspect it in the cloud browser; do not present the local URL as a user-facing chat link. In Codex Desktop, run the local server yourself, open the preview in the in-app browser, and provide the clickable local URL. Do not deploy to Sites unless the user explicitly asks to share, publish, or deploy. Do not give the user server-start instructions when you can run it.

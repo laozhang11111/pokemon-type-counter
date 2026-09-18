@@ -1,4 +1,4 @@
-/* App-specific styling. The mobile runtime and device chrome remain in styles.css. */
+/* Responsive site styling. */
 
 :root {
   --ink: #141414;
@@ -10,16 +10,31 @@
   --accent-dark: #2a2925;
 }
 
-.app-screen {
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.site-page {
+  min-height: 100vh;
   color: var(--ink);
   background:
-    radial-gradient(circle at 100% 0%, rgba(232, 185, 38, 0.13), transparent 230px),
+    radial-gradient(circle at 100% 0%, rgba(232, 185, 38, 0.14), transparent 420px),
     #f8f8f6;
 }
 
 .pokemon-tool {
   min-height: 100%;
-  padding: 66px 18px calc(var(--mobile-safe-area-height) + 34px);
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
@@ -274,7 +289,7 @@ h2 {
 
 .type-picker {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: 7px 5px;
 }
 
@@ -362,8 +377,8 @@ h2 {
 
 .effect-row {
   display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 10px;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
   min-height: 72px;
   padding: 12px 12px 12px 14px;
 }
@@ -470,15 +485,37 @@ button {
 
 @media (max-width: 390px) {
   .pokemon-tool {
+    padding-top: 24px;
+    padding-bottom: 36px;
     padding-right: 15px;
     padding-left: 15px;
   }
 
+  .type-picker {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
   .effect-row {
     grid-template-columns: 78px 1fr;
+    gap: 10px;
   }
 
   .result-chip {
     font-size: 11px;
+  }
+}
+
+@media (min-width: 391px) and (max-width: 720px) {
+  .pokemon-tool {
+    padding: 30px 18px 44px;
+  }
+
+  .type-picker {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .effect-row {
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
   }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { KeyboardInput, MobileScroll, useKeyboard } from "./mobile";
+import { pinyin } from "pinyin-pro";
 
 type TypeKey =
   | "normal"
@@ -90,6 +90,52 @@ const EFFECT_ROWS: EffectRow[] = [
   { title: "完全无效", note: "0×伤害", multiplier: 0, className: "immune" },
 ];
 
+const SEARCH_ALIASES: Record<string, string[]> = {
+  妙蛙花: ["蒜头王八"],
+  喷火龙: ["老喷"],
+  水箭龟: ["水龟"],
+  皮卡丘: ["皮神"],
+  卡比兽: ["胖子"],
+  快龙: ["肥大"],
+  班基拉斯: ["老班", "沙暴班"],
+  烈咬陆鲨: ["地龙"],
+  路卡利欧: ["路狗"],
+  甲贺忍蛙: ["忍蛙", "智蛙"],
+  谢米: ["草刺猬"],
+  达克莱伊: ["噩梦神"],
+  阿尔宙斯: ["创世神", "羊驼"],
+  土地云: ["土猫"],
+  龙卷云: ["风神"],
+  雷电云: ["雷神"],
+  炽焰咆哮虎: ["火猫"],
+  苍响: ["剑狗"],
+  藏玛然特: ["盾狗"],
+};
+
+function normalizeSearchText(value: string) {
+  return value.toLocaleLowerCase("zh-CN").replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+function pinyinTerms(value: string) {
+  const syllables = pinyin(value, { toneType: "none", type: "array" })
+    .map((item) => normalizeSearchText(item))
+    .filter(Boolean);
+  return [syllables.join(""), syllables.map((item) => item[0]).join(""), ...syllables].filter(Boolean);
+}
+
+function searchTerms(item: Pokemon) {
+  const aliases = Object.entries(SEARCH_ALIASES)
+    .filter(([name]) => item.display === name || item.display.startsWith(`${name}（`))
+    .flatMap(([, values]) => values);
+  const terms = [
+    normalizeSearchText(item.display),
+    normalizeSearchText(item.key),
+    ...pinyinTerms(item.display),
+    ...aliases.flatMap((alias) => [normalizeSearchText(alias), ...pinyinTerms(alias)]),
+  ];
+  return [...new Set(terms.filter(Boolean))];
+}
+
 function typeIcon(type: TypeKey) {
   return `${import.meta.env.BASE_URL}assets/types/${type}.svg`;
 }
@@ -120,7 +166,6 @@ function TypeBadge({ type, compact = false }: { type: TypeKey; compact?: boolean
 }
 
 export default function Prototype() {
-  const keyboard = useKeyboard();
   const [pokemon, setPokemon] = useState<Pokemon[]>([]);
   const [query, setQuery] = useState("喷火龙");
   const [focused, setFocused] = useState(false);
@@ -147,13 +192,25 @@ export default function Prototype() {
     };
   }, []);
 
+  const searchIndex = useMemo(
+    () => pokemon.map((item) => ({ item, terms: searchTerms(item) })),
+    [pokemon],
+  );
+
   const suggestions = useMemo(() => {
-    const keyword = query.trim().toLocaleLowerCase("zh-CN");
+    const keyword = normalizeSearchText(query.trim());
     if (!keyword) return [];
-    return pokemon
-      .filter((item) => item.display.includes(keyword) || item.key.toLocaleLowerCase().includes(keyword))
-      .slice(0, 8);
-  }, [pokemon, query]);
+    return searchIndex
+      .map(({ item, terms }) => {
+        const exact = terms.some((term) => term === keyword);
+        const prefix = terms.some((term) => term.startsWith(keyword));
+        const contains = terms.some((term) => term.includes(keyword));
+        return { item, score: exact ? 0 : prefix ? 1 : contains ? 2 : 99 };
+      })
+      .filter((result) => result.score < 99)
+      .sort((left, right) => left.score - right.score || left.item.display.length - right.item.display.length || left.item.id - right.item.id)
+      .slice(0, 30);
+  }, [query, searchIndex]);
 
   const results = useMemo(
     () =>
@@ -170,11 +227,9 @@ export default function Prototype() {
     setSelectedTypes(item.types.slice(0, 2));
     setQuery(item.display);
     setFocused(false);
-    keyboard.hide();
   };
 
   const toggleType = (type: TypeKey) => {
-    keyboard.hide();
     setFocused(false);
     setSelectedPokemon(null);
     setQuery("");
@@ -186,8 +241,8 @@ export default function Prototype() {
   };
 
   return (
-    <MobileScroll className="app-screen">
-      <main className="screen-content pokemon-tool" aria-label="宝可梦双属性克制速查器">
+    <div className="site-page">
+      <main className="pokemon-tool" aria-label="宝可梦双属性克制速查器">
         <header className="app-header">
           <div>
             <p className="eyebrow">对战工具</p>
@@ -200,13 +255,13 @@ export default function Prototype() {
           <div className="section-heading">
             <div>
               <h2 id="search-title">对手是谁？</h2>
-              <p>输入一个字即可联想</p>
+              <p>支持中文、拼音、首字母和常见昵称</p>
             </div>
           </div>
 
           <div className="search-box-wrap">
             <span className="search-icon" aria-hidden="true" />
-            <KeyboardInput
+            <input
               className="pokemon-search"
               value={query}
               onChange={(event) => {
@@ -220,10 +275,9 @@ export default function Prototype() {
               onBlur={() => {
                 window.setTimeout(() => {
                   setFocused(false);
-                  keyboard.hide();
                 }, 120);
               }}
-              placeholder="例如：喷火龙、耿鬼"
+              placeholder="如：耿鬼 / genggui / gg"
               autoComplete="off"
               aria-label="搜索宝可梦名称"
               data-testid="pokemon-search"
@@ -245,7 +299,7 @@ export default function Prototype() {
             {focused && query.trim() && (
               <div className="suggestion-panel" role="listbox" aria-label="宝可梦联想结果">
                 {suggestions.length > 0 ? (
-                  suggestions.map((item) => (
+                  suggestions.map(({ item }) => (
                     <button
                       type="button"
                       className="suggestion-item"
@@ -338,6 +392,6 @@ export default function Prototype() {
 
         <p className="helper-note">双属性倍率会相乘：两个弱点叠加为 4×，弱点与抗性抵消为 1×。</p>
       </main>
-    </MobileScroll>
+    </div>
   );
 }

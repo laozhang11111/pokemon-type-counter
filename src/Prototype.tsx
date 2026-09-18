@@ -1,0 +1,343 @@
+import { useEffect, useMemo, useState } from "react";
+import { KeyboardInput, MobileScroll, useKeyboard } from "./mobile";
+
+type TypeKey =
+  | "normal"
+  | "fire"
+  | "water"
+  | "electric"
+  | "grass"
+  | "ice"
+  | "fighting"
+  | "poison"
+  | "ground"
+  | "flying"
+  | "psychic"
+  | "bug"
+  | "rock"
+  | "ghost"
+  | "dragon"
+  | "dark"
+  | "steel"
+  | "fairy";
+
+type Pokemon = {
+  id: number;
+  key: string;
+  display: string;
+  types: TypeKey[];
+};
+
+type EffectRow = {
+  title: string;
+  note: string;
+  multiplier: number;
+  className: string;
+};
+
+const TYPES: Array<{ key: TypeKey; label: string }> = [
+  { key: "normal", label: "普通" },
+  { key: "fire", label: "火" },
+  { key: "water", label: "水" },
+  { key: "electric", label: "电" },
+  { key: "grass", label: "草" },
+  { key: "ice", label: "冰" },
+  { key: "fighting", label: "格斗" },
+  { key: "poison", label: "毒" },
+  { key: "ground", label: "地面" },
+  { key: "flying", label: "飞行" },
+  { key: "psychic", label: "超能力" },
+  { key: "bug", label: "虫" },
+  { key: "rock", label: "岩石" },
+  { key: "ghost", label: "幽灵" },
+  { key: "dragon", label: "龙" },
+  { key: "dark", label: "恶" },
+  { key: "steel", label: "钢" },
+  { key: "fairy", label: "妖精" },
+];
+
+const TYPE_BY_KEY = Object.fromEntries(TYPES.map((type) => [type.key, type])) as Record<
+  TypeKey,
+  (typeof TYPES)[number]
+>;
+
+const MATCHUPS: Record<TypeKey, { strong: TypeKey[]; weak: TypeKey[]; zero: TypeKey[] }> = {
+  normal: { strong: [], weak: ["rock", "steel"], zero: ["ghost"] },
+  fire: { strong: ["grass", "ice", "bug", "steel"], weak: ["fire", "water", "rock", "dragon"], zero: [] },
+  water: { strong: ["fire", "ground", "rock"], weak: ["water", "grass", "dragon"], zero: [] },
+  electric: { strong: ["water", "flying"], weak: ["electric", "grass", "dragon"], zero: ["ground"] },
+  grass: { strong: ["water", "ground", "rock"], weak: ["fire", "grass", "poison", "flying", "bug", "dragon", "steel"], zero: [] },
+  ice: { strong: ["grass", "ground", "flying", "dragon"], weak: ["fire", "water", "ice", "steel"], zero: [] },
+  fighting: { strong: ["normal", "ice", "rock", "dark", "steel"], weak: ["poison", "flying", "psychic", "bug", "fairy"], zero: ["ghost"] },
+  poison: { strong: ["grass", "fairy"], weak: ["poison", "ground", "rock", "ghost"], zero: ["steel"] },
+  ground: { strong: ["fire", "electric", "poison", "rock", "steel"], weak: ["grass", "bug"], zero: ["flying"] },
+  flying: { strong: ["grass", "fighting", "bug"], weak: ["electric", "rock", "steel"], zero: [] },
+  psychic: { strong: ["fighting", "poison"], weak: ["psychic", "steel"], zero: ["dark"] },
+  bug: { strong: ["grass", "psychic", "dark"], weak: ["fire", "fighting", "poison", "flying", "ghost", "steel", "fairy"], zero: [] },
+  rock: { strong: ["fire", "ice", "flying", "bug"], weak: ["fighting", "ground", "steel"], zero: [] },
+  ghost: { strong: ["psychic", "ghost"], weak: ["dark"], zero: ["normal"] },
+  dragon: { strong: ["dragon"], weak: ["steel"], zero: ["fairy"] },
+  dark: { strong: ["psychic", "ghost"], weak: ["fighting", "dark", "fairy"], zero: [] },
+  steel: { strong: ["ice", "rock", "fairy"], weak: ["fire", "water", "electric", "steel"], zero: [] },
+  fairy: { strong: ["fighting", "dragon", "dark"], weak: ["fire", "poison", "steel"], zero: [] },
+};
+
+const EFFECT_ROWS: EffectRow[] = [
+  { title: "最优选择", note: "4×伤害", multiplier: 4, className: "best" },
+  { title: "有效选择", note: "2×伤害", multiplier: 2, className: "effective" },
+  { title: "普通效果", note: "1×伤害", multiplier: 1, className: "normal" },
+  { title: "不推荐", note: "½×或¼×", multiplier: 0.5, className: "poor" },
+  { title: "完全无效", note: "0×伤害", multiplier: 0, className: "immune" },
+];
+
+function typeIcon(type: TypeKey) {
+  return `${import.meta.env.BASE_URL}assets/types/${type}.svg`;
+}
+
+function damageMultiplier(attack: TypeKey, defenders: TypeKey[]) {
+  return defenders.reduce((value, defender) => {
+    const rule = MATCHUPS[attack];
+    if (rule.zero.includes(defender)) return 0;
+    if (rule.strong.includes(defender)) return value * 2;
+    if (rule.weak.includes(defender)) return value * 0.5;
+    return value;
+  }, 1);
+}
+
+function formatMultiplier(value: number) {
+  if (value === 0.5) return "½×";
+  if (value === 0.25) return "¼×";
+  return `${value}×`;
+}
+
+function TypeBadge({ type, compact = false }: { type: TypeKey; compact?: boolean }) {
+  return (
+    <span className={`type-badge${compact ? " is-compact" : ""}`}>
+      <img src={typeIcon(type)} alt="" draggable={false} />
+      <span>{TYPE_BY_KEY[type].label}</span>
+    </span>
+  );
+}
+
+export default function Prototype() {
+  const keyboard = useKeyboard();
+  const [pokemon, setPokemon] = useState<Pokemon[]>([]);
+  const [query, setQuery] = useState("喷火龙");
+  const [focused, setFocused] = useState(false);
+  const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
+  const [selectedTypes, setSelectedTypes] = useState<TypeKey[]>(["fire", "flying"]);
+
+  useEffect(() => {
+    let cancelled = false;
+    document.title = "宝可梦双属性克制速查器";
+
+    fetch(`${import.meta.env.BASE_URL}assets/pokemon-data.js`)
+      .then((response) => response.text())
+      .then((text) => JSON.parse(text.replace(/^window\.POKEMON_DATA\s*=\s*/, "").replace(/;\s*$/, "")) as Pokemon[])
+      .then((data) => {
+        if (cancelled) return;
+        setPokemon(data);
+        const charizard = data.find((item) => item.display === "喷火龙" && item.types.join("/") === "fire/flying");
+        if (charizard) setSelectedPokemon(charizard);
+      })
+      .catch(() => setPokemon([]));
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const suggestions = useMemo(() => {
+    const keyword = query.trim().toLocaleLowerCase("zh-CN");
+    if (!keyword) return [];
+    return pokemon
+      .filter((item) => item.display.includes(keyword) || item.key.toLocaleLowerCase().includes(keyword))
+      .slice(0, 8);
+  }, [pokemon, query]);
+
+  const results = useMemo(
+    () =>
+      TYPES.map((type, order) => ({
+        ...type,
+        order,
+        multiplier: damageMultiplier(type.key, selectedTypes),
+      })),
+    [selectedTypes],
+  );
+
+  const choosePokemon = (item: Pokemon) => {
+    setSelectedPokemon(item);
+    setSelectedTypes(item.types.slice(0, 2));
+    setQuery(item.display);
+    setFocused(false);
+    keyboard.hide();
+  };
+
+  const toggleType = (type: TypeKey) => {
+    keyboard.hide();
+    setFocused(false);
+    setSelectedPokemon(null);
+    setQuery("");
+    setSelectedTypes((current) => {
+      if (current.includes(type)) return current.length === 1 ? current : current.filter((item) => item !== type);
+      if (current.length < 2) return [...current, type];
+      return [current[1], type];
+    });
+  };
+
+  return (
+    <MobileScroll className="app-screen">
+      <main className="screen-content pokemon-tool" aria-label="宝可梦双属性克制速查器">
+        <header className="app-header">
+          <div>
+            <p className="eyebrow">对战工具</p>
+            <h1>属性克制速查</h1>
+          </div>
+          <span className="generation-tag">18属性</span>
+        </header>
+
+        <section className="search-section" aria-labelledby="search-title">
+          <div className="section-heading">
+            <div>
+              <h2 id="search-title">对手是谁？</h2>
+              <p>输入一个字即可联想</p>
+            </div>
+          </div>
+
+          <div className="search-box-wrap">
+            <span className="search-icon" aria-hidden="true" />
+            <KeyboardInput
+              className="pokemon-search"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSelectedPokemon(null);
+              }}
+              onFocus={(event) => {
+                setFocused(true);
+                event.currentTarget.select();
+              }}
+              onBlur={() => {
+                window.setTimeout(() => {
+                  setFocused(false);
+                  keyboard.hide();
+                }, 120);
+              }}
+              placeholder="例如：喷火龙、耿鬼"
+              autoComplete="off"
+              aria-label="搜索宝可梦名称"
+              data-testid="pokemon-search"
+            />
+            {query && (
+              <button
+                className="clear-search"
+                type="button"
+                aria-label="清空搜索"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedPokemon(null);
+                }}
+              >
+                ×
+              </button>
+            )}
+
+            {focused && query.trim() && (
+              <div className="suggestion-panel" role="listbox" aria-label="宝可梦联想结果">
+                {suggestions.length > 0 ? (
+                  suggestions.map((item) => (
+                    <button
+                      type="button"
+                      className="suggestion-item"
+                      key={`${item.id}-${item.key}`}
+                      role="option"
+                      onPointerDown={(event) => event.preventDefault()}
+                      onClick={() => choosePokemon(item)}
+                    >
+                      <span className="suggestion-name">{item.display}</span>
+                      <span className="suggestion-types">
+                        {item.types.map((type) => (
+                          <TypeBadge key={type} type={type} compact />
+                        ))}
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <p className="no-suggestion">没有匹配结果，可直接选择属性</p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <div className="or-divider"><span>或者直接选 1–2 个属性</span></div>
+
+        <section className="type-picker" aria-label="选择对手属性">
+          {TYPES.map((type) => {
+            const selected = selectedTypes.includes(type.key);
+            return (
+              <button
+                key={type.key}
+                type="button"
+                className={`type-option${selected ? " is-selected" : ""}`}
+                aria-pressed={selected}
+                onClick={() => toggleType(type.key)}
+              >
+                <img src={typeIcon(type.key)} alt="" draggable={false} />
+                <span>{type.label}</span>
+              </button>
+            );
+          })}
+        </section>
+
+        <section className="target-summary" aria-live="polite" data-testid="target-summary">
+          <div>
+            <p className="summary-label">当前对手</p>
+            <strong>{selectedPokemon?.display ?? "自定义属性"}</strong>
+          </div>
+          <div className="summary-types">
+            {selectedTypes.map((type) => <TypeBadge key={type} type={type} />)}
+          </div>
+        </section>
+
+        <section className="effect-card" aria-label="克制结果" data-testid="effect-results">
+          <div className="result-title-row">
+            <div>
+              <p className="eyebrow">推荐攻击属性</p>
+              <h2>克制结果</h2>
+            </div>
+            <span>按伤害倍率</span>
+          </div>
+
+          {EFFECT_ROWS.map((row) => {
+            const members = results.filter((item) =>
+              row.multiplier === 0.5
+                ? item.multiplier === 0.5 || item.multiplier === 0.25
+                : item.multiplier === row.multiplier,
+            );
+
+            return (
+              <div className={`effect-row ${row.className}`} key={row.title}>
+                <div className="effect-label">
+                  <strong>{row.title}</strong>
+                  <span>{row.note}</span>
+                </div>
+                <div className="effect-types">
+                  {members.length ? members.map((item) => (
+                    <span className="result-chip" key={item.key}>
+                      <img src={typeIcon(item.key)} alt="" draggable={false} />
+                      <span>{item.label}</span>
+                      <b>{formatMultiplier(item.multiplier)}</b>
+                    </span>
+                  )) : <span className="empty-row">—</span>}
+                </div>
+              </div>
+            );
+          })}
+        </section>
+
+        <p className="helper-note">双属性倍率会相乘：两个弱点叠加为 4×，弱点与抗性抵消为 1×。</p>
+      </main>
+    </MobileScroll>
+  );
+}

@@ -28,3 +28,12 @@ npm run test:sites
 把 `/var/www/pokemon-counter` 软链原子切回上一 release，执行 `nginx -t` 后 reload Nginx，再检查线上页面和现有兄弟路径。
 
 本项目不使用服务器端运行服务、持久数据目录或 Secrets。
+
+## 2026-10-13 新增图鉴与地点查询
+
+- 第三个 tab：宝可梦介绍；独立搜索、9章锚点导航，数据逐形态按需加载。
+- 第四个 tab：按剑版地点查；引用攻略中的1930条记录，独立保留旧资料来源和缺图边界。
+- 数据、生成器与刷新方式见 `INTRODUCTION-SOURCES.md`。
+- 原有两个属性查询的逻辑与选择状态保持。
+- 验证：`npm run check:runtime`、`npm run build`、`npm run test:sites`、`npx playwright test tests/prototype.spec.ts tests/introduction.spec.ts tests/sword-locations.spec.ts`。
+- 发布仍从 main 目标 SHA 的干净导出构建，上传完整 `dist/client/` 到新 release 的 `public/`，只原子切换 `/var/www/pokemon-counter`，保留上一 release 供回滚。

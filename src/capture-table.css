@@ -1,0 +1,355 @@
+.capture-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e0d4;
+  border-radius: 12px;
+  background: #fff;
+  margin-top: 12px;
+}
+.capture-table {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  white-space: normal;
+  font-size: 12px;
+  color: #655e4e;
+}
+.capture-table th {
+  background: #f4f1e7;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+  color: #8d7950;
+  padding: 13px 14px;
+  border-bottom: 1px solid #e6dfcf;
+}
+.capture-table th:nth-child(1) {
+  width: 190px;
+}
+.capture-table th:nth-child(2) {
+  width: 140px;
+}
+.capture-table th:nth-child(3) {
+  width: 140px;
+}
+.capture-table th:nth-child(4) {
+  width: 140px;
+}
+.capture-table th:nth-child(5) {
+  width: 260px;
+}
+.capture-table th:nth-child(6) {
+  width: 230px;
+}
+.capture-table:has(th:nth-child(6)) {
+  min-width: 1170px;
+}
+.capture-table td {
+  padding: 13px 14px;
+  line-height: 1.9;
+  border-bottom: 1px solid #eeeae0;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.capture-table tr:last-child td {
+  border-bottom: 0;
+}
+.capture-identity > strong {
+  font-size: 13px;
+  color: #39352c;
+}
+.capture-rates {
+  color: #9a7c25;
+  font-variant-numeric: tabular-nums;
+}
+.capture-weather-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.capture-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.capture-weather span {
+  font-size: 12px;
+}
+.capture-weather:is(button):hover {
+  border-color: currentColor;
+}
+.capture-methods {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.capture-method {
+  display: inline-block;
+  padding: 2px 6px;
+  background: #eee9dc;
+  color: #867550;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.capture-method.visible {
+  color: #28775a;
+  background: #e6f4ed;
+}
+.capture-method.hidden-enc {
+  color: #7858a5;
+  background: #f0eafb;
+}
+.capture-delimiter {
+  color: #aaa394;
+}
+.capture-detail-button {
+  display: block;
+  border: 0;
+  padding: 4px 0 0;
+  color: #9b8859;
+  background: none;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.capture-detail-row td {
+  background: #f9f7f0;
+}
+.capture-detail-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 4px 0 4px 16px;
+}
+.capture-detail-row li {
+  min-width: 230px;
+  font-size: 11px;
+}
+.capture-table-hint {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #958b75;
+  margin: 10px 2px;
+}
+.capture-pokemon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #494032;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.capture-pokemon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.capture-pokemon:disabled {
+  color: #8f897b;
+  cursor: default;
+}
+.sword-intro {
+  margin: 22px 0;
+}
+.sword-intro h2 {
+  font-size: 22px;
+  margin: 12px 0;
+}
+.sword-intro p {
+  color: #7a7260;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.sword-intro small {
+  font-size: 11px;
+  color: #9a9079;
+}
+.sword-only {
+  display: inline-block;
+  background: #f6eed6;
+  color: #8b742f;
+  border: 1px solid #e6d59f;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.sword-place-section {
+  background: #fff;
+  border: 1px solid #e5e0d4;
+  border-radius: 15px;
+  padding: 20px;
+}
+.sword-place-section > h3 {
+  font-size: 15px;
+  margin: 0 0 20px;
+}
+.sword-area-class {
+  border-top: 1px solid #ece6d8;
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.sword-area-class:first-of-type {
+  border: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+.sword-area-class h4 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #907429;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.sword-area-class h4 span {
+  font-size: 18px;
+}
+.sword-location-group {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 12px 0;
+}
+.sword-location-group h5 {
+  width: 115px;
+  min-width: 115px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8e846e;
+  margin: 7px 0 0;
+  line-height: 1.7;
+}
+.sword-location-group > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sword-place {
+  border: 1px solid #e5dfd0;
+  background: #fbfaf6;
+  color: #716952;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sword-place[aria-pressed="true"] {
+  border-color: #9a7d25;
+  background: #f3e9c6;
+  color: #6d561a;
+  box-shadow: inset 0 0 0 1px #9a7d25;
+}
+.sword-filters {
+  margin: 23px 0;
+}
+.sword-filters h3 {
+  font-size: 12px;
+  color: #847a63;
+  font-weight: 600;
+  margin: 14px 0 10px;
+}
+.sword-weather-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sword-weather-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sword-weather-tabs button[aria-pressed="true"] {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.sword-weather-tabs button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  filter: grayscale(0.8);
+}
+.sword-mode-tabs {
+  display: flex;
+  gap: 7px;
+}
+.sword-mode-tabs button {
+  border: 1px solid #ddd5c1;
+  background: #fff;
+  color: #8b7d5d;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sword-mode-tabs button[aria-pressed="true"] {
+  border-color: #9f873f;
+  background: #f5edd4;
+}
+.sword-result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.sword-result-head h2 {
+  font-size: 20px;
+  margin: 22px 0 5px;
+}
+.sword-result-head span {
+  font-size: 11px;
+  color: #8e8267;
+}
+.sword-locations button:focus-visible,
+.capture-table-scroll:focus-visible {
+  outline: 2px solid #aa8a2e;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .sword-place-section {
+    padding: 17px;
+  }
+  .sword-location-group {
+    display: block;
+  }
+  .sword-location-group h5 {
+    width: auto;
+    min-width: 0;
+    margin: 0 0 8px;
+  }
+  .sword-place {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  .sword-weather-tabs button {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+  .capture-table th,
+  .capture-table td {
+    padding: 10px 12px;
+  }
+  .sword-result-head h2 {
+    font-size: 18px;
+  }
+}

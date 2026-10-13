@@ -1,0 +1,725 @@
+.pokemon-tool .perspective-switch {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pokemon-introduction {
+  --dex-accent: #98771c;
+}
+.dex-search-section {
+  margin-bottom: 20px;
+}
+.dex-search-section .section-heading {
+  gap: 12px;
+}
+.dex-catalog-count {
+  font-size: 11px;
+  color: #817d70;
+  white-space: nowrap;
+}
+.dex-suggestions {
+  max-height: 330px;
+  overflow-y: auto;
+}
+.dex-suggestions .suggestion-item > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+.dex-suggestions small {
+  font-size: 10px;
+  color: #89877f;
+}
+.dex-suggestions .is-keyboard-active {
+  background: #fbf4dc;
+}
+.dex-anchor-nav {
+  position: sticky;
+  top: 8px;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd7c6;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 5px 20px #3a32150b;
+  backdrop-filter: blur(12px);
+}
+.dex-anchor-nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border-radius: 7px;
+  color: #555145;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dex-anchor-nav a:hover,
+.dex-anchor-nav a:focus-visible {
+  background: #f7efcf;
+  color: #332b14;
+}
+.dex-anchor-nav small {
+  color: #a18a45;
+  font-size: 10px;
+}
+.dex-section {
+  scroll-margin-top: 155px;
+  border: 1px solid #e0ddd3;
+  background: #fff;
+  border-radius: 18px;
+  margin: 16px 0;
+  padding: 24px;
+}
+.dex-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #eeece5;
+}
+.dex-section-head > span {
+  font:
+    600 12px ui-monospace,
+    monospace;
+  color: #967829;
+  background: #f8f2df;
+  border-radius: 6px;
+  padding: 6px;
+}
+.dex-section-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.dex-section-head a {
+  margin-left: auto;
+  text-decoration: none;
+  color: #77736a;
+  font-size: 18px;
+  padding: 4px 8px;
+}
+.dex-statistics-mode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #716e63;
+}
+.dex-statistics-mode > span {
+  font-weight: 700;
+}
+.dex-statistics-mode p {
+  margin: 0 0 0 auto;
+  font-size: 11px;
+}
+.dex-statistics-mode [role="group"],
+.dex-version-switch {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: #eeeae0;
+  border-radius: 9px;
+  width: max-content;
+}
+.dex-statistics-mode button,
+.dex-version-switch button {
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 15px;
+  background: transparent;
+  color: #77705d;
+  font-weight: 650;
+}
+.dex-statistics-mode button[aria-pressed="true"],
+.dex-version-switch button[aria-pressed="true"] {
+  background: #fff;
+  color: #3d3320;
+  box-shadow: 0 1px 4px #0001;
+}
+.dex-caption {
+  color: #7a776e;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+.dex-notice {
+  padding: 12px 16px;
+  background: #fff3cc;
+  font-size: 12px;
+  line-height: 1.7;
+  border-radius: 10px;
+}
+.dex-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0 16px;
+}
+.dex-sprite-stage {
+  width: 150px;
+  min-width: 150px;
+  aspect-ratio: 1;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 19px, #e5e1d633 20px),
+    repeating-linear-gradient(90deg, #faf7ed 0 19px, #e5e1d633 20px);
+  border: 1px solid #efe6cc;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.dex-sprite-stage img {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+}
+.dex-sprite-stage > span {
+  position: absolute;
+  bottom: 8px;
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #9a8d67;
+}
+.dex-hero h2 {
+  font-size: 30px;
+  margin: 5px 0;
+}
+.dex-english {
+  font-size: 12px;
+  color: #8a8476;
+  margin: 8px 0 14px;
+}
+.dex-type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.dex-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f0efe9;
+  color: #4e4a41;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dex-type img {
+  width: 16px;
+  height: 16px;
+}
+.dex-subtitle {
+  font-size: 14px;
+  margin: 24px 0 12px;
+}
+.dex-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.dex-stats > div {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  overflow: hidden;
+  background: #f7f6f1;
+  padding: 14px 12px;
+  border-radius: 9px;
+}
+.dex-stats span {
+  font-size: 12px;
+  color: #6d695f;
+}
+.dex-stats strong {
+  font:
+    700 25px ui-monospace,
+    monospace;
+}
+.dex-stats small {
+  font-size: 10px;
+  color: #9a9486;
+}
+.dex-stats i {
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #d6b64e;
+}
+.dex-evolution {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.dex-evolution-stage > span {
+  font-size: 10px;
+  color: #91866b;
+}
+.dex-evolution article {
+  margin: 8px 0;
+  border: 1px solid #e9e6dc;
+  border-radius: 9px;
+  padding: 12px;
+}
+.dex-evolution article.is-current {
+  border-color: #d8be6b;
+  background: #fdf9eb;
+}
+.dex-evolution button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-weight: 700;
+  color: #343128;
+  text-align: left;
+}
+.dex-evolution button:not(:disabled) {
+  text-decoration: underline;
+  text-decoration-color: #cabc91;
+  text-underline-offset: 3px;
+}
+.dex-evolution button:disabled {
+  opacity: 1;
+}
+.dex-evolution p {
+  font-size: 12px;
+  color: #827453;
+  margin: 10px 0 0;
+  line-height: 1.7;
+}
+.dex-gender-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+.dex-gender-labels strong:first-child {
+  color: #c3708e;
+}
+.dex-gender-labels strong:last-child {
+  color: #5f86b5;
+}
+.dex-gender-bar {
+  height: 12px;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #eee;
+  margin-top: 16px;
+}
+.dex-gender-bar span:first-child {
+  background: #d99ab0;
+}
+.dex-gender-bar span:last-child {
+  background: #90aed4;
+}
+.dex-gender-neutral {
+  padding: 18px;
+  background: #f4f3ee;
+  border-radius: 10px;
+  color: #737168;
+  font-weight: 650;
+}
+.dex-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dex-choice,
+.dex-move {
+  padding: 16px;
+  background: #faf9f5;
+  border: 1px solid #eeebe2;
+  border-radius: 11px;
+  min-width: 0;
+}
+.dex-choice-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dex-choice-title h3 {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+.dex-choice-title small {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: #9f957b;
+  margin-right: 7px;
+}
+.dex-choice-title b {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  color: #8b711f;
+  white-space: nowrap;
+  line-height: 2;
+}
+.dex-choice p,
+.dex-move p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #6b675e;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+.dex-small-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  background: #edeae0;
+  padding: 4px 7px;
+  border-radius: 5px;
+  color: #847a61;
+}
+.dex-choice details {
+  font-size: 12px;
+  color: #948b75;
+  margin-top: 12px;
+}
+.dex-choice summary {
+  cursor: pointer;
+}
+.dex-moves {
+  display: grid;
+  gap: 12px;
+}
+.dex-move .dex-type-row {
+  margin-top: 10px;
+  align-items: center;
+}
+.dex-move .dex-small-tag {
+  margin-top: 0;
+}
+.dex-move-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid #e9e6dc;
+  margin: 15px 0 0;
+  padding-top: 12px;
+}
+.dex-move-metrics dt {
+  font-size: 10px;
+  color: #958d79;
+  margin-bottom: 5px;
+}
+.dex-move-metrics dd {
+  font-size: 12px;
+  font-weight: 650;
+  color: #4c493f;
+  margin: 0;
+  line-height: 1.5;
+}
+.dex-visa-grid,
+.dex-rank-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.dex-visa,
+.dex-rank-grid article {
+  border: 1px solid #e6e1d2;
+  border-radius: 12px;
+  padding: 20px;
+  background: #f9f7f0;
+}
+.dex-visa > span,
+.dex-rank-grid span {
+  font-size: 12px;
+  color: #89816b;
+}
+.dex-visa strong,
+.dex-rank-grid strong {
+  display: block;
+  margin: 14px 0;
+  color: #77642e;
+  font-size: 23px;
+}
+.dex-visa p,
+.dex-rank-grid p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8a8271;
+  margin: 0;
+}
+.dex-visa.is-unavailable {
+  background: #f5f5f3;
+  border-color: #e6e6e1;
+}
+.dex-visa.is-unavailable strong {
+  color: #8b8a81;
+}
+.dex-location-filter {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  color: #7d786c;
+  margin-top: 16px;
+}
+.dex-location-filter input {
+  width: 100%;
+  border: 1px solid #e5e0d4;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  background: #fdfcf8;
+  color: #464139;
+  box-sizing: border-box;
+}
+.dex-encounters {
+  display: grid;
+  gap: 9px;
+}
+.dex-encounter {
+  padding: 16px;
+  border: 1px solid #ece8df;
+  border-radius: 11px;
+  background: #fdfcf9;
+}
+.dex-encounter > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dex-encounter h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.dex-encounter > div:first-child > span {
+  font-size: 10px;
+  color: #928974;
+  white-space: nowrap;
+}
+.dex-encounter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 11px;
+  color: #8d805c;
+}
+.dex-encounter-tags b {
+  font-weight: 600;
+}
+.dex-encounter p {
+  margin: 9px 0 0;
+  font-size: 12px;
+  color: #81796a;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.dex-encounter .dex-condition {
+  background: #f8f2dd;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #887332;
+}
+.dex-relatives {
+  padding: 14px;
+  margin-top: 15px;
+  background: #f6f4ec;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.dex-relatives summary {
+  cursor: pointer;
+  color: #746641;
+  font-weight: 650;
+}
+.dex-relatives h3 {
+  font-size: 14px;
+  margin-top: 22px;
+}
+.dex-source-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #988043;
+  font-size: 12px;
+  text-underline-offset: 4px;
+}
+.dex-rank-grid strong {
+  font:
+    700 36px ui-monospace,
+    monospace;
+}
+.dex-fit {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64552e;
+  padding: 12px 0 0;
+}
+.dex-nature-button,
+.dex-nature-reset {
+  margin-top: 12px;
+  border: 1px solid #d9cdab;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: #fffdf6;
+  color: #8c753a;
+  font-size: 11px;
+}
+.dex-nature-button[aria-pressed="true"] {
+  background: #eee2b9;
+  color: #67511a;
+}
+.dex-source-footer {
+  font-size: 11px;
+  color: #9b9586;
+  line-height: 1.8;
+  padding: 8px 8px 20px;
+}
+.dex-source-footer p {
+  margin: 8px 0;
+}
+.dex-source-footer a {
+  color: #8f7c46;
+  margin: 0 3px;
+}
+.dex-empty,
+.dex-loading,
+.dex-error {
+  padding: 20px;
+  border-radius: 10px;
+  background: #f5f3ec;
+  font-size: 13px;
+  color: #8d8470;
+  line-height: 1.8;
+}
+.dex-error button {
+  margin-left: 10px;
+}
+.pokemon-introduction button {
+  cursor: pointer;
+}
+.pokemon-introduction button:focus-visible,
+.pokemon-introduction a:focus-visible {
+  outline: 2px solid #ad8b2b;
+  outline-offset: 3px;
+}
+.pokemon-introduction button:disabled {
+  cursor: default;
+}
+@media (max-width: 600px) {
+  .perspective-switch button {
+    padding: 10px 8px;
+  }
+  .perspective-switch button strong {
+    font-size: 12px;
+  }
+  .perspective-switch button span {
+    font-size: 9px;
+  }
+  .dex-catalog-count {
+    display: none;
+  }
+  .dex-anchor-nav {
+    top: 4px;
+    padding: 5px;
+    gap: 1px;
+  }
+  .dex-anchor-nav a {
+    padding: 7px 5px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  .dex-section {
+    padding: 17px;
+    border-radius: 14px;
+    scroll-margin-top: 135px;
+  }
+  .dex-section-head h2 {
+    font-size: 16px;
+  }
+  .dex-section-head {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  .dex-hero {
+    gap: 16px;
+  }
+  .dex-sprite-stage {
+    width: 108px;
+    min-width: 108px;
+  }
+  .dex-sprite-stage img {
+    width: 96px;
+    height: 96px;
+  }
+  .dex-hero h2 {
+    font-size: 23px;
+  }
+  .dex-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .dex-choice-grid {
+    grid-template-columns: 1fr;
+  }
+  .dex-statistics-mode p {
+    width: 100%;
+    margin: 0;
+  }
+  .dex-move-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 8px;
+  }
+  .dex-visa,
+  .dex-rank-grid article {
+    padding: 14px;
+  }
+  .dex-visa strong {
+    font-size: 20px;
+  }
+  .dex-encounter > div:first-child {
+    display: block;
+  }
+  .dex-encounter > div:first-child > span {
+    display: block;
+    margin-top: 4px;
+  }
+  .dex-english {
+    overflow-wrap: anywhere;
+  }
+  .dex-evolution {
+    grid-template-columns: 1fr;
+  }
+  .dex-evolution-stage {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: start;
+  }
+  .dex-evolution-stage > span {
+    padding-top: 20px;
+  }
+  .dex-choice-title b {
+    font-size: 10px;
+  }
+  .dex-gender-labels {
+    font-size: 13px;
+  }
+}
+/* Search suggestions must remain clickable above the sticky chapter navigation. */
+.dex-suggestions {
+  z-index: 25;
+}
+
+@media (max-width: 600px) {
+  .pokemon-tool .perspective-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

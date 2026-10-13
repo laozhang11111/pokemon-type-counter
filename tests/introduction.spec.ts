@@ -1,0 +1,97 @@
+import { test, expect } from "@playwright/test";
+test.use({ viewport: { width: 390, height: 844 } });
+async function openIntro(page: import("@playwright/test").Page) {
+  await page.goto("/pokemon-counter/");
+  await page
+    .getByRole("button", { name: "宝可梦介绍 图鉴、获取与对战配置" })
+    .click();
+  await expect(page.locator(".dex-hero")).toContainText("喷火龙");
+}
+test("introduces level-50 stats, sex, ordered chapters and independent nature", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await expect(page.locator(".dex-anchor-nav a")).toHaveCount(9);
+  const tabs = await page
+    .locator(".perspective-switch button")
+    .evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().top));
+  expect(new Set(tabs).size).toBe(2);
+  await expect(page.locator(".dex-section")).toHaveCount(9);
+  await expect(page.locator(".dex-stats")).toContainText("153");
+  await expect(page.locator("#dex-2")).toContainText("雌性 12.5%");
+  await expect(page.locator("#dex-3")).toContainText("隐藏特性 · 梦特");
+  await expect(page.locator("#dex-3")).toContainText("1/8");
+  await page.locator("#dex-9 .dex-nature-button").first().click();
+  await expect(page.locator(".dex-stats")).toContainText("141");
+  await page.getByRole("link", { name: "1 基础信息", exact: true }).click();
+  await expect(page.locator("#dex-heading-1")).toBeInViewport();
+  await page.getByRole("button", { name: "对手是谁 看什么属性克制它" }).click();
+  await expect(page.getByTestId("target-summary")).toContainText("喷火龙");
+  await expect(page.getByTestId("effect-results")).toContainText("4×");
+});
+test("keeps female form statistics independent and switches format", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page
+    .getByRole("combobox", { name: "搜索介绍宝可梦" })
+    .fill("indeedee-female");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("爱管侍（雌性的样子）");
+  await expect(page.locator("#dex-8")).toContainText("#90");
+  await expect(page.locator("#dex-8")).toContainText("#5");
+  await page
+    .getByRole("group", { name: "介绍统计赛制" })
+    .getByRole("button", { name: "双打", exact: true })
+    .click();
+  await expect(page.locator("#dex-4")).toContainText("双打");
+  await expect(page.locator("#dex-5 .dex-move")).toHaveCount(10);
+});
+test("Violet acquisition shows evolution route and the task condition", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page
+    .getByRole("group", { name: "获取版本" })
+    .getByRole("button", { name: "紫版" })
+    .click();
+  await expect(page.locator("#dex-7")).toContainText("未收录直接捕获");
+  await page.locator(".dex-relatives summary").click();
+  await expect(page.locator(".dex-relatives")).toContainText("草原区");
+  await expect(page.locator(".dex-relatives")).toContainText("生成权重");
+  await expect(page.locator(".dex-relatives")).toContainText("联盟社");
+  await expect(page.locator(".dex-relatives")).toContainText("55 - 67");
+});
+test("non-ranked and genderless Pokemon do not inherit false recommendations", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page.getByRole("combobox", { name: "搜索介绍宝可梦" }).fill("shedinja");
+  await page.getByRole("option").first().click();
+  await expect(page.locator("#dex-2")).toContainText("无性别");
+  await expect(page.locator("#dex-1 .dex-stats>div").first()).toContainText(
+    "1",
+  );
+  await expect(page.locator("#dex-8")).toContainText("未公开排名");
+  await expect(page.locator("#dex-6")).toContainText("无签证");
+  await page
+    .getByRole("group", { name: "获取版本" })
+    .getByRole("button", { name: "紫版" })
+    .click();
+  await expect(page.locator("#dex-7")).toContainText("无法在本版本获取");
+});
+test("mobile width has no horizontal overflow and search supports pinyin keyboard selection", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page.getByRole("combobox", { name: "搜索介绍宝可梦" }).fill("genggui");
+  await page.getByRole("combobox", { name: "搜索介绍宝可梦" }).press("Enter");
+  await expect(page.locator(".dex-hero")).toContainText("耿鬼");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page.getByRole("link", { name: "9 推荐性格", exact: true }).click();
+  await expect(page.locator("#dex-heading-9")).toBeInViewport();
+});

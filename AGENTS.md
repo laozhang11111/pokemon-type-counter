@@ -77,3 +77,16 @@ When any text-entry control loses focus, dismiss the simulated keyboard. If the 
 - Fixed phone chrome should not animate with pushed screens. Screen content can animate; the status bar, camera cutout, and preview chrome should stay put.
 - Keep the keyboard below the home indicator/safe area layer in z-index, and above ordinary app UI while visible.
 - Keep the home indicator as the topmost safe-area layer in the z-index above everything else in the prototype.
+
+## Pokémon introduction tab (2026-10-13)
+
+- Preserve both existing type-matchup perspectives and their independent selections.
+- Add the third perspective as 宝可梦介绍; its search and state are independent.
+- Keep the nine chapters in the requested order, with sticky top chapter anchors.
+- Reuse the pokemon-champions-h5 snapshot; retain season, regulation, date and raw mode-specific percentages. Do not merge Singles/Doubles or reconstruct missing distributions.
+- Match battle forms by canonical battle source identity, never by the shared forms array's last owner; Indeedee and Basculegion female statistics must be independent.
+- Level-50 displayed stats default to 31 IVs, 0 EVs and neutral nature. State these assumptions, distinguish base stats from calculated stats, and handle Shedinja HP=1.
+- Sword and Violet acquisition must use exact version rows, including weather, method and task conditions. Do not render Scarlet-only rows in Violet or Shield-only rows in Sword.
+- Preserve every matching encounter row with filtering. Treat SV generation weights separately from percentages and missing data separately from zero.
+- Fourth tab is 按剑版地点查, migrated from chat 01a1349e-fabd-7901-b5f3-c3d1d899e589's final table version. Keep 1930 source rows, 264 species, 40 flat hierarchical location choices and both missing-source locations. Never silently fill its missing values from PokeDB.
+- Acquisition uses one field per table column, aggregated independent values with clickable detailed relationships. Sword place results group by species and sort ascending by minimum probability after active filtering. Region choices stay flat under first/second-level headings rather than category tabs.

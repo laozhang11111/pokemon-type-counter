@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { pinyin } from "pinyin-pro";
+import PokemonIntroduction from "./PokemonIntroduction";
+import SwordLocations from "./SwordLocations";
 
 type TypeKey =
   | "normal"
@@ -36,7 +38,7 @@ type EffectRow = {
 };
 
 type SelectionSource = "search" | "type" | null;
-type Perspective = "defense" | "offense";
+type Perspective = "defense" | "offense" | "introduction" | "locations";
 
 const TYPES: Array<{ key: TypeKey; label: string }> = [
   { key: "normal", label: "普通" },
@@ -192,6 +194,9 @@ function TypeBadge({ type, compact = false }: { type: TypeKey; compact?: boolean
 
 export default function Prototype() {
   const [perspective, setPerspective] = useState<Perspective>("defense");
+  const [profileKey, setProfileKey] = useState("charizard");
+  const [visitedIntroduction, setVisitedIntroduction] = useState(false);
+  const [visitedLocations, setVisitedLocations] = useState(false);
   const [selectedAttackType, setSelectedAttackType] = useState<TypeKey>("fire");
   const [pokemon, setPokemon] = useState<Pokemon[]>([]);
   const [query, setQuery] = useState("喷火龙");
@@ -333,8 +338,13 @@ export default function Prototype() {
             <strong>我方是谁</strong>
             <span>看它能克制什么属性</span>
           </button>
+          <button type="button" className={perspective === "introduction" ? "is-active" : ""} aria-pressed={perspective === "introduction"} onClick={() => { setVisitedIntroduction(true); setPerspective("introduction"); }}><strong>宝可梦介绍</strong><span>图鉴、获取与对战配置</span></button>
+          <button type="button" className={perspective === "locations" ? "is-active" : ""} aria-pressed={perspective === "locations"} onClick={() => { setVisitedLocations(true); setPerspective("locations"); }}><strong>按剑版地点查</strong><span>天气、概率与捕捉地点</span></button>
         </section>
 
+        <div hidden={perspective !== "locations"}>{visitedLocations && <SwordLocations onPokemon={(key) => { setProfileKey(key); setVisitedIntroduction(true); setPerspective("introduction"); window.scrollTo({ top: 0 }); }} />}</div>
+        <div hidden={perspective !== "introduction"}>{visitedIntroduction && <PokemonIntroduction initialKey={profileKey} />}</div>
+        <div hidden={perspective === "introduction" || perspective === "locations"}>
         {perspective === "defense" ? (
           <section className="search-section" aria-labelledby="search-title">
             <div className="section-heading">
@@ -531,6 +541,7 @@ export default function Prototype() {
             ? "双属性倍率会相乘：两个弱点叠加为 4×，弱点与抗性抵消为 1×。"
             : "属性相克由招式属性决定：效果绝佳为 2×，效果不佳为 ½×，无效为 0×。"}
         </p>
+        </div>
       </main>
     </div>
   );

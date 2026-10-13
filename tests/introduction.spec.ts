@@ -44,23 +44,25 @@ test("keeps female form statistics independent and switches format", async ({
     .getByRole("group", { name: "介绍统计赛制" })
     .getByRole("button", { name: "双打", exact: true })
     .click();
-  await expect(page.locator("#dex-4")).toContainText("双打");
+  await expect(page.getByRole("group", { name: "介绍统计赛制" }).getByRole("button", { name: "双打", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#dex-5 .dex-move")).toHaveCount(10);
 });
 test("Violet acquisition shows evolution route and the task condition", async ({
   page,
 }) => {
   await openIntro(page);
-  await page
-    .getByRole("group", { name: "获取版本" })
-    .getByRole("button", { name: "紫版" })
-    .click();
-  await expect(page.locator("#dex-7")).toContainText("未收录直接捕获");
-  await page.locator(".dex-relatives summary").click();
-  await expect(page.locator(".dex-relatives")).toContainText("草原区");
-  await expect(page.locator(".dex-relatives")).toContainText("生成权重");
-  await expect(page.locator(".dex-relatives")).toContainText("联盟社");
-  await expect(page.locator(".dex-relatives")).toContainText("55 - 67");
+  await expect(page.locator("#dex-7 input")).toHaveCount(0);
+  await expect(page.locator("#dex-7 .dex-version-switch")).toHaveCount(0);
+  await expect(page.locator("#dex-7 .capture-table-hint")).toHaveCount(0);
+  await expect(page.locator("#dex-7")).toContainText("剑版");
+  await expect(page.locator("#dex-7")).toContainText("紫版");
+  await expect(page.locator("#dex-7")).toContainText("草原区");
+  await expect(page.locator("#dex-7")).toContainText("联盟社");
+  await expect(page.locator("#dex-7")).toContainText("55 - 67");
+  await page.locator("#dex-3 details").last().locator("summary").click();
+  await expect(page.locator("#dex-3 details").last()).toContainText("特攻变为 1.5 倍");
+  await expect(page.locator("#dex-7")).not.toContainText("Den");
+
 });
 test("non-ranked and genderless Pokemon do not inherit false recommendations", async ({
   page,
@@ -72,13 +74,9 @@ test("non-ranked and genderless Pokemon do not inherit false recommendations", a
   await expect(page.locator("#dex-1 .dex-stats>div").first()).toContainText(
     "1",
   );
-  await expect(page.locator("#dex-8")).toContainText("未公开排名");
+  await expect(page.locator("#dex-8")).toContainText("暂无排名");
   await expect(page.locator("#dex-6")).toContainText("无签证");
-  await page
-    .getByRole("group", { name: "获取版本" })
-    .getByRole("button", { name: "紫版" })
-    .click();
-  await expect(page.locator("#dex-7")).toContainText("无法在本版本获取");
+  await expect(page.locator("#dex-7")).toContainText("暂无获取记录");
 });
 test("mobile width has no horizontal overflow and search supports pinyin keyboard selection", async ({
   page,

@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./capture-table.css";
 export type CaptureRow = {
   name: string;
+  id?: string;
   probabilities: string[];
   levels: string[];
   methods: string[];
@@ -62,12 +63,14 @@ export default function CaptureTable({
   onSelect,
   onWeather,
   showNotes = false,
+  showHint = true,
 }: {
   rows: CaptureRow[];
   identity?: string;
   onSelect?: (row: CaptureRow) => void;
   onWeather?: (weather: string) => void;
   showNotes?: boolean;
+  showHint?: boolean;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   return (
@@ -90,13 +93,14 @@ export default function CaptureTable({
             </tr>
           </thead>
           <tbody>
+            {!rows.length && <tr><td colSpan={showNotes ? 6 : 5}>暂无获取记录</td></tr>}
             {rows.map((row) => (
               <CaptureTableRows
-                key={row.name}
+                key={row.id ?? row.name}
                 row={row}
-                expanded={expanded === row.name}
+                expanded={expanded === (row.id ?? row.name)}
                 onExpand={() =>
-                  setExpanded(expanded === row.name ? null : row.name)
+                  setExpanded(expanded === (row.id ?? row.name) ? null : (row.id ?? row.name))
                 }
                 onSelect={onSelect}
                 onWeather={onWeather}
@@ -106,9 +110,9 @@ export default function CaptureTable({
           </tbody>
         </table>
       </div>
-      <p className="capture-table-hint">
+      {showHint && <p className="capture-table-hint">
         表格可左右滑动。每行汇总不重复的值；概率、等级与天气的对应关系可点“条件明细”查看。
-      </p>
+      </p>}
     </>
   );
 }

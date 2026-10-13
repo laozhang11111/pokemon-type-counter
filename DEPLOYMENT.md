@@ -37,3 +37,7 @@ npm run test:sites
 - 原有两个属性查询的逻辑与选择状态保持。
 - 验证：`npm run check:runtime`、`npm run build`、`npm run test:sites`、`npx playwright test tests/prototype.spec.ts tests/introduction.spec.ts tests/sword-locations.spec.ts`。
 - 发布仍从 main 目标 SHA 的干净导出构建，上传完整 `dist/client/` 到新 release 的 `public/`，只原子切换 `/var/www/pokemon-counter`，保留上一 release 供回滚。
+
+## 图鉴中文展示更新
+
+进化条件、特性详细机制和获取地点使用独立的中文显示字典；原始图鉴与对战数据保留。获取地点按剑版、紫版直接平铺表格，去掉筛选与说明文案。第四个地点查询 tab 保持原有筛选功能。

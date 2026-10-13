@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pinyin } from "pinyin-pro";
 import "./introduction.css";
+import translations from "./introduction-translations.zh.json";
+const translateIntro = (text: string) => (translations as Record<string, string>)[text] ?? text;
 import CaptureTable, { type CaptureRow } from "./CaptureTable";
 
 type Entry = {
@@ -143,7 +145,7 @@ function normalize(s: string) {
   return s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 function percentage(value: number | undefined) {
-  return value == null ? "未公开采用率" : `${value.toFixed(1)}% 采用率`;
+  return value == null ? "暂无采用率" : `${value.toFixed(1)}% 采用率`;
 }
 function TypePill({ type }: { type: string }) {
   return (
@@ -185,7 +187,7 @@ function Empty({ children }: { children: React.ReactNode }) {
 }
 function ChoiceCards({ rows, kind }: { rows: Choice[]; kind: string }) {
   if (!rows.length)
-    return <Empty>该赛制没有公开{kind}数据，暂不生成推荐。</Empty>;
+    return <Empty>暂无{kind}推荐。</Empty>;
   return (
     <div className="dex-choice-grid">
       {rows.map((x, i) => (
@@ -200,7 +202,7 @@ function ChoiceCards({ rows, kind }: { rows: Choice[]; kind: string }) {
           <p>
             {x.effectZh && x.effectZh !== "--"
               ? x.effectZh
-              : x.detail || "来源未提供额外效果说明。"}
+              : x.detail || "暂无额外效果。"}
           </p>
         </article>
       ))}
@@ -208,14 +210,8 @@ function ChoiceCards({ rows, kind }: { rows: Choice[]; kind: string }) {
   );
 }
 function EncounterList({ rows }: { rows: Encounter[] }) {
-  const [filter, setFilter] = useState("");
-  const displayed = rows.filter((x) =>
-    normalize(x.place + x.region + x.method + x.condition).includes(
-      normalize(filter),
-    ),
-  );
   const groups = new Map<string, Encounter[]>();
-  for (const x of displayed) {
+  for (const x of rows) {
     const list = groups.get(x.place) ?? [];
     list.push(x);
     groups.set(x.place, list);
@@ -223,7 +219,8 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
   const unique = (a: string[]) => Array.from(new Set(a.filter(Boolean)));
   const tableRows = [...groups].map(
     ([name, items]): CaptureRow => ({
-      name,
+      id: name,
+      name: translateIntro(name),
       probabilities: unique(
         items.flatMap((x) => [
           ...x.rates,
@@ -237,7 +234,7 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
             ? "明雷"
             : x.method.startsWith("暗雷")
               ? "暗雷"
-              : x.method,
+              : translateIntro(x.method),
         ),
       ),
       weathers: unique(
@@ -253,8 +250,8 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
       ),
       notes: unique(
         items.flatMap((x) => [
-          x.condition,
-          x.region,
+          translateIntro(x.condition),
+          translateIntro(x.region),
           x.afterStoryLevel ? "完成归乡之路后等级：" + x.afterStoryLevel : "",
           x.stars ? x.stars + " 星" : "",
         ]),
@@ -262,12 +259,12 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
       details: unique(
         items.map((x) =>
           [
-            x.region,
-            x.method,
+            translateIntro(x.region),
+            translateIntro(x.method),
             x.levels ? "Lv. " + x.levels : "等级未收录",
             ...x.rates,
             ...x.weights.map((w) => "生成数据：" + w),
-            x.condition,
+            translateIntro(x.condition),
             ...x.times,
             x.stars ? x.stars + " 星" : "",
           ]
@@ -277,28 +274,7 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
       ),
     }),
   );
-  return (
-    <>
-      <label className="dex-location-filter">
-        筛选地点 / 遭遇方式
-        <input
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          placeholder="例如：逆鳞湖 / 暗雷 / 赠送"
-        />
-      </label>
-      <p className="dex-caption">
-        共 {tableRows.length} 个地点，汇总 {displayed.length} 条 / 全部{" "}
-        {rows.length}{" "}
-        条。地点名称保留来源中的具体子区域。生成权重不等于出现百分比。
-      </p>
-      {tableRows.length ? (
-        <CaptureTable key={filter} rows={tableRows} showNotes />
-      ) : (
-        <Empty>没有匹配的地点。</Empty>
-      )}
-    </>
-  );
+  return <CaptureTable rows={tableRows} showNotes showHint={false} />;
 }
 
 export default function PokemonIntroduction({
@@ -314,7 +290,6 @@ export default function PokemonIntroduction({
   const [retry, setRetry] = useState(0);
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState("single");
-  const [version, setVersion] = useState("sword");
   const [nature, setNature] = useState<Choice | null>(null);
   const [active, setActive] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -340,7 +315,6 @@ export default function PokemonIntroduction({
     setError("");
     setData(null);
     setNature(null);
-    setVersion("sword");
     if (CACHE.has(key)) {
       setData(CACHE.get(key)!);
       setQuery(CACHE.get(key)!.name);
@@ -533,7 +507,7 @@ export default function PokemonIntroduction({
               ))}
             </nav>
             <div className="dex-statistics-mode">
-              <span>冠军配置统计</span>
+              <span>对战推荐</span>
               <div role="group" aria-label="介绍统计赛制">
                 <button
                   aria-pressed={mode === "single"}
@@ -548,11 +522,6 @@ export default function PokemonIntroduction({
                   双打
                 </button>
               </div>
-              <p>
-                {data.battle.season} · {data.battle.regulation} ·{" "}
-                {new Date(data.battle.generatedAt).toLocaleDateString("zh-CN")}{" "}
-                快照
-              </p>
             </div>
             {data.parentStats && (
               <p className="dex-notice">
@@ -573,9 +542,8 @@ export default function PokemonIntroduction({
                   <span>#{String(data.dex).padStart(4, "0")}</span>
                 </div>
                 <div>
-                  <p className="eyebrow">POKÉMON PROFILE</p>
+                  <p className="eyebrow">宝可梦图鉴</p>
                   <h2>{data.name}</h2>
-                  <p className="dex-english">{data.key}</p>
                   <div className="dex-type-row">
                     {data.types.map((t) => (
                       <TypePill key={t} type={t} />
@@ -650,9 +618,9 @@ export default function PokemonIntroduction({
                                   if (x) choose(x);
                                 }}
                               >
-                                {e.name}
+                                {translateIntro(e.name)}
                               </button>
-                              <p>{e.condition}</p>
+                              <p>{translateIntro(e.condition)}</p>
                             </article>
                           ))}
                       </div>
@@ -692,10 +660,7 @@ export default function PokemonIntroduction({
               )}
             </Section>
             <Section index={2}>
-              <p className="dex-caption">
-                全部普通特性与隐藏特性。采用率来自冠军
-                {mode === "single" ? "单打" : "双打"}公开配置；未公开不等于 0%。
-              </p>
+
               <div className="dex-choice-grid">
                 {data.abilities.map((a) => {
                   const rate = m?.abilities?.find(
@@ -709,13 +674,10 @@ export default function PokemonIntroduction({
                       </div>
                       <span className="dex-small-tag">{a.kind}</span>
                       <p>{a.detailZh || a.effectZh}</p>
-                      {a.detailZh && a.effectZh && (
-                        <p className="dex-caption">游戏说明：{a.effectZh}</p>
-                      )}
                       {a.detail && (
                         <details>
-                          <summary>详细机制（来源英文原文）</summary>
-                          <p lang="en">{a.detail}</p>
+                          <summary>详细介绍</summary>
+                          <p lang="zh-CN">{translateIntro(a.detail)}</p>
                         </details>
                       )}
                     </article>
@@ -725,18 +687,11 @@ export default function PokemonIntroduction({
               {!data.abilities.length && <Empty>该形态特性尚未匹配。</Empty>}
             </Section>
             <Section index={3}>
-              <p className="dex-caption">
-                按{mode === "single" ? "单打" : "双打"}
-                道具采用率排序，展示来源公开的全部项目。
-              </p>
+
               <ChoiceCards rows={m?.items ?? []} kind="道具" />
             </Section>
             <Section index={4}>
-              <p className="dex-caption">
-                按{mode === "single" ? "单打" : "双打"}
-                招式采用率排序。威力不是实际伤害；PP
-                沿用冠军站数据。要害率按无额外修正的通常规则展示。
-              </p>
+
               <div className="dex-moves">
                 {(m?.moves ?? []).map((x, i) => {
                   const status = x.category === "Status";
@@ -814,7 +769,7 @@ export default function PokemonIntroduction({
                 })}
               </div>
               {!m?.moves?.length && (
-                <Empty>该赛制没有公开招式配置，暂不生成推荐。</Empty>
+                <Empty>暂无招式推荐。</Empty>
               )}
             </Section>
             <Section index={5}>
@@ -844,76 +799,21 @@ export default function PokemonIntroduction({
                   </article>
                 ))}
               </div>
-              <p className="dex-caption">
-                含 DLC 与 HOME
-                支持范围；“有签证”不代表本版本能在野外捕获。名单核对日期：
-                {data.sourceDate}。
-              </p>
+
             </Section>
             <Section index={6}>
-              <div
-                className="dex-version-switch"
-                role="group"
-                aria-label="获取版本"
-              >
-                <button
-                  aria-pressed={version === "sword"}
-                  onClick={() => setVersion("sword")}
-                >
-                  剑版
-                </button>
-                <button
-                  aria-pressed={version === "violet"}
-                  onClick={() => setVersion("violet")}
-                >
-                  紫版
-                </button>
-              </div>
-              <p className="dex-caption">
-                严格按所选版本筛选，包含
-                DLC。天气百分比是相应天气下的出现率；团体战星级比例属于对应巢穴池。活动数据不保证当前仍开放。
-              </p>
-              {data.visa[version] === false ? (
-                <Empty>
-                  这个版本不支持所选宝可梦 / 形态，无法在本版本获取。
-                </Empty>
-              ) : (
-                <>
-                  {data.encounters[version]?.length ? (
-                    <EncounterList
-                      key={`${key}-${version}`}
-                      rows={data.encounters[version]}
-                    />
-                  ) : (
-                    <Empty>
-                      未收录直接捕获 /
-                      赠送地点，可核对下方进化前成员或通过交换、HOME 传入。
-                    </Empty>
-                  )}
-                  {data.relatives[version]?.length > 0 && (
-                    <details className="dex-relatives">
-                      <summary>
-                        进化前成员的获取地点（{data.relatives[version].length}{" "}
-                        个成员）
-                      </summary>
-                      {data.relatives[version].map((r) => (
-                        <div key={r.name}>
-                          <h3>{r.name}</h3>
-                          <EncounterList rows={r.encounters} />
-                        </div>
-                      ))}
-                    </details>
-                  )}
-                </>
-              )}
-              <a
-                className="dex-source-link"
-                href={data.source}
-                target="_blank"
-                rel="noreferrer"
-              >
-                查看图鉴与地点来源 ↗
-              </a>
+              {(["sword", "violet"] as const).map((v) => (
+                <div key={v} className="dex-capture-version">
+                  <h3>{v === "sword" ? "剑版" : "紫版"}</h3>
+                  <EncounterList rows={data.encounters[v] ?? []} />
+                  {(data.relatives[v] ?? []).map((r) => (
+                    <div key={r.name}>
+                      <h4>{translateIntro(r.name)}（进化前）</h4>
+                      <EncounterList rows={r.encounters} />
+                    </div>
+                  ))}
+                </div>
+              ))}
             </Section>
             <Section index={7}>
               <div className="dex-rank-grid">
@@ -923,7 +823,7 @@ export default function PokemonIntroduction({
                     <strong>
                       {data.modes[md]?.rank
                         ? `#${data.modes[md].rank}`
-                        : "未公开排名"}
+                        : "暂无排名"}
                     </strong>
                     <p>游戏内使用排名</p>
                   </article>
@@ -935,22 +835,17 @@ export default function PokemonIntroduction({
                   : data.modes.single?.rank && data.modes.double?.rank
                     ? data.modes.single.rank === data.modes.double.rank
                       ? "两个赛制排名相同，可分别参考对应配置。"
-                      : `在这期快照中，${data.modes.single.rank < data.modes.double.rank ? "单打" : "双打"}榜单名次更靠前，可优先查看对应配置。`
+                      : `${data.modes.single.rank < data.modes.double.rank ? "单打" : "双打"}榜单名次更靠前，可优先查看对应配置。`
                     : data.modes.single?.rank
-                      ? "当前只有单打公开排名，可参考单打配置。"
+                      ? "当前只有单打排名，可参考单打配置。"
                       : data.modes.double?.rank
-                        ? "当前只有双打公开排名，可参考双打配置。"
-                        : "没有冠军公开对战数据，暂不判断单打 / 双打适用性。"}
+                        ? "当前只有双打排名，可参考双打配置。"
+                        : "暂无单打 / 双打排名。"}
               </p>
-              <p className="dex-caption">
-                名次只反映各赛制中的使用情况；不等同于胜率或强度评分。镜像没有提供整体出场百分比，不能由排名反推。
-              </p>
+
             </Section>
             <Section index={8}>
-              <p className="dex-caption">
-                冠军{mode === "single" ? "单打" : "双打"}
-                性格采用率。性格、道具和招式是各自的分布，不表示一套同时采用的配置。
-              </p>
+
               <div className="dex-choice-grid">
                 {(m?.natures ?? []).map((x, i) => (
                   <article className="dex-choice" key={x.name}>
@@ -979,7 +874,7 @@ export default function PokemonIntroduction({
                 ))}
               </div>
               {!m?.natures?.length && (
-                <Empty>没有公开性格配置，暂不生成推荐。</Empty>
+                <Empty>暂无性格推荐。</Empty>
               )}
               {nature && (
                 <button
@@ -990,58 +885,6 @@ export default function PokemonIntroduction({
                 </button>
               )}
             </Section>
-            <footer className="dex-source-footer">
-              <strong>数据来源</strong>
-              <p>
-                冠军配置复用
-                <a
-                  href="https://zhangduotian.site/champion/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  冠军战术图鉴
-                </a>
-                ，{data.battle.season} / {data.battle.regulation}，镜像时间{" "}
-                {new Date(data.battle.generatedAt).toLocaleString("zh-CN")}
-                。公开配置最多 10
-                项，保留原始百分比，不对缺失项补零或重新归一化。
-              </p>
-              <p>
-                基础图鉴、进化与获取地点：
-                <a
-                  href="https://pokedb.org/data-export/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  PokeDB
-                </a>
-                ；中文名称、要害等级、性别及精灵图：
-                <a
-                  href="https://github.com/PokeAPI/pokeapi"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  PokéAPI
-                </a>
-                ；签证：
-                <a
-                  href="https://www.serebii.net/swordshield/unobtainable.shtml"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  剑盾名单
-                </a>
-                、
-                <a
-                  href="https://www.serebii.net/scarletviolet/unobtainable.shtml"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  朱紫名单
-                </a>
-                。缺失信息明确显示，不作为不可获取的证据。
-              </p>
-            </footer>
           </>
         )
       )}

@@ -223,8 +223,8 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
       name: translateIntro(name),
       probabilities: unique(
         items.flatMap((x) => [
-          ...x.rates,
-          ...x.weights.map((w) => "权重：" + w),
+          ...x.rates.map(translateIntro),
+          ...x.weights.map((w) => "权重：" + translateIntro(w)),
         ]),
       ),
       levels: unique(items.map((x) => x.levels ?? "")),
@@ -246,7 +246,7 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
               )
               .map((r) => r.split("：")[0]),
           )
-          .concat(items.flatMap((x) => x.times)),
+          .concat(items.flatMap((x) => x.times.map(translateIntro))),
       ),
       notes: unique(
         items.flatMap((x) => [
@@ -262,10 +262,10 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
             translateIntro(x.region),
             translateIntro(x.method),
             x.levels ? "Lv. " + x.levels : "等级未收录",
-            ...x.rates,
-            ...x.weights.map((w) => "生成数据：" + w),
+            ...x.rates.map(translateIntro),
+            ...x.weights.map((w) => "生成数据：" + translateIntro(w)),
             translateIntro(x.condition),
-            ...x.times,
+            ...x.times.map(translateIntro),
             x.stars ? x.stars + " 星" : "",
           ]
             .filter(Boolean)

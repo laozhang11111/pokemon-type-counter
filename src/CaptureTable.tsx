@@ -3,6 +3,7 @@ import "./capture-table.css";
 export type CaptureRow = {
   name: string;
   id?: string;
+  tags?: string[];
   probabilities: string[];
   levels: string[];
   methods: string[];
@@ -148,6 +149,7 @@ function CaptureTableRows({
           ) : (
             <strong>{row.name}</strong>
           )}
+          {row.tags?.map((tag) => <span className="capture-location-tag" key={tag}>{tag}</span>)}
           <button
             className="capture-detail-button"
             aria-expanded={expanded}

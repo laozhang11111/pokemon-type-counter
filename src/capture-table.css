@@ -353,3 +353,17 @@
     font-size: 18px;
   }
 }
+
+.capture-location-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eae4f7;
+  color: #70529d;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+}

@@ -2,6 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { pinyin } from "pinyin-pro";
 import "./introduction.css";
 import translations from "./introduction-translations.zh.json";
+import dlcLocations from "./dlc-locations.json";
+const swordDlcPlaces = new Set(dlcLocations);
+function isDlcEncounter(encounter: Encounter) {
+  return swordDlcPlaces.has(encounter.place.split(" (")[0])
+    || ["铠之孤岛", "王冠雪原", "北上乡", "蓝莓学园生态巨蛋"].includes(encounter.region)
+    || encounter.place.startsWith("第零区 Underdepths");
+}
 const translateIntro = (text: string) => (translations as Record<string, string>)[text] ?? text;
 import CaptureTable, { type CaptureRow } from "./CaptureTable";
 
@@ -221,6 +228,7 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
     ([name, items]): CaptureRow => ({
       id: name,
       name: translateIntro(name),
+      tags: items.some(isDlcEncounter) ? ["DLC"] : [],
       probabilities: unique(
         items.flatMap((x) => [
           ...x.rates.map(translateIntro),

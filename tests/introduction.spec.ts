@@ -93,3 +93,28 @@ test("mobile width has no horizontal overflow and search supports pinyin keyboar
   await page.getByRole("link", { name: "9 推荐性格", exact: true }).click();
   await expect(page.locator("#dex-heading-9")).toBeInViewport();
 });
+
+
+test("keeps suggestions mounted when a WebView blurs before option click", async ({ page }) => {
+  await openIntro(page);
+  const input = page.getByRole("combobox", { name: "搜索介绍宝可梦" });
+  await input.fill("genggui");
+  const option = page.getByRole("option").first();
+  await expect(option).toContainText("耿鬼");
+  // Reproduce WebViews that move focus before dispatching the option's click.
+  await input.evaluate((el) => el.blur());
+  await option.click();
+  await expect(page.locator(".dex-hero")).toContainText("耿鬼");
+  await expect(page.getByRole("option")).toHaveCount(0);
+});
+
+test("selects a Pokemon with touch input", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await openIntro(page);
+  await page.getByRole("combobox", { name: "搜索介绍宝可梦" }).fill("pikachu");
+  await page.getByRole("option").first().tap();
+  await expect(page.locator(".dex-hero")).toContainText("皮卡丘");
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await context.close();
+});

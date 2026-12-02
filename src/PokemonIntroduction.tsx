@@ -427,7 +427,10 @@ export default function PokemonIntroduction({
               setFocused(true);
               searchRef.current?.select();
             }}
-            onBlur={() => setFocused(false)}
+            onBlur={() => {
+              // Match the opponent search: mobile WebViews may blur before click.
+              window.setTimeout(() => setFocused(false), 120);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Escape") setFocused(false);
               if (e.key === "ArrowDown") {

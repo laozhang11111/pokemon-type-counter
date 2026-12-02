@@ -49,7 +49,10 @@ test("keeps female form statistics independent and switches format", async ({
       .getByRole("group", { name: "介绍统计赛制" })
       .getByRole("button", { name: "双打", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#dex-5 .dex-move")).toHaveCount(10);
+  await expect(page.locator("#dex-5 .dex-history-tag")).toContainText(
+    "朱／紫 · 双打",
+  );
+  await expect(page.locator("#dex-5 .dex-move").first()).toBeVisible();
 });
 test("Violet acquisition shows evolution route and the task condition", async ({
   page,
@@ -166,15 +169,57 @@ test("fills missing Amoonguss recommendations without inventing Champions rankin
   );
 });
 
-test("keeps Champions choices and adds collapsed move explanations", async ({
+test("prefers Scarlet/Violet recommendations and keeps move details collapsed", async ({
   page,
 }) => {
   await openIntro(page);
-  await expect(page.locator("#dex-4 .dex-history-tag")).toHaveCount(0);
-  await expect(page.locator("#dex-5 .dex-history-tag")).toHaveCount(0);
-  await expect(page.locator("#dex-5 .dex-move-details")).toHaveCount(10);
-  await expect(page.locator("#dex-5 .dex-move-details[open]")).toHaveCount(0);
-  await expect(page.locator("#dex-5 .dex-move").first()).toContainText(
-    "71.5% 采用率",
+  await expect(page.locator("#dex-5 .dex-history-tag")).toContainText(
+    "朱／紫 · 单打 BSS G",
   );
+  await expect(page.locator("#dex-5 .dex-move").first()).toContainText("过热");
+  await expect(page.locator("#dex-5 .dex-move").first()).toContainText(
+    "81.3% 采用率",
+  );
+  await expect(page.locator("#dex-5 .dex-move-details[open]")).toHaveCount(0);
+});
+
+test("falls back to Sword/Shield, then Champions, without crossing forms", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page
+    .getByRole("combobox", { name: "搜索介绍宝可梦" })
+    .fill("aegislash-shield");
+  await page.getByRole("option").first().click();
+  await expect(page.locator("#dex-5 .dex-history-tag")).toContainText(
+    "剑／盾 · 单打 OU",
+  );
+  await expect(page.locator("#dex-5 .dex-move").first()).toContainText(
+    "影子偷袭",
+  );
+  await page.getByRole("combobox", { name: "搜索介绍宝可梦" }).fill("beedrill");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("大针蜂");
+  await expect(page.locator("#dex-5 .dex-history-tag")).toHaveCount(0);
+  await expect(page.locator("#dex-5 .dex-move")).toHaveCount(10);
+});
+
+test("uses audited mainline base stats instead of mismatched imported forms", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page
+    .getByRole("combobox", { name: "搜索介绍宝可梦" })
+    .fill("landorus-therian");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("土地云");
+  await expect(page.locator(".dex-stats")).toContainText("种族值 91");
+  await expect(page.locator(".dex-stats")).not.toContainText("种族值 300");
+  await page
+    .getByRole("combobox", { name: "搜索介绍宝可梦" })
+    .fill("sandslash");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("穿山王");
+  await expect(page.locator(".dex-stats")).toContainText("种族值 110");
+  await expect(page.locator("#dex-3")).toContainText("沙隐");
 });

@@ -50,9 +50,23 @@ type PvpMode = {
   month: string;
   moves: Array<{ ref: string; percentage: number }>;
   items: Array<{ ref: string; percentage: number }>;
+  abilities?: Choice[];
+  natures?: Choice[];
 };
 type PvpData = Record<string, PvpMode>;
-type PvpCatalog = { choices: Record<string, Choice>; available: string[] };
+type PvpCatalog = {
+  choices: Record<string, Choice>;
+  available: string[];
+  profiles: Record<
+    string,
+    {
+      source: string;
+      types: string[];
+      stats: Record<string, number> | null;
+      abilities?: Choice[];
+    }
+  >;
+};
 let supplementCatalog: Promise<PvpCatalog> | undefined;
 const pvpCache = new Map<string, PvpData>();
 const choiceId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -512,12 +526,24 @@ export default function PokemonIntroduction({
       const value = pvpCatalog?.choices[row.ref];
       return value ? [{ ...value, percentage: row.percentage }] : [];
     });
-  const recommendedMoves = m?.moves?.length
-    ? m.moves
-    : resolveChoices(historical?.moves);
-  const recommendedItems = m?.items?.length
-    ? m.items
-    : resolveChoices(historical?.items);
+  const mainlineMoves = resolveChoices(historical?.moves);
+  const recommendedMoves = mainlineMoves.length
+    ? mainlineMoves
+    : (m?.moves ?? []);
+  const mainlineItems = resolveChoices(historical?.items);
+  const recommendedItems = mainlineItems.length
+    ? mainlineItems
+    : (m?.items ?? []);
+  const profile = pvpCatalog?.profiles[data?.key ?? ""];
+  const displayTypes = profile?.types ?? data?.types ?? [];
+  const displayStats = profile?.stats ?? data?.stats;
+  const displayAbilities = profile?.abilities ?? data?.abilities ?? [];
+  const recommendationAbilities = historical?.abilities?.length
+    ? historical.abilities
+    : m?.abilities;
+  const recommendedNatures = historical?.natures?.length
+    ? historical.natures
+    : (m?.natures ?? []);
   const historicalTag = historical ? (
     <span className="dex-history-tag">
       {historical.label} · {historical.month}
@@ -529,7 +555,7 @@ export default function PokemonIntroduction({
       : pvpStatus === "error"
         ? "推荐加载失败"
         : "暂无招式推荐。";
-  const sectionsReady = !!data;
+  const sectionsReady = !!data && !!pvpCatalog;
   return (
     <div className="pokemon-introduction" id="dex-top">
       <div className="dex-search-section">
@@ -621,9 +647,11 @@ export default function PokemonIntroduction({
                     <small>#{String(x.dex).padStart(4, "0")}</small>
                   </span>
                   <span className="suggestion-types">
-                    {x.types.map((t) => (
-                      <TypePill key={t} type={t} />
-                    ))}
+                    {(pvpCatalog?.profiles[x.key]?.types ?? x.types).map(
+                      (t) => (
+                        <TypePill key={t} type={t} />
+                      ),
+                    )}
                   </span>
                 </button>
               ))}
@@ -634,9 +662,9 @@ export default function PokemonIntroduction({
           )}
         </div>
       </div>
-      {error ? (
+      {error || (pvpStatus === "error" && !pvpCatalog) ? (
         <div className="dex-error" role="alert">
-          {error}
+          {error || "资料加载失败，请重试。"}
           <button onClick={() => setRetry((r) => r + 1)}>重试</button>
         </div>
       ) : !sectionsReady ? (
@@ -671,7 +699,7 @@ export default function PokemonIntroduction({
                 </button>
               </div>
             </div>
-            {data.parentStats && (
+            {data.parentStats && !historical && (
               <p className="dex-notice">
                 当前形态的配置比例属于{data.battleName}
                 本体物种整体；不是该形态的独立采用率或排名。
@@ -693,7 +721,7 @@ export default function PokemonIntroduction({
                   <p className="eyebrow">宝可梦图鉴</p>
                   <h2>{data.name}</h2>
                   <div className="dex-type-row">
-                    {data.types.map((t) => (
+                    {displayTypes.map((t) => (
                       <TypePill key={t} type={t} />
                     ))}
                   </div>
@@ -706,10 +734,10 @@ export default function PokemonIntroduction({
                 {nature ? `${nature.nameZh}性格` : "中性性格"}
                 。实际培养数值会随性格和配点变化，不是伤害计算。
               </p>
-              {data.stats ? (
+              {displayStats ? (
                 <div className="dex-stats">
                   {Object.entries(STAT_LABELS).map(([stat, label]) => {
-                    const base = data.stats![stat];
+                    const base = displayStats![stat];
                     const factor =
                       nature?.statUp === label
                         ? 1.1
@@ -808,9 +836,10 @@ export default function PokemonIntroduction({
               )}
             </Section>
             <Section index={2}>
+              {historical?.abilities?.length ? historicalTag : null}
               <div className="dex-choice-grid">
-                {data.abilities.map((a) => {
-                  const rate = m?.abilities?.find(
+                {displayAbilities.map((a) => {
+                  const rate = recommendationAbilities?.find(
                     (x) => normalize(x.name) === normalize(a.name),
                   )?.percentage;
                   return (
@@ -831,10 +860,10 @@ export default function PokemonIntroduction({
                   );
                 })}
               </div>
-              {!data.abilities.length && <Empty>该形态特性尚未匹配。</Empty>}
+              {!displayAbilities.length && <Empty>该形态特性尚未匹配。</Empty>}
             </Section>
             <Section index={3}>
-              {!m?.items?.length && historicalTag}
+              {mainlineItems.length > 0 && historicalTag}
               {recommendedItems.length ? (
                 <ChoiceCards rows={recommendedItems} kind="道具" />
               ) : (
@@ -844,7 +873,7 @@ export default function PokemonIntroduction({
               )}
             </Section>
             <Section index={4}>
-              {!m?.moves?.length && historicalTag}
+              {mainlineMoves.length > 0 && historicalTag}
 
               <div className="dex-moves">
                 {recommendedMoves.map((x, i) => {
@@ -1009,8 +1038,9 @@ export default function PokemonIntroduction({
               </p>
             </Section>
             <Section index={8}>
+              {historical?.natures?.length ? historicalTag : null}
               <div className="dex-choice-grid">
-                {(m?.natures ?? []).map((x, i) => (
+                {recommendedNatures.map((x, i) => (
                   <article className="dex-choice" key={x.name}>
                     <div className="dex-choice-title">
                       <h3>
@@ -1036,7 +1066,7 @@ export default function PokemonIntroduction({
                   </article>
                 ))}
               </div>
-              {!m?.natures?.length && <Empty>暂无性格推荐。</Empty>}
+              {!recommendedNatures.length && <Empty>暂无性格推荐。</Empty>}
               {nature && (
                 <button
                   className="dex-nature-reset"

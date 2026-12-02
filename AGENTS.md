@@ -93,5 +93,5 @@ When any text-entry control loses focus, dismiss the simulated keyboard. If the 
 
 - Third-tab capture locations in Isle of Armor, Crown Tundra, Kitakami, Blueberry Academy and Area Zero Underdepths display a DLC badge. Apply it to pre-evolution locations too; leave original encounter records intact.
 
-- Introduction recommendations prefer existing Champions moves/items independently for each format. Only missing lists may fall back to archived main-series PvP; show a compact generation/format/date badge, preserve exact forms, and never use historical data as Champions rank or ability/nature usage.
+- Introduction data priority is Scarlet/Violet, then Sword/Shield, then Champions. Audit every national number 1-1025 and preserve exact forms. Apply mainline base types/stats/ability slots and mode-specific moves/items/ability/nature distributions; never use their usage as Champions rank. Show only compact version/format/date badges. If all three lack recommendations, leave them unavailable rather than fabricate builds.
 - Ordinary abilities use a green shield icon; hidden abilities use a purple moon/star icon. Every recommended move has a native details element, collapsed by default, with Chinese mechanism explanations.

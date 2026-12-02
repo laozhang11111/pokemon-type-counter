@@ -1,4 +1,9 @@
 {
+  "priority": [
+    "朱／紫",
+    "剑／盾",
+    "宝可梦冠军"
+  ],
   "snapshot": "2025-01",
   "minimumRawCount": 30,
   "formats": [
@@ -35,30 +40,6 @@
       "sha256": "124a0110334ded764212f5965fc958798e685ad3175b5b31e63877fa8e186550"
     },
     {
-      "id": "gen7ou",
-      "mode": "single",
-      "generation": 7,
-      "label": "日／月 · 单打 OU",
-      "url": "https://www.smogon.com/stats/2025-01/chaos/gen7ou-0.json",
-      "sha256": "e24433e8bf6a1e9de2c06cf2ec0a278001747eb5b78a89f99b9c7ab25532c9bf"
-    },
-    {
-      "id": "gen6ou",
-      "mode": "single",
-      "generation": 6,
-      "label": "X／Y · 单打 OU",
-      "url": "https://www.smogon.com/stats/2025-01/chaos/gen6ou-0.json",
-      "sha256": "1e970bbde9fe584d85c35b444a39cb4f31f8196ac3ea3b775ed40f7e26b08334"
-    },
-    {
-      "id": "gen5ou",
-      "mode": "single",
-      "generation": 5,
-      "label": "黑／白 · 单打 OU",
-      "url": "https://www.smogon.com/stats/2025-01/chaos/gen5ou-0.json",
-      "sha256": "fce884403ec9031224d01da3b6f8e0d32ce1b875515fb34cc52f78f8d9d896b3"
-    },
-    {
       "id": "gen9vgc2025regg",
       "mode": "double",
       "generation": 9,
@@ -81,29 +62,13 @@
       "label": "剑／盾 · 双打 OU",
       "url": "https://www.smogon.com/stats/2025-01/chaos/gen8doublesou-0.json",
       "sha256": "c1e0f1c1731db46ee4dfb2445da25eacd4c1e0770d39ee1af23e0ba885912476"
-    },
-    {
-      "id": "gen7doublesou",
-      "mode": "double",
-      "generation": 7,
-      "label": "日／月 · 双打 OU",
-      "url": "https://www.smogon.com/stats/2025-01/chaos/gen7doublesou-0.json",
-      "sha256": "62968712d344d583f41091bb608dafa181ae34483e1209fadae359206c4b73c1"
-    },
-    {
-      "id": "gen6doublesou",
-      "mode": "double",
-      "generation": 6,
-      "label": "X／Y · 双打 OU",
-      "url": "https://www.smogon.com/stats/2025-01/chaos/gen6doublesou-0.json",
-      "sha256": "c9f4fa95892466879dfe78a279c96ae9df361d32d5d0f218e1f1da56549f389c"
     }
   ],
   "counts": {
-    "single": 459,
-    "double": 370
+    "single": 655,
+    "double": 568
   },
-  "catalogEntries": 2028,
+  "catalogEntries": 1509,
   "dexPackage": "@pkmn/dex@0.11.0",
   "metadataSources": {
     "moves": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_flavor_text.csv",

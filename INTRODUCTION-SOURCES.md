@@ -50,12 +50,14 @@ PokéAPI 的官方开源数据：https://github.com/PokeAPI/pokeapi/tree/master/
 - 地点按一级区域、二级子区域平铺；天气 / 特殊方式 / 明雷暗雷筛选。每种宝可梦一行，按筛选后的最低出现概率升序，完整展示全部匹配项。
 - 第三个 tab 第7节采用同样的独立字段列与逐地点聚合样式，另外保留任务条件列；“条件明细”可点击展开各条记录的对应关系，手机不用悬停也能核对。
 
-## 冠军缺失项的历史 PVP 补充
+## 朱紫、剑盾优先的正传 PVP 与属性校验
 
-保持所有原始 introduction JSON 不变。新增 `assets/pvp/<key>.json` 只在对应单/双打缺少招式或道具时使用，招式和道具各自保留冠军优先级。历史数据不补充冠军能力推荐、性格、排名，也不跨形态继承。按精确标准名称匹配，少量明确的雄性默认形态别名单独维护。
+按用户指定顺序选择：朱／紫 → 剑／盾 → 宝可梦冠军。基础属性、六项种族值与普通/隐藏特性槽按对应世代的合法形态读取；朱紫与剑盾均不支持且无冠军记录的物种，基础资料保留历史正传图鉴。原始 introduction JSON 与冠军排名仍保留，校验结果通过 `pvp-catalog.json` 的 profiles 显示层应用。加载完成前不展示未经校验的旧属性。
 
-统计使用 Smogon 2025-01 chaos 的原版世代规则：朱紫 BSS G、VGC G 优先，其次各世代 OU / Doubles OU；补充格式与 SHA256 记录在 `scripts/introduction/pvp-manifest.json`。每只宝可梦至少 30 条原始使用记录，保留选定格式所有已识别且正计数的道具/招式，不截断 Top N。采用率以招式/道具计数除以该宝可梦特性计数总和，未按招式总和归一化。不同赛制、世代均不合并。
+单/双打分别选取对应世代的完整分布。朱紫 BSS G、VGC G 优先，同世代 OU / Doubles OU / Ubers 补充，其次剑盾 OU / Doubles OU，最后回退冠军；保持精确形态及显式默认形态别名。仅真实使用记录至少30条的统计进入推荐；无样本时不编造配招。采用率除以该宝可梦特性计数总和，不按招式总和重新归一化，不截断 Top N，不混合不同赛制。使用这些分布的能力推荐率与性格也遵从相同来源，但不填充或替换冠军出场排名。
 
-`pvp-catalog.json` 为按世代去重的中文说明和数值；数值来自 `@pkmn/dex@0.11.0`，中文名称及基础效果来自 PokeAPI 与既有冠军投影。中文 flavor text 只选择正统回合制版本组，排除传说系列的“瞌睡”等不同机制。机制详情由对应世代目标、接触、粉末、声音、防守等结构化字段以及重点招式说明组成。
+Smogon 2025-01 各格式原始地址和 SHA256 在 `scripts/introduction/pvp-manifest.json`。按需加载 `assets/pvp/<key>.json`；`pvp-catalog.json` 存放分世代元数据及中文机制说明。数值来自 `@pkmn/dex@0.11.0`；中文名称/基础效果来自 PokeAPI 与既有投影。中文 flavor text 排除传说系列机制。针对重点招式补充粉末免疫、引导、治疗、守住等机制；所有招式详情默认折叠。
 
-生成步骤：下载 manifest 内各个 chaos 文件到忽略目录，另存 PokeAPI `move_flavor_text.csv` 为 `move-prose.csv`、`item_flavor_text.csv` 为 `item-flavor.csv`、`items.csv` 为 `items-csv.csv`。在临时 runtime 目录安装 `@pkmn/dex@0.11.0`，运行 `node scripts/introduction/export-pvp-dex.mjs RUNTIME_DIR PVP_CACHE/dex.json`，再执行 `python3 scripts/build-pvp-supplement.py --sources DEX_SOURCE_CACHE --pvp PVP_CACHE --projection CHAMPION_PROJECTION`。运行时不调用第三方服务。
+`pvp-audit.json` 对全国图鉴1–1025号及所有1194个物种/形态逐项记录基本资料和单/双打招式、道具来源及记录数。检查发现并修正显示层中的穿山王/阿罗拉穿山王种族值错配，以及土地云灵兽形态速度300的错误；原始值一同保留在检查记录中。
+
+复现：下载 manifest 内 chaos 文件到临时 PVP_CACHE。将 PokeAPI `move_flavor_text.csv` 存为 `move-prose.csv`、`item_flavor_text.csv` 存为 `item-flavor.csv`、`items.csv` 存为 `items-csv.csv`。临时 runtime 安装 `@pkmn/dex@0.11.0`，运行 `node scripts/introduction/export-pvp-dex.mjs RUNTIME_DIR PVP_CACHE/dex.json public/assets/introduction/index.json`，再运行 `python3 scripts/build-pvp-supplement.py --sources DEX_SOURCE_CACHE --pvp PVP_CACHE --projection CHAMPION_PROJECTION`。运行时不调用第三方服务。

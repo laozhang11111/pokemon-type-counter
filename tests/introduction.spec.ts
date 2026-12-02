@@ -15,7 +15,7 @@ test("introduces level-50 stats, sex, ordered chapters and independent nature", 
   const tabs = await page
     .locator(".perspective-switch button")
     .evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().top));
-  expect(new Set(tabs).size).toBe(2);
+  expect(new Set(tabs).size).toBe(3);
   await expect(page.locator(".dex-section")).toHaveCount(9);
   await expect(page.locator(".dex-stats")).toContainText("153");
   await expect(page.locator("#dex-2")).toContainText("雌性 12.5%");

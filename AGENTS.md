@@ -97,3 +97,5 @@ When any text-entry control loses focus, dismiss the simulated keyboard. If the 
 - Ordinary abilities use a green shield icon; hidden abilities use a purple moon/star icon. Every recommended move has a native details element, collapsed by default, with Chinese mechanism explanations.
 
 - Each form is a separate introduction entry, including regional forms, type-changing forms and verified additional forms. Never substitute a base species distribution or rank for a form flagged parentStats; keep unavailable form-specific data unavailable. The introduction catalogue currently has 1385 unique keys while national coverage remains 1025.
+
+- Fifth tab is 攻略. Its 剑盾「制约比试」 link opens /pokemon-counter/guides/restricted-sparring/ in a separate page. Cover all18 types, at least3 eligible Pokémon per type, four Sword/Shield-legal moves each, unique species/items within each team and explicit lead/backline order. Do not claim these reference teams are proven streak records.

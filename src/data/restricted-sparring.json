@@ -1,0 +1,2179 @@
+{
+  "title": "剑盾「制约比试」",
+  "goal": "18 属性五连胜参考队",
+  "teams": [
+    {
+      "type": "normal",
+      "label": "普通",
+      "plan": "多边兽Ｚ负责特攻清场；卡比兽承受特殊攻击，童偶熊用吸取拳处理岩石与钢。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "porygon-z",
+          "name": "多边兽乙型",
+          "id": 474,
+          "types": [
+            "normal"
+          ],
+          "ability": "适应力",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Tri Attack",
+              "nameZh": "三重攻击",
+              "effect": "有20%的机率会让对手陷入麻痹、灼伤、冰冻之中的一种状态。"
+            },
+            {
+              "name": "Shadow Ball",
+              "nameZh": "暗影球",
+              "effect": "有20%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Psychic",
+              "nameZh": "精神强念",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "snorlax",
+          "name": "卡比兽",
+          "id": 143,
+          "types": [
+            "normal"
+          ],
+          "ability": "厚脂肪",
+          "nature": "慎重",
+          "evs": "HP252 / 特防252 / 防御4",
+          "moves": [
+            {
+              "name": "Body Slam",
+              "nameZh": "泰山压顶",
+              "effect": "有30%的机率会让对手陷入麻痹状态。对变小状态的对手的威力会变为2倍，且必定会命中。"
+            },
+            {
+              "name": "Crunch",
+              "nameZh": "咬碎",
+              "effect": "有20%的机率会让对手的防御降低1阶。"
+            },
+            {
+              "name": "Curse",
+              "nameZh": "诅咒",
+              "effect": "会让自己的HP减少最大HP的1/2，让对手陷入咒术状态。（幽灵属性）会让自己的速度降低1阶，攻击、防御提高1阶。（其他属性）"
+            },
+            {
+              "name": "Rest",
+              "nameZh": "睡觉",
+              "effect": "会让自己的HP完全回复，且会治愈异常状态。在2回合内会陷入睡眠状态。HP全满时会失败。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "bewear",
+          "name": "穿着熊",
+          "id": 760,
+          "types": [
+            "normal",
+            "fighting"
+          ],
+          "ability": "毛茸茸",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Drain Punch",
+              "nameZh": "吸取拳",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Body Slam",
+              "nameZh": "泰山压顶",
+              "effect": "有30%的机率会让对手陷入麻痹状态。对变小状态的对手的威力会变为2倍，且必定会命中。"
+            },
+            {
+              "name": "Darkest Lariat",
+              "nameZh": "ＤＤ金勾臂",
+              "effect": "会无视对手的能力变化给予伤害。"
+            },
+            {
+              "name": "Ice Punch",
+              "nameZh": "冰冻拳",
+              "effect": "有10%的机率会让对手陷入冰冻状态。"
+            }
+          ],
+          "item": "突击背心",
+          "itemEffect": "会变得富有攻击性的背心。虽然携带后特防会提高，但会无法使出变化招式。"
+        }
+      ]
+    },
+    {
+      "type": "fire",
+      "label": "火",
+      "plan": "闪焰王牌用极巨拳斗提攻击、极巨飞冲提速；地面招式优先换加热洛托姆。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "cinderace",
+          "name": "闪焰王牌",
+          "id": 815,
+          "types": [
+            "fire"
+          ],
+          "ability": "自由者",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Blaze Kick",
+              "nameZh": "火焰踢",
+              "effect": "有10%的机率会让对手陷入灼伤状态。能以易中要害+1进行攻击。"
+            },
+            {
+              "name": "Bounce",
+              "nameZh": "弹跳",
+              "effect": "会在使用的回合变为空中状态，并在下一回合进行攻击。有30%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Low Sweep",
+              "nameZh": "下盘踢",
+              "effect": "会让对手的速度降低1阶。"
+            },
+            {
+              "name": "Iron Head",
+              "nameZh": "铁头",
+              "effect": "有20%的机率会让对手畏缩。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "rotom-heat",
+          "name": "加热洛托姆",
+          "id": 10008,
+          "types": [
+            "electric",
+            "fire"
+          ],
+          "ability": "飘浮",
+          "nature": "大胆",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Overheat",
+              "nameZh": "过热",
+              "effect": "会让自己的特攻降低2阶。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Will-O-Wisp",
+              "nameZh": "鬼火",
+              "effect": "会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Protect",
+              "nameZh": "守住",
+              "effect": "在使用的回合内，会在对手的招式中守护自己。连续使用时，成功率会变为上次使用时的1/3。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "chandelure",
+          "name": "水晶灯火灵",
+          "id": 609,
+          "types": [
+            "ghost",
+            "fire"
+          ],
+          "ability": "引火",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Flamethrower",
+              "nameZh": "喷射火焰",
+              "effect": "有10%的机率会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Shadow Ball",
+              "nameZh": "暗影球",
+              "effect": "有20%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Energy Ball",
+              "nameZh": "能量球",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Psychic",
+              "nameZh": "精神强念",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            }
+          ],
+          "item": "讲究围巾",
+          "itemEffect": "速度会变为1.5倍，但一旦使出招式，直到替换为止就会变得只能使出该招式。"
+        }
+      ]
+    },
+    {
+      "type": "water",
+      "label": "水",
+      "plan": "暴鲤龙用自信过度提高攻击；电招式换海兔兽，草招式避免让海兔兽硬接。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "gyarados",
+          "name": "暴鲤龙",
+          "id": 130,
+          "types": [
+            "water",
+            "flying"
+          ],
+          "ability": "自信过度",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Waterfall",
+              "nameZh": "攀瀑",
+              "effect": "有20%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Bounce",
+              "nameZh": "弹跳",
+              "effect": "会在使用的回合变为空中状态，并在下一回合进行攻击。有30%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Power Whip",
+              "nameZh": "强力鞭打",
+              "effect": "激烈地挥舞青藤或触手摔打对手进行攻击。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "gastrodon",
+          "name": "海兔兽",
+          "id": 423,
+          "types": [
+            "water",
+            "ground"
+          ],
+          "ability": "引水",
+          "nature": "温和",
+          "evs": "HP252 / 特防252 / 防御4",
+          "moves": [
+            {
+              "name": "Scald",
+              "nameZh": "热水",
+              "effect": "有30%的机率会让对手陷入灼伤状态。会治愈对手的冰冻状态。使用后会治愈自己的冰冻状态。"
+            },
+            {
+              "name": "Earth Power",
+              "nameZh": "大地之力",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Recover",
+              "nameZh": "自我再生",
+              "effect": "会让自己的HP回复最大HP的1/2。"
+            },
+            {
+              "name": "Ice Beam",
+              "nameZh": "冰冻光束",
+              "effect": "有10%的机率会让对手陷入冰冻状态。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "rotom-wash",
+          "name": "清洗洛托姆",
+          "id": 10009,
+          "types": [
+            "electric",
+            "water"
+          ],
+          "ability": "飘浮",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Hydro Pump",
+              "nameZh": "水炮",
+              "effect": "向对手猛烈地喷射大量水流进行攻击。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Volt Switch",
+              "nameZh": "伏特替换",
+              "effect": "攻击后，会和同行队伍中的其他宝可梦进行替换。"
+            },
+            {
+              "name": "Trick",
+              "nameZh": "戏法",
+              "effect": "会将对手和自己携带的道具互换。"
+            }
+          ],
+          "item": "讲究围巾",
+          "itemEffect": "速度会变为1.5倍，但一旦使出招式，直到替换为止就会变得只能使出该招式。"
+        }
+      ]
+    },
+    {
+      "type": "electric",
+      "label": "电",
+      "plan": "卡璞・鸣鸣首发输出；地面招式优先换加热洛托姆，吃到大伤害再安排自爆磁怪收尾。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "tapu-koko",
+          "name": "卡璞・鸣鸣",
+          "id": 785,
+          "types": [
+            "electric",
+            "fairy"
+          ],
+          "ability": "电气制造者",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Dazzling Gleam",
+              "nameZh": "魔法闪耀",
+              "effect": "向对手发射强光，并给予伤害。"
+            },
+            {
+              "name": "Grass Knot",
+              "nameZh": "打草结",
+              "effect": "对手越重，威力就会越大。威力为20～120。"
+            },
+            {
+              "name": "Calm Mind",
+              "nameZh": "冥想",
+              "effect": "会让自己的特攻、特防提高1阶。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "rotom-heat",
+          "name": "加热洛托姆",
+          "id": 10008,
+          "types": [
+            "electric",
+            "fire"
+          ],
+          "ability": "飘浮",
+          "nature": "大胆",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Overheat",
+              "nameZh": "过热",
+              "effect": "会让自己的特攻降低2阶。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Will-O-Wisp",
+              "nameZh": "鬼火",
+              "effect": "会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Protect",
+              "nameZh": "守住",
+              "effect": "在使用的回合内，会在对手的招式中守护自己。连续使用时，成功率会变为上次使用时的1/3。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "magnezone",
+          "name": "自爆磁怪",
+          "id": 462,
+          "types": [
+            "electric",
+            "steel"
+          ],
+          "ability": "结实",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Flash Cannon",
+              "nameZh": "加农光炮",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Body Press",
+              "nameZh": "扑击",
+              "effect": "此招式会以防御的数值而不是攻击的数值来决定伤害。"
+            },
+            {
+              "name": "Volt Switch",
+              "nameZh": "伏特替换",
+              "effect": "攻击后，会和同行队伍中的其他宝可梦进行替换。"
+            }
+          ],
+          "item": "突击背心",
+          "itemEffect": "会变得富有攻击性的背心。虽然携带后特防会提高，但会无法使出变化招式。"
+        }
+      ]
+    },
+    {
+      "type": "grass",
+      "label": "草",
+      "plan": "轰擂金刚猩首发；火系压力交厚脂肪丰蜜龙，坚果哑铃用寄生种子与守住缓冲。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "rillaboom",
+          "name": "轰擂金刚猩",
+          "id": 812,
+          "types": [
+            "grass"
+          ],
+          "ability": "青草制造者",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Grassy Glide",
+              "nameZh": "青草滑梯",
+              "effect": "若受到青草场地状态的效果影响，则会变为优先度+1。"
+            },
+            {
+              "name": "Drain Punch",
+              "nameZh": "吸取拳",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "High Horsepower",
+              "nameZh": "十万马力",
+              "effect": "使出全身力量，猛攻对手。"
+            },
+            {
+              "name": "Acrobatics",
+              "nameZh": "杂技",
+              "effect": "若自己没有携带道具，则威力会变为2倍。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "ferrothorn",
+          "name": "坚果哑铃",
+          "id": 598,
+          "types": [
+            "grass",
+            "steel"
+          ],
+          "ability": "铁刺",
+          "nature": "悠闲",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Power Whip",
+              "nameZh": "强力鞭打",
+              "effect": "激烈地挥舞青藤或触手摔打对手进行攻击。"
+            },
+            {
+              "name": "Gyro Ball",
+              "nameZh": "陀螺球",
+              "effect": "自己的速度比对手越低，威力就会越大。威力为1～150。"
+            },
+            {
+              "name": "Leech Seed",
+              "nameZh": "寄生种子",
+              "effect": "会让对手陷入寄生种子状态。"
+            },
+            {
+              "name": "Protect",
+              "nameZh": "守住",
+              "effect": "在使用的回合内，会在对手的招式中守护自己。连续使用时，成功率会变为上次使用时的1/3。"
+            }
+          ],
+          "item": "凸凸头盔",
+          "itemEffect": "受到接触类招式影响时，会给予对手其最大HP的1/6的伤害。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "appletun",
+          "name": "丰蜜龙",
+          "id": 842,
+          "types": [
+            "grass",
+            "dragon"
+          ],
+          "ability": "厚脂肪",
+          "nature": "温和",
+          "evs": "HP252 / 特防252 / 防御4",
+          "moves": [
+            {
+              "name": "Apple Acid",
+              "nameZh": "苹果酸",
+              "effect": "会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Dragon Pulse",
+              "nameZh": "龙之波动",
+              "effect": "从大大的口中掀起冲击波攻击对手。"
+            },
+            {
+              "name": "Recover",
+              "nameZh": "自我再生",
+              "effect": "会让自己的HP回复最大HP的1/2。"
+            },
+            {
+              "name": "Leech Seed",
+              "nameZh": "寄生种子",
+              "effect": "会让对手陷入寄生种子状态。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        }
+      ]
+    },
+    {
+      "type": "ice",
+      "label": "冰",
+      "plan": "玛狃拉首发；拉普拉斯分担火系压力，九尾在冰雹中用极光幕保护后续队友。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "weavile",
+          "name": "玛狃拉",
+          "id": 461,
+          "types": [
+            "dark",
+            "ice"
+          ],
+          "ability": "压迫感",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Triple Axel",
+              "nameZh": "三旋击",
+              "effect": "会连续进行3次攻击，第1次的威力为20，第2次的威力为40，第3次的威力为60。途中招式落空时，攻击会结束。"
+            },
+            {
+              "name": "Night Slash",
+              "nameZh": "暗袭要害",
+              "effect": "会以易中要害+1来进行攻击。"
+            },
+            {
+              "name": "Low Kick",
+              "nameZh": "踢倒",
+              "effect": "对手越重，威力就会越大。威力为20～120。"
+            },
+            {
+              "name": "Ice Shard",
+              "nameZh": "冰砾",
+              "effect": "瞬间制作冰块，快速地扔向对手。必定能够先制攻击。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "lapras",
+          "name": "拉普拉斯",
+          "id": 131,
+          "types": [
+            "water",
+            "ice"
+          ],
+          "ability": "储水",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Surf",
+              "nameZh": "冲浪",
+              "effect": "对水中状态的对手的威力会变为2倍。"
+            },
+            {
+              "name": "Ice Beam",
+              "nameZh": "冰冻光束",
+              "effect": "有10%的机率会让对手陷入冰冻状态。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Rest",
+              "nameZh": "睡觉",
+              "effect": "会让自己的HP完全回复，且会治愈异常状态。在2回合内会陷入睡眠状态。HP全满时会失败。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "ninetales-alola",
+          "name": "九尾（阿罗拉的样子）",
+          "id": 10104,
+          "types": [
+            "ice",
+            "fairy"
+          ],
+          "ability": "降雪",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Aurora Veil",
+              "nameZh": "极光幕",
+              "effect": "在5回合内，会让我方场地变为极光幕状态。只有在下雪状态时才能使用。"
+            },
+            {
+              "name": "Freeze-Dry",
+              "nameZh": "冷冻干燥",
+              "effect": "对水属性的对手也会效果绝佳。"
+            },
+            {
+              "name": "Moonblast",
+              "nameZh": "月亮之力",
+              "effect": "有10%的机率会让对手的特攻降低1阶。"
+            },
+            {
+              "name": "Nasty Plot",
+              "nameZh": "诡计",
+              "effect": "会让自己的特攻提高2阶。"
+            }
+          ],
+          "item": "光之黏土",
+          "itemEffect": "使出光墙、反射壁、极光幕时，持续时间会延长3回合。（合计8回合）"
+        }
+      ]
+    },
+    {
+      "type": "fighting",
+      "label": "格斗",
+      "plan": "连击流武道熊师首发；路卡利欧补钢系打点，修建老匠用吸取拳续航。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "urshifu-rapid-strike",
+          "name": "武道熊师（连击流）",
+          "id": 10191,
+          "types": [
+            "fighting",
+            "water"
+          ],
+          "ability": "无形拳",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Surging Strikes",
+              "nameZh": "水流连打",
+              "effect": "将水之流派修炼至大成的仿若行云流水般的３次连击。必定会击中要害。"
+            },
+            {
+              "name": "Drain Punch",
+              "nameZh": "吸取拳",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Ice Punch",
+              "nameZh": "冰冻拳",
+              "effect": "有10%的机率会让对手陷入冰冻状态。"
+            },
+            {
+              "name": "Aerial Ace",
+              "nameZh": "燕返",
+              "effect": "必定会命中对手。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "lucario",
+          "name": "路卡利欧",
+          "id": 448,
+          "types": [
+            "fighting",
+            "steel"
+          ],
+          "ability": "精神力",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Meteor Mash",
+              "nameZh": "彗星拳",
+              "effect": "有20%的机率会让自己的攻击提高1阶。"
+            },
+            {
+              "name": "Bullet Punch",
+              "nameZh": "子弹拳",
+              "effect": "向对手使出如子弹般快速而坚硬的拳头。必定能够先制攻击。"
+            },
+            {
+              "name": "Drain Punch",
+              "nameZh": "吸取拳",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Ice Punch",
+              "nameZh": "冰冻拳",
+              "effect": "有10%的机率会让对手陷入冰冻状态。"
+            }
+          ],
+          "item": "生命宝珠",
+          "itemEffect": "招式的威力会变为1.3倍，但每当成功使出攻击时，都会减少最大HP的1/10。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "conkeldurr",
+          "name": "修建老匠",
+          "id": 534,
+          "types": [
+            "fighting"
+          ],
+          "ability": "毅力",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Drain Punch",
+              "nameZh": "吸取拳",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Mach Punch",
+              "nameZh": "音速拳",
+              "effect": "以迅雷不及掩耳之势出拳。必定能够先制攻击。"
+            },
+            {
+              "name": "Thunder Punch",
+              "nameZh": "雷电拳",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Payback",
+              "nameZh": "以牙还牙",
+              "effect": "在对手之后进行攻击时，威力会变为2倍。"
+            }
+          ],
+          "item": "火焰宝珠",
+          "itemEffect": "触碰后会放出热量的神奇宝珠。携带后，在战斗时会变成灼伤状态。"
+        }
+      ]
+    },
+    {
+      "type": "poison",
+      "label": "毒",
+      "plan": "虚吾伊德首发触发异兽提升；遇到地面攻击换叉字蝠，超坏星处理强化与异常压力。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "nihilego",
+          "name": "虚吾伊德",
+          "id": 793,
+          "types": [
+            "rock",
+            "poison"
+          ],
+          "ability": "异兽提升",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Power Gem",
+              "nameZh": "力量宝石",
+              "effect": "发射如宝石般闪耀的光芒攻击对手。"
+            },
+            {
+              "name": "Sludge Wave",
+              "nameZh": "污泥波",
+              "effect": "有10%的机率会让对手陷入中毒状态。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Grass Knot",
+              "nameZh": "打草结",
+              "effect": "对手越重，威力就会越大。威力为20～120。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "toxapex",
+          "name": "超坏星",
+          "id": 748,
+          "types": [
+            "poison",
+            "water"
+          ],
+          "ability": "再生力",
+          "nature": "大胆",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Scald",
+              "nameZh": "热水",
+              "effect": "有30%的机率会让对手陷入灼伤状态。会治愈对手的冰冻状态。使用后会治愈自己的冰冻状态。"
+            },
+            {
+              "name": "Recover",
+              "nameZh": "自我再生",
+              "effect": "会让自己的HP回复最大HP的1/2。"
+            },
+            {
+              "name": "Haze",
+              "nameZh": "黑雾",
+              "effect": "会消除整个场地的能力变化。"
+            },
+            {
+              "name": "Toxic",
+              "nameZh": "剧毒",
+              "effect": "让对手陷入剧毒状态。由毒属性使用时必定会命中对手。"
+            }
+          ],
+          "item": "黑色污泥",
+          "itemEffect": "携带后，毒属性的宝可梦会缓缓回复ＨＰ。其他属性的话，ＨＰ则会减少。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "crobat",
+          "name": "叉字蝠",
+          "id": 169,
+          "types": [
+            "poison",
+            "flying"
+          ],
+          "ability": "精神力",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Brave Bird",
+              "nameZh": "勇鸟猛攻",
+              "effect": "自己也会受到给予的伤害的1/3。"
+            },
+            {
+              "name": "Cross Poison",
+              "nameZh": "十字毒刃",
+              "effect": "有10%的机率会让对手陷入中毒状态。会以易中要害+1进行攻击。"
+            },
+            {
+              "name": "Leech Life",
+              "nameZh": "吸血",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Taunt",
+              "nameZh": "挑衅",
+              "effect": "会让对手陷入挑衅状态。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        }
+      ]
+    },
+    {
+      "type": "ground",
+      "label": "地面",
+      "plan": "龙头地鼠首发；水系招式换海兔兽，烈咬陆鲨作为物攻后备与补盲。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "excadrill",
+          "name": "龙头地鼠",
+          "id": 530,
+          "types": [
+            "ground",
+            "steel"
+          ],
+          "ability": "破格",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Iron Head",
+              "nameZh": "铁头",
+              "effect": "有20%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Rock Slide",
+              "nameZh": "岩崩",
+              "effect": "有30%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Brick Break",
+              "nameZh": "劈瓦",
+              "effect": "会解除对手场地的光墙、反射壁、极光幕状态并进行攻击。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "gastrodon",
+          "name": "海兔兽",
+          "id": 423,
+          "types": [
+            "water",
+            "ground"
+          ],
+          "ability": "引水",
+          "nature": "温和",
+          "evs": "HP252 / 特防252 / 防御4",
+          "moves": [
+            {
+              "name": "Scald",
+              "nameZh": "热水",
+              "effect": "有30%的机率会让对手陷入灼伤状态。会治愈对手的冰冻状态。使用后会治愈自己的冰冻状态。"
+            },
+            {
+              "name": "Earth Power",
+              "nameZh": "大地之力",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Recover",
+              "nameZh": "自我再生",
+              "effect": "会让自己的HP回复最大HP的1/2。"
+            },
+            {
+              "name": "Ice Beam",
+              "nameZh": "冰冻光束",
+              "effect": "有10%的机率会让对手陷入冰冻状态。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "garchomp",
+          "name": "烈咬陆鲨",
+          "id": 445,
+          "types": [
+            "dragon",
+            "ground"
+          ],
+          "ability": "粗糙皮肤",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Dragon Claw",
+              "nameZh": "龙爪",
+              "effect": "用尖锐的巨爪劈开对手进行攻击。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Fire Fang",
+              "nameZh": "火焰牙",
+              "effect": "有10%的机率会让对手陷入灼伤状态。有10%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Swords Dance",
+              "nameZh": "剑舞",
+              "effect": "会让自己的攻击提高2阶。"
+            }
+          ],
+          "item": "凸凸头盔",
+          "itemEffect": "受到接触类招式影响时，会给予对手其最大HP的1/6的伤害。"
+        }
+      ]
+    },
+    {
+      "type": "flying",
+      "label": "飞行",
+      "plan": "暴鲤龙首发，电系威胁优先考虑快龙；钢铠鸦负责分担岩石招式与物理压力。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "gyarados",
+          "name": "暴鲤龙",
+          "id": 130,
+          "types": [
+            "water",
+            "flying"
+          ],
+          "ability": "自信过度",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Waterfall",
+              "nameZh": "攀瀑",
+              "effect": "有20%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Bounce",
+              "nameZh": "弹跳",
+              "effect": "会在使用的回合变为空中状态，并在下一回合进行攻击。有30%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Power Whip",
+              "nameZh": "强力鞭打",
+              "effect": "激烈地挥舞青藤或触手摔打对手进行攻击。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "corviknight",
+          "name": "钢铠鸦",
+          "id": 823,
+          "types": [
+            "flying",
+            "steel"
+          ],
+          "ability": "压迫感",
+          "nature": "淘气",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Brave Bird",
+              "nameZh": "勇鸟猛攻",
+              "effect": "自己也会受到给予的伤害的1/3。"
+            },
+            {
+              "name": "Body Press",
+              "nameZh": "扑击",
+              "effect": "此招式会以防御的数值而不是攻击的数值来决定伤害。"
+            },
+            {
+              "name": "Roost",
+              "nameZh": "羽栖",
+              "effect": "会让自己的HP回复最大HP的1/2。由飞行属性使用时，在此回合内将不再是飞行属性。"
+            },
+            {
+              "name": "Bulk Up",
+              "nameZh": "健美",
+              "effect": "会让自己的攻击、防御提高1阶。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "dragonite",
+          "name": "快龙",
+          "id": 149,
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "ability": "多重鳞片",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Dragon Claw",
+              "nameZh": "龙爪",
+              "effect": "用尖锐的巨爪劈开对手进行攻击。"
+            },
+            {
+              "name": "Fire Punch",
+              "nameZh": "火焰拳",
+              "effect": "有10%的机率会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Extreme Speed",
+              "nameZh": "神速",
+              "effect": "以迅雷不及掩耳之势猛撞向对手进行攻击。必定能够先制攻击。"
+            },
+            {
+              "name": "Dragon Dance",
+              "nameZh": "龙之舞",
+              "effect": "会让自己的攻击、速度提高1阶。"
+            }
+          ],
+          "item": "木子果",
+          "itemEffect": "可以治愈所有异常状态、混乱状态。使用1次后就会在该次对战中消失。"
+        }
+      ]
+    },
+    {
+      "type": "psychic",
+      "label": "超能力",
+      "plan": "拉帝欧斯首发提供广泛打点；呆壳兽用再生力与偷懒续航，巨金怪补钢系打点。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "latios",
+          "name": "拉帝欧斯",
+          "id": 381,
+          "types": [
+            "dragon",
+            "psychic"
+          ],
+          "ability": "飘浮",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Psychic",
+              "nameZh": "精神强念",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Dragon Pulse",
+              "nameZh": "龙之波动",
+              "effect": "从大大的口中掀起冲击波攻击对手。"
+            },
+            {
+              "name": "Aura Sphere",
+              "nameZh": "波导弹",
+              "effect": "必定会命中对手。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "slowbro",
+          "name": "呆壳兽",
+          "id": 80,
+          "types": [
+            "water",
+            "psychic"
+          ],
+          "ability": "再生力",
+          "nature": "大胆",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Scald",
+              "nameZh": "热水",
+              "effect": "有30%的机率会让对手陷入灼伤状态。会治愈对手的冰冻状态。使用后会治愈自己的冰冻状态。"
+            },
+            {
+              "name": "Psychic",
+              "nameZh": "精神强念",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Slack Off",
+              "nameZh": "偷懒",
+              "effect": "会让自己的HP回复最大HP的1/2。"
+            },
+            {
+              "name": "Calm Mind",
+              "nameZh": "冥想",
+              "effect": "会让自己的特攻、特防提高1阶。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "metagross",
+          "name": "巨金怪",
+          "id": 376,
+          "types": [
+            "steel",
+            "psychic"
+          ],
+          "ability": "恒净之躯",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Meteor Mash",
+              "nameZh": "彗星拳",
+              "effect": "有20%的机率会让自己的攻击提高1阶。"
+            },
+            {
+              "name": "Zen Headbutt",
+              "nameZh": "意念头锤",
+              "effect": "有20%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Bullet Punch",
+              "nameZh": "子弹拳",
+              "effect": "向对手使出如子弹般快速而坚硬的拳头。必定能够先制攻击。"
+            }
+          ],
+          "item": "突击背心",
+          "itemEffect": "会变得富有攻击性的背心。虽然携带后特防会提高，但会无法使出变化招式。"
+        }
+      ]
+    },
+    {
+      "type": "bug",
+      "label": "虫",
+      "plan": "巨钳螳螂首发；火系招式优先换水泡滴蛛霸，火神蛾可在安全回合蝶舞。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "scizor",
+          "name": "巨钳螳螂",
+          "id": 212,
+          "types": [
+            "bug",
+            "steel"
+          ],
+          "ability": "技术高手",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Bullet Punch",
+              "nameZh": "子弹拳",
+              "effect": "向对手使出如子弹般快速而坚硬的拳头。必定能够先制攻击。"
+            },
+            {
+              "name": "X-Scissor",
+              "nameZh": "十字剪",
+              "effect": "将镰刀或爪子像剪刀般地交叉，顺势劈开对手。"
+            },
+            {
+              "name": "Dual Wingbeat",
+              "nameZh": "双翼",
+              "effect": "会连续攻击2次。"
+            },
+            {
+              "name": "Brick Break",
+              "nameZh": "劈瓦",
+              "effect": "会解除对手场地的光墙、反射壁、极光幕状态并进行攻击。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "volcarona",
+          "name": "火神蛾",
+          "id": 637,
+          "types": [
+            "bug",
+            "fire"
+          ],
+          "ability": "火焰之躯",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Fiery Dance",
+              "nameZh": "火之舞",
+              "effect": "有50%的机率会让自己的特攻提高1阶。"
+            },
+            {
+              "name": "Bug Buzz",
+              "nameZh": "虫鸣",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Giga Drain",
+              "nameZh": "终极吸取",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Quiver Dance",
+              "nameZh": "蝶舞",
+              "effect": "会让自己的特攻、特防、速度提高1阶。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "araquanid",
+          "name": "滴蛛霸",
+          "id": 752,
+          "types": [
+            "water",
+            "bug"
+          ],
+          "ability": "水泡",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Liquidation",
+              "nameZh": "水流裂破",
+              "effect": "有20%的机率会让对手的防御降低1阶。"
+            },
+            {
+              "name": "Leech Life",
+              "nameZh": "吸血",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Crunch",
+              "nameZh": "咬碎",
+              "effect": "有20%的机率会让对手的防御降低1阶。"
+            },
+            {
+              "name": "Mirror Coat",
+              "nameZh": "镜面反射",
+              "effect": "会将在使用的回合受到的来自对手的特殊招式的伤害变为2倍返还给对手。"
+            }
+          ],
+          "item": "突击背心",
+          "itemEffect": "会变得富有攻击性的背心。虽然携带后特防会提高，但会无法使出变化招式。"
+        }
+      ]
+    },
+    {
+      "type": "rock",
+      "label": "岩石",
+      "plan": "班基拉斯首发；水系招式换引水摇篮百合，地面招式可换化石翼龙。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "tyranitar",
+          "name": "班基拉斯",
+          "id": 248,
+          "types": [
+            "rock",
+            "dark"
+          ],
+          "ability": "扬沙",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Rock Slide",
+              "nameZh": "岩崩",
+              "effect": "有30%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Crunch",
+              "nameZh": "咬碎",
+              "effect": "有20%的机率会让对手的防御降低1阶。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Brick Break",
+              "nameZh": "劈瓦",
+              "effect": "会解除对手场地的光墙、反射壁、极光幕状态并进行攻击。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "cradily",
+          "name": "摇篮百合",
+          "id": 346,
+          "types": [
+            "rock",
+            "grass"
+          ],
+          "ability": "引水",
+          "nature": "温和",
+          "evs": "HP252 / 特防252 / 防御4",
+          "moves": [
+            {
+              "name": "Giga Drain",
+              "nameZh": "终极吸取",
+              "effect": "会让自己的HP回复给予对手伤害的1/2。"
+            },
+            {
+              "name": "Ancient Power",
+              "nameZh": "原始之力",
+              "effect": "有10%的机率会让自己的攻击、防御、特攻、特防、速度提高1阶。"
+            },
+            {
+              "name": "Recover",
+              "nameZh": "自我再生",
+              "effect": "会让自己的HP回复最大HP的1/2。"
+            },
+            {
+              "name": "Earth Power",
+              "nameZh": "大地之力",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "aerodactyl",
+          "name": "化石翼龙",
+          "id": 142,
+          "types": [
+            "rock",
+            "flying"
+          ],
+          "ability": "压迫感",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Dual Wingbeat",
+              "nameZh": "双翼",
+              "effect": "会连续攻击2次。"
+            },
+            {
+              "name": "Rock Slide",
+              "nameZh": "岩崩",
+              "effect": "有30%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Roost",
+              "nameZh": "羽栖",
+              "effect": "会让自己的HP回复最大HP的1/2。由飞行属性使用时，在此回合内将不再是飞行属性。"
+            }
+          ],
+          "item": "生命宝珠",
+          "itemEffect": "招式的威力会变为1.3倍，但每当成功使出攻击时，都会减少最大HP的1/10。"
+        }
+      ]
+    },
+    {
+      "type": "ghost",
+      "label": "幽灵",
+      "plan": "耿鬼首发；坚盾剑怪借盾形态与王者盾牌调整，多龙巴鲁托用龙箭清理残局。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "gengar",
+          "name": "耿鬼",
+          "id": 94,
+          "types": [
+            "ghost",
+            "poison"
+          ],
+          "ability": "咒术之躯",
+          "nature": "胆小",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Shadow Ball",
+              "nameZh": "暗影球",
+              "effect": "有20%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Sludge Bomb",
+              "nameZh": "污泥炸弹",
+              "effect": "有30%的机率会让对手陷入中毒状态。"
+            },
+            {
+              "name": "Dazzling Gleam",
+              "nameZh": "魔法闪耀",
+              "effect": "向对手发射强光，并给予伤害。"
+            },
+            {
+              "name": "Energy Ball",
+              "nameZh": "能量球",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "aegislash-shield",
+          "name": "坚盾剑怪",
+          "id": 681,
+          "types": [
+            "steel",
+            "ghost"
+          ],
+          "ability": "战斗切换",
+          "nature": "冷静",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Shadow Ball",
+              "nameZh": "暗影球",
+              "effect": "有20%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Flash Cannon",
+              "nameZh": "加农光炮",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Shadow Sneak",
+              "nameZh": "影子偷袭",
+              "effect": "伸长影子，从对手的背后进行攻击。必定能够先制攻击。"
+            },
+            {
+              "name": "King's Shield",
+              "nameZh": "王者盾牌",
+              "effect": "在使用的回合内，会在对手的招式中守护自己，且会让对自己使出接触类招式的对手的攻击降低1阶。会进行形态变化，变为盾牌形态。连续使用时，成功率会变为上次使用时的1/3。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "dragapult",
+          "name": "多龙巴鲁托",
+          "id": 887,
+          "types": [
+            "dragon",
+            "ghost"
+          ],
+          "ability": "穿透",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Dragon Darts",
+              "nameZh": "龙箭",
+              "effect": "会连续攻击2次。若对手有2只宝可梦，则会对它们各进行1次攻击。"
+            },
+            {
+              "name": "Phantom Force",
+              "nameZh": "潜灵奇袭",
+              "effect": "会在使用的回合变为潜伏状态，并在下一回合进行攻击。会解除守住、看穿等效果并进行攻击。"
+            },
+            {
+              "name": "Steel Wing",
+              "nameZh": "钢翼",
+              "effect": "有10%的机率会让自己的防御提高1阶。"
+            },
+            {
+              "name": "U-turn",
+              "nameZh": "急速折返",
+              "effect": "攻击后，会和同行队伍中的其他宝可梦进行替换。"
+            }
+          ],
+          "item": "讲究头带",
+          "itemEffect": "有点讲究的头带。虽然携带后攻击会提高，但只能使出相同的招式。"
+        }
+      ]
+    },
+    {
+      "type": "dragon",
+      "label": "龙",
+      "plan": "烈咬陆鲨首发；铝钢龙分担冰与妖精压力，快龙靠多重鳞片与羽栖续航。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "garchomp",
+          "name": "烈咬陆鲨",
+          "id": 445,
+          "types": [
+            "dragon",
+            "ground"
+          ],
+          "ability": "粗糙皮肤",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Dragon Claw",
+              "nameZh": "龙爪",
+              "effect": "用尖锐的巨爪劈开对手进行攻击。"
+            },
+            {
+              "name": "Fire Fang",
+              "nameZh": "火焰牙",
+              "effect": "有10%的机率会让对手陷入灼伤状态。有10%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Rock Slide",
+              "nameZh": "岩崩",
+              "effect": "有30%的机率会让对手畏缩。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "duraludon",
+          "name": "铝钢龙",
+          "id": 884,
+          "types": [
+            "steel",
+            "dragon"
+          ],
+          "ability": "轻金属",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Flash Cannon",
+              "nameZh": "加农光炮",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Dragon Pulse",
+              "nameZh": "龙之波动",
+              "effect": "从大大的口中掀起冲击波攻击对手。"
+            },
+            {
+              "name": "Thunderbolt",
+              "nameZh": "十万伏特",
+              "effect": "有10%的机率会让对手陷入麻痹状态。"
+            },
+            {
+              "name": "Body Press",
+              "nameZh": "扑击",
+              "effect": "此招式会以防御的数值而不是攻击的数值来决定伤害。"
+            }
+          ],
+          "item": "突击背心",
+          "itemEffect": "会变得富有攻击性的背心。虽然携带后特防会提高，但会无法使出变化招式。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "dragonite",
+          "name": "快龙",
+          "id": 149,
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "ability": "多重鳞片",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Dragon Dance",
+              "nameZh": "龙之舞",
+              "effect": "会让自己的攻击、速度提高1阶。"
+            },
+            {
+              "name": "Dragon Claw",
+              "nameZh": "龙爪",
+              "effect": "用尖锐的巨爪劈开对手进行攻击。"
+            },
+            {
+              "name": "Fire Punch",
+              "nameZh": "火焰拳",
+              "effect": "有10%的机率会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Roost",
+              "nameZh": "羽栖",
+              "effect": "会让自己的HP回复最大HP的1/2。由飞行属性使用时，在此回合内将不再是飞行属性。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        }
+      ]
+    },
+    {
+      "type": "dark",
+      "label": "恶",
+      "plan": "流氓鳄用自信过度强化；秃鹰娜承接地面与物理招式，妖精威胁交龙王蝎处理。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "krookodile",
+          "name": "流氓鳄",
+          "id": 553,
+          "types": [
+            "ground",
+            "dark"
+          ],
+          "ability": "自信过度",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Crunch",
+              "nameZh": "咬碎",
+              "effect": "有20%的机率会让对手的防御降低1阶。"
+            },
+            {
+              "name": "Rock Slide",
+              "nameZh": "岩崩",
+              "effect": "有30%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Brick Break",
+              "nameZh": "劈瓦",
+              "effect": "会解除对手场地的光墙、反射壁、极光幕状态并进行攻击。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "mandibuzz",
+          "name": "秃鹰娜",
+          "id": 630,
+          "types": [
+            "dark",
+            "flying"
+          ],
+          "ability": "防尘",
+          "nature": "淘气",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Foul Play",
+              "nameZh": "欺诈",
+              "effect": "会以对手的攻击的数值而不是自己的攻击的数值来决定伤害。"
+            },
+            {
+              "name": "Roost",
+              "nameZh": "羽栖",
+              "effect": "会让自己的HP回复最大HP的1/2。由飞行属性使用时，在此回合内将不再是飞行属性。"
+            },
+            {
+              "name": "Brave Bird",
+              "nameZh": "勇鸟猛攻",
+              "effect": "自己也会受到给予的伤害的1/3。"
+            },
+            {
+              "name": "Taunt",
+              "nameZh": "挑衅",
+              "effect": "会让对手陷入挑衅状态。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "drapion",
+          "name": "龙王蝎",
+          "id": 452,
+          "types": [
+            "poison",
+            "dark"
+          ],
+          "ability": "战斗盔甲",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Poison Jab",
+              "nameZh": "毒击",
+              "effect": "有30%的机率会让对手陷入中毒状态。"
+            },
+            {
+              "name": "Knock Off",
+              "nameZh": "拍落",
+              "effect": "对手有携带道具时，威力会变为1.5倍。会让对手失去道具。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Swords Dance",
+              "nameZh": "剑舞",
+              "effect": "会让自己的攻击提高2阶。"
+            }
+          ],
+          "item": "黑色污泥",
+          "itemEffect": "携带后，毒属性的宝可梦会缓缓回复ＨＰ。其他属性的话，ＨＰ则会减少。"
+        }
+      ]
+    },
+    {
+      "type": "steel",
+      "label": "钢",
+      "plan": "巨金怪利用极巨钢铁、极巨大地提高双防；火招式换席多蓝恩，地面招式换钢铠鸦。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "metagross",
+          "name": "巨金怪",
+          "id": 376,
+          "types": [
+            "steel",
+            "psychic"
+          ],
+          "ability": "恒净之躯",
+          "nature": "固执",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Meteor Mash",
+              "nameZh": "彗星拳",
+              "effect": "有20%的机率会让自己的攻击提高1阶。"
+            },
+            {
+              "name": "Zen Headbutt",
+              "nameZh": "意念头锤",
+              "effect": "有20%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Earthquake",
+              "nameZh": "地震",
+              "effect": "对地下状态的对手的威力会变为2倍。青草场地状态时，威力会变为1/2。"
+            },
+            {
+              "name": "Brick Break",
+              "nameZh": "劈瓦",
+              "effect": "会解除对手场地的光墙、反射壁、极光幕状态并进行攻击。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "corviknight",
+          "name": "钢铠鸦",
+          "id": 823,
+          "types": [
+            "flying",
+            "steel"
+          ],
+          "ability": "压迫感",
+          "nature": "淘气",
+          "evs": "HP252 / 防御252 / 特防4",
+          "moves": [
+            {
+              "name": "Body Press",
+              "nameZh": "扑击",
+              "effect": "此招式会以防御的数值而不是攻击的数值来决定伤害。"
+            },
+            {
+              "name": "Brave Bird",
+              "nameZh": "勇鸟猛攻",
+              "effect": "自己也会受到给予的伤害的1/3。"
+            },
+            {
+              "name": "Roost",
+              "nameZh": "羽栖",
+              "effect": "会让自己的HP回复最大HP的1/2。由飞行属性使用时，在此回合内将不再是飞行属性。"
+            },
+            {
+              "name": "Iron Defense",
+              "nameZh": "铁壁",
+              "effect": "会让自己的防御提高2阶。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "heatran",
+          "name": "席多蓝恩",
+          "id": 485,
+          "types": [
+            "fire",
+            "steel"
+          ],
+          "ability": "引火",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Lava Plume",
+              "nameZh": "喷烟",
+              "effect": "有30%的机率会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Flash Cannon",
+              "nameZh": "加农光炮",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Earth Power",
+              "nameZh": "大地之力",
+              "effect": "有10%的机率会让对手的特防降低1阶。"
+            },
+            {
+              "name": "Dark Pulse",
+              "nameZh": "恶之波动",
+              "effect": "有20%的机率会让对手畏缩。"
+            }
+          ],
+          "item": "突击背心",
+          "itemEffect": "会变得富有攻击性的背心。虽然携带后特防会提高，但会无法使出变化招式。"
+        }
+      ]
+    },
+    {
+      "type": "fairy",
+      "label": "妖精",
+      "plan": "波克基斯用极巨飞冲提速；卡璞・鳍鳍可冥想并用吸取之吻回复，谜拟Ｑ保留作残局保险。",
+      "pokemon": [
+        {
+          "order": 1,
+          "role": "首发输出",
+          "key": "togekiss",
+          "name": "波克基斯",
+          "id": 468,
+          "types": [
+            "fairy",
+            "flying"
+          ],
+          "ability": "天恩",
+          "nature": "内敛",
+          "evs": "特攻252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Air Slash",
+              "nameZh": "空气斩",
+              "effect": "有30%的机率会让对手畏缩。"
+            },
+            {
+              "name": "Dazzling Gleam",
+              "nameZh": "魔法闪耀",
+              "effect": "向对手发射强光，并给予伤害。"
+            },
+            {
+              "name": "Flamethrower",
+              "nameZh": "喷射火焰",
+              "effect": "有10%的机率会让对手陷入灼伤状态。"
+            },
+            {
+              "name": "Aura Sphere",
+              "nameZh": "波导弹",
+              "effect": "必定会命中对手。"
+            }
+          ],
+          "item": "贝壳之铃",
+          "itemEffect": "用招式给予伤害时，会让自己的HP回复该伤害的1/8。"
+        },
+        {
+          "order": 2,
+          "role": "承伤／换入",
+          "key": "tapu-fini",
+          "name": "卡璞・鳍鳍",
+          "id": 788,
+          "types": [
+            "water",
+            "fairy"
+          ],
+          "ability": "薄雾制造者",
+          "nature": "温和",
+          "evs": "HP252 / 特防252 / 防御4",
+          "moves": [
+            {
+              "name": "Surf",
+              "nameZh": "冲浪",
+              "effect": "对水中状态的对手的威力会变为2倍。"
+            },
+            {
+              "name": "Moonblast",
+              "nameZh": "月亮之力",
+              "effect": "有10%的机率会让对手的特攻降低1阶。"
+            },
+            {
+              "name": "Draining Kiss",
+              "nameZh": "吸取之吻",
+              "effect": "会让自己的HP回复给予对手伤害的3/4。"
+            },
+            {
+              "name": "Calm Mind",
+              "nameZh": "冥想",
+              "effect": "会让自己的特攻、特防提高1阶。"
+            }
+          ],
+          "item": "吃剩的东西",
+          "itemEffect": "回合结束时，会回复最大HP的1/16。"
+        },
+        {
+          "order": 3,
+          "role": "收尾／补盲",
+          "key": "mimikyu-disguised",
+          "name": "谜拟丘",
+          "id": 778,
+          "types": [
+            "ghost",
+            "fairy"
+          ],
+          "ability": "画皮",
+          "nature": "爽朗",
+          "evs": "攻击252 / 速度252 / 特防4",
+          "moves": [
+            {
+              "name": "Play Rough",
+              "nameZh": "嬉闹",
+              "effect": "有10%的机率会让对手的攻击降低1阶。"
+            },
+            {
+              "name": "Shadow Claw",
+              "nameZh": "暗影爪",
+              "effect": "会以易中要害+1来进行攻击。"
+            },
+            {
+              "name": "Shadow Sneak",
+              "nameZh": "影子偷袭",
+              "effect": "伸长影子，从对手的背后进行攻击。必定能够先制攻击。"
+            },
+            {
+              "name": "Swords Dance",
+              "nameZh": "剑舞",
+              "effect": "会让自己的攻击提高2阶。"
+            }
+          ],
+          "item": "生命宝珠",
+          "itemEffect": "招式的威力会变为1.3倍，但每当成功使出攻击时，都会减少最大HP的1/10。"
+        }
+      ]
+    }
+  ]
+}

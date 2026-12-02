@@ -64,3 +64,7 @@ npm run test:sites
 ## 独立形态更新
 
 介绍目录1385条；每种形态独立搜索/详情、类型与种族值、特性、推荐与获取地点。没有独立配置/排名时不借用本体数据。部署前核对index实际条数与release introductionCount，保留全国编号1025全覆盖检查。
+
+## 攻略tab与制约比试
+
+第五tab“攻略”包含剑盾「制约比试」链接，独立SPA页面 `/pokemon-counter/guides/restricted-sparring/`，返回链接到`?tab=guides`。发布验收包含该深链接的直接打开/刷新、18个属性表、54个队伍位置、216个招式条目、移动端锚点及原查询状态保持。规则与配置验证说明位于`scripts/guides/RESTRICTED-SPARRING.md`。

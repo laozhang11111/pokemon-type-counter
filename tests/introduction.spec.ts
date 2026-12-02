@@ -44,7 +44,11 @@ test("keeps female form statistics independent and switches format", async ({
     .getByRole("group", { name: "介绍统计赛制" })
     .getByRole("button", { name: "双打", exact: true })
     .click();
-  await expect(page.getByRole("group", { name: "介绍统计赛制" }).getByRole("button", { name: "双打", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page
+      .getByRole("group", { name: "介绍统计赛制" })
+      .getByRole("button", { name: "双打", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#dex-5 .dex-move")).toHaveCount(10);
 });
 test("Violet acquisition shows evolution route and the task condition", async ({
@@ -60,9 +64,10 @@ test("Violet acquisition shows evolution route and the task condition", async ({
   await expect(page.locator("#dex-7")).toContainText("联盟社");
   await expect(page.locator("#dex-7")).toContainText("55 - 67");
   await page.locator("#dex-3 details").last().locator("summary").click();
-  await expect(page.locator("#dex-3 details").last()).toContainText("特攻变为 1.5 倍");
+  await expect(page.locator("#dex-3 details").last()).toContainText(
+    "特攻变为 1.5 倍",
+  );
   await expect(page.locator("#dex-7")).not.toContainText("Den");
-
 });
 test("non-ranked and genderless Pokemon do not inherit false recommendations", async ({
   page,
@@ -94,8 +99,9 @@ test("mobile width has no horizontal overflow and search supports pinyin keyboar
   await expect(page.locator("#dex-heading-9")).toBeInViewport();
 });
 
-
-test("keeps suggestions mounted when a WebView blurs before option click", async ({ page }) => {
+test("keeps suggestions mounted when a WebView blurs before option click", async ({
+  page,
+}) => {
   await openIntro(page);
   const input = page.getByRole("combobox", { name: "搜索介绍宝可梦" });
   await input.fill("genggui");
@@ -109,7 +115,10 @@ test("keeps suggestions mounted when a WebView blurs before option click", async
 });
 
 test("selects a Pokemon with touch input", async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 390, height: 844 },
+  });
   const page = await context.newPage();
   await openIntro(page);
   await page.getByRole("combobox", { name: "搜索介绍宝可梦" }).fill("pikachu");
@@ -117,4 +126,55 @@ test("selects a Pokemon with touch input", async ({ browser }) => {
   await expect(page.locator(".dex-hero")).toContainText("皮卡丘");
   await expect(page.getByRole("option")).toHaveCount(0);
   await context.close();
+});
+
+test("fills missing Amoonguss recommendations without inventing Champions rankings", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page
+    .getByRole("combobox", { name: "搜索介绍宝可梦" })
+    .fill("amoonguss");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("败露球菇");
+  await expect(page.locator("#dex-4")).toContainText("朱／紫 · 单打 BSS G");
+  await expect(page.locator("#dex-5 .dex-move").first()).toContainText(
+    "蘑菇孢子",
+  );
+  await expect(page.locator("#dex-8")).toContainText("暂无排名");
+  await expect(
+    page.locator("#dex-3 .dex-ability-kind.is-normal svg"),
+  ).toHaveCount(1);
+  await expect(
+    page.locator("#dex-3 .dex-ability-kind.is-hidden svg"),
+  ).toHaveCount(1);
+  await page
+    .getByRole("group", { name: "介绍统计赛制" })
+    .getByRole("button", { name: "双打", exact: true })
+    .click();
+  await expect(page.locator("#dex-5")).toContainText("朱／紫 · 双打 VGC G");
+  const spore = page
+    .locator("#dex-5 .dex-move")
+    .filter({ has: page.getByRole("heading", { name: /蘑菇孢子/ }) });
+  const details = spore.locator("details");
+  await expect(details).not.toHaveAttribute("open");
+  await details.locator("summary").click();
+  await expect(details).toContainText("防尘护目镜");
+  await expect(details).toContainText("选择一只相邻宝可梦");
+  await expect(page.locator("#dex-4 .dex-choice").first()).toContainText(
+    "凸凸头盔",
+  );
+});
+
+test("keeps Champions choices and adds collapsed move explanations", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await expect(page.locator("#dex-4 .dex-history-tag")).toHaveCount(0);
+  await expect(page.locator("#dex-5 .dex-history-tag")).toHaveCount(0);
+  await expect(page.locator("#dex-5 .dex-move-details")).toHaveCount(10);
+  await expect(page.locator("#dex-5 .dex-move-details[open]")).toHaveCount(0);
+  await expect(page.locator("#dex-5 .dex-move").first()).toContainText(
+    "71.5% 采用率",
+  );
 });

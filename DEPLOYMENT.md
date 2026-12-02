@@ -49,3 +49,10 @@ npm run test:sites
 ## 微信搜索点选兼容修复
 
 图鉴搜索沿用“对手是谁”的失焦延迟关闭逻辑，避免微信 WebView 在点击候选前触发 blur 时移除候选项。覆盖 blur-before-click 及移动端触摸选择回归检查。
+
+## 历史 PVP 推荐与招式说明
+
+- 冠军招式/道具缺失时，按单打、双打分别读取 `public/assets/pvp/<key>.json`；已有冠军条目保持优先。历史版本、规则和日期使用简短标签标注。
+- `pvp-catalog.json` 存放去重的分世代招式/道具元数据及中文说明；按需加载，不修改原始图鉴记录或冠军排名。
+- 原始统计地址、快照、校验和见 `scripts/introduction/pvp-manifest.json`；生成器为 `scripts/build-pvp-supplement.py`。
+- 验证覆盖败露球菇单/双打推荐、普通/隐藏特性图标、默认折叠招式详情、冠军优先及原有三个查询视图。

@@ -49,3 +49,13 @@ PokéAPI 的官方开源数据：https://github.com/PokeAPI/pokeapi/tree/master/
 - 原文旧资料的值与版本限定争议保留，不与第三个 tab 的 PokeDB 数据拼接或覆盖。
 - 地点按一级区域、二级子区域平铺；天气 / 特殊方式 / 明雷暗雷筛选。每种宝可梦一行，按筛选后的最低出现概率升序，完整展示全部匹配项。
 - 第三个 tab 第7节采用同样的独立字段列与逐地点聚合样式，另外保留任务条件列；“条件明细”可点击展开各条记录的对应关系，手机不用悬停也能核对。
+
+## 冠军缺失项的历史 PVP 补充
+
+保持所有原始 introduction JSON 不变。新增 `assets/pvp/<key>.json` 只在对应单/双打缺少招式或道具时使用，招式和道具各自保留冠军优先级。历史数据不补充冠军能力推荐、性格、排名，也不跨形态继承。按精确标准名称匹配，少量明确的雄性默认形态别名单独维护。
+
+统计使用 Smogon 2025-01 chaos 的原版世代规则：朱紫 BSS G、VGC G 优先，其次各世代 OU / Doubles OU；补充格式与 SHA256 记录在 `scripts/introduction/pvp-manifest.json`。每只宝可梦至少 30 条原始使用记录，保留选定格式所有已识别且正计数的道具/招式，不截断 Top N。采用率以招式/道具计数除以该宝可梦特性计数总和，未按招式总和归一化。不同赛制、世代均不合并。
+
+`pvp-catalog.json` 为按世代去重的中文说明和数值；数值来自 `@pkmn/dex@0.11.0`，中文名称及基础效果来自 PokeAPI 与既有冠军投影。中文 flavor text 只选择正统回合制版本组，排除传说系列的“瞌睡”等不同机制。机制详情由对应世代目标、接触、粉末、声音、防守等结构化字段以及重点招式说明组成。
+
+生成步骤：下载 manifest 内各个 chaos 文件到忽略目录，另存 PokeAPI `move_flavor_text.csv` 为 `move-prose.csv`、`item_flavor_text.csv` 为 `item-flavor.csv`、`items.csv` 为 `items-csv.csv`。在临时 runtime 目录安装 `@pkmn/dex@0.11.0`，运行 `node scripts/introduction/export-pvp-dex.mjs RUNTIME_DIR PVP_CACHE/dex.json`，再执行 `python3 scripts/build-pvp-supplement.py --sources DEX_SOURCE_CACHE --pvp PVP_CACHE --projection CHAMPION_PROJECTION`。运行时不调用第三方服务。

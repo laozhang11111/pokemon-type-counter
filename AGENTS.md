@@ -92,3 +92,6 @@ When any text-entry control loses focus, dismiss the simulated keyboard. If the 
 - Acquisition uses one field per table column, aggregated independent values with clickable detailed relationships. Sword place results group by species and sort ascending by minimum probability after active filtering. Region choices stay flat under first/second-level headings rather than category tabs.
 
 - Third-tab capture locations in Isle of Armor, Crown Tundra, Kitakami, Blueberry Academy and Area Zero Underdepths display a DLC badge. Apply it to pre-evolution locations too; leave original encounter records intact.
+
+- Introduction recommendations prefer existing Champions moves/items independently for each format. Only missing lists may fall back to archived main-series PvP; show a compact generation/format/date badge, preserve exact forms, and never use historical data as Champions rank or ability/nature usage.
+- Ordinary abilities use a green shield icon; hidden abilities use a purple moon/star icon. Every recommended move has a native details element, collapsed by default, with Chinese mechanism explanations.

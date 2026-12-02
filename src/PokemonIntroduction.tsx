@@ -5,11 +5,16 @@ import translations from "./introduction-translations.zh.json";
 import dlcLocations from "./dlc-locations.json";
 const swordDlcPlaces = new Set(dlcLocations);
 function isDlcEncounter(encounter: Encounter) {
-  return swordDlcPlaces.has(encounter.place.split(" (")[0])
-    || ["铠之孤岛", "王冠雪原", "北上乡", "蓝莓学园生态巨蛋"].includes(encounter.region)
-    || encounter.place.startsWith("第零区 Underdepths");
+  return (
+    swordDlcPlaces.has(encounter.place.split(" (")[0]) ||
+    ["铠之孤岛", "王冠雪原", "北上乡", "蓝莓学园生态巨蛋"].includes(
+      encounter.region,
+    ) ||
+    encounter.place.startsWith("第零区 Underdepths")
+  );
 }
-const translateIntro = (text: string) => (translations as Record<string, string>)[text] ?? text;
+const translateIntro = (text: string) =>
+  (translations as Record<string, string>)[text] ?? text;
 import CaptureTable, { type CaptureRow } from "./CaptureTable";
 
 type Entry = {
@@ -26,6 +31,7 @@ type Choice = {
   effectZh?: string;
   detail?: string;
   detailZh?: string;
+  detailsZh?: string[];
   kind?: string;
   statUp?: string;
   statDown?: string;
@@ -39,6 +45,80 @@ type Choice = {
   critNote?: string | null;
   hits?: Array<string | null>;
 };
+type PvpMode = {
+  label: string;
+  month: string;
+  moves: Array<{ ref: string; percentage: number }>;
+  items: Array<{ ref: string; percentage: number }>;
+};
+type PvpData = Record<string, PvpMode>;
+type PvpCatalog = { choices: Record<string, Choice>; available: string[] };
+let supplementCatalog: Promise<PvpCatalog> | undefined;
+const pvpCache = new Map<string, PvpData>();
+const choiceId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+function loadSupplementCatalog() {
+  return (supplementCatalog ??= fetch(
+    `${import.meta.env.BASE_URL}assets/pvp-catalog.json`,
+  )
+    .then((r) => {
+      if (!r.ok) throw Error("recommendations");
+      return r.json();
+    })
+    .catch((e) => {
+      supplementCatalog = undefined;
+      throw e;
+    }));
+}
+function AbilityKind({ kind = "普通特性" }: { kind?: string }) {
+  const hidden = kind.includes("梦特") || kind.includes("隐藏");
+  return (
+    <span
+      className={`dex-small-tag dex-ability-kind ${hidden ? "is-hidden" : "is-normal"}`}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
+        {hidden ? (
+          <>
+            <path d="M19 15a8 8 0 0 1-10-10 8 8 0 1 0 10 10Z" />
+            <path d="m17 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" />
+          </>
+        ) : (
+          <>
+            <path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z" />
+            <path d="m8 12 3 3 5-6" />
+          </>
+        )}
+      </svg>
+      {kind}
+    </span>
+  );
+}
+function MoveDetails({ move, metadata }: { move: Choice; metadata?: Choice }) {
+  const lines = (move.detailsZh ?? metadata?.detailsZh ?? []).map((line) =>
+    line.startsWith("招式优先度为") && move.priority != null
+      ? `招式优先度为 ${move.priority > 0 ? "+" : ""}${move.priority}，在相同优先度内通常再比较速度。`
+      : line,
+  );
+  const effect =
+    move.effectZh && move.effectZh !== "--"
+      ? move.effectZh
+      : "按招式威力造成伤害。";
+  return (
+    <details className="dex-move-details">
+      <summary>详细介绍</summary>
+      {Array.from(new Set([effect, ...lines])).map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+    </details>
+  );
+}
 type Encounter = {
   place: string;
   region: string;
@@ -193,8 +273,7 @@ function Empty({ children }: { children: React.ReactNode }) {
   return <p className="dex-empty">{children}</p>;
 }
 function ChoiceCards({ rows, kind }: { rows: Choice[]; kind: string }) {
-  if (!rows.length)
-    return <Empty>暂无{kind}推荐。</Empty>;
+  if (!rows.length) return <Empty>暂无{kind}推荐。</Empty>;
   return (
     <div className="dex-choice-grid">
       {rows.map((x, i) => (
@@ -224,64 +303,62 @@ function EncounterList({ rows }: { rows: Encounter[] }) {
     groups.set(x.place, list);
   }
   const unique = (a: string[]) => Array.from(new Set(a.filter(Boolean)));
-  const tableRows = [...groups].map(
-    ([name, items]): CaptureRow => ({
-      id: name,
-      name: translateIntro(name),
-      tags: items.some(isDlcEncounter) ? ["DLC"] : [],
-      probabilities: unique(
-        items.flatMap((x) => [
-          ...x.rates.map(translateIntro),
-          ...x.weights.map((w) => "权重：" + translateIntro(w)),
-        ]),
+  const tableRows = [...groups].map(([name, items]): CaptureRow => ({
+    id: name,
+    name: translateIntro(name),
+    tags: items.some(isDlcEncounter) ? ["DLC"] : [],
+    probabilities: unique(
+      items.flatMap((x) => [
+        ...x.rates.map(translateIntro),
+        ...x.weights.map((w) => "权重：" + translateIntro(w)),
+      ]),
+    ),
+    levels: unique(items.map((x) => x.levels ?? "")),
+    methods: unique(
+      items.map((x) =>
+        x.method.startsWith("明雷")
+          ? "明雷"
+          : x.method.startsWith("暗雷")
+            ? "暗雷"
+            : translateIntro(x.method),
       ),
-      levels: unique(items.map((x) => x.levels ?? "")),
-      methods: unique(
-        items.map((x) =>
-          x.method.startsWith("明雷")
-            ? "明雷"
-            : x.method.startsWith("暗雷")
-              ? "暗雷"
-              : translateIntro(x.method),
-        ),
-      ),
-      weathers: unique(
-        items
-          .flatMap((x) =>
-            x.rates
-              .filter((r) =>
-                /晴天|阴天|雨天|雷雨|下雪|暴风雪|日照强烈|沙尘暴|雾天/.test(r),
-              )
-              .map((r) => r.split("：")[0]),
-          )
-          .concat(items.flatMap((x) => x.times.map(translateIntro))),
-      ),
-      notes: unique(
-        items.flatMap((x) => [
-          translateIntro(x.condition),
+    ),
+    weathers: unique(
+      items
+        .flatMap((x) =>
+          x.rates
+            .filter((r) =>
+              /晴天|阴天|雨天|雷雨|下雪|暴风雪|日照强烈|沙尘暴|雾天/.test(r),
+            )
+            .map((r) => r.split("：")[0]),
+        )
+        .concat(items.flatMap((x) => x.times.map(translateIntro))),
+    ),
+    notes: unique(
+      items.flatMap((x) => [
+        translateIntro(x.condition),
+        translateIntro(x.region),
+        x.afterStoryLevel ? "完成归乡之路后等级：" + x.afterStoryLevel : "",
+        x.stars ? x.stars + " 星" : "",
+      ]),
+    ),
+    details: unique(
+      items.map((x) =>
+        [
           translateIntro(x.region),
-          x.afterStoryLevel ? "完成归乡之路后等级：" + x.afterStoryLevel : "",
+          translateIntro(x.method),
+          x.levels ? "Lv. " + x.levels : "等级未收录",
+          ...x.rates.map(translateIntro),
+          ...x.weights.map((w) => "生成数据：" + translateIntro(w)),
+          translateIntro(x.condition),
+          ...x.times.map(translateIntro),
           x.stars ? x.stars + " 星" : "",
-        ]),
+        ]
+          .filter(Boolean)
+          .join(" · "),
       ),
-      details: unique(
-        items.map((x) =>
-          [
-            translateIntro(x.region),
-            translateIntro(x.method),
-            x.levels ? "Lv. " + x.levels : "等级未收录",
-            ...x.rates.map(translateIntro),
-            ...x.weights.map((w) => "生成数据：" + translateIntro(w)),
-            translateIntro(x.condition),
-            ...x.times.map(translateIntro),
-            x.stars ? x.stars + " 星" : "",
-          ]
-            .filter(Boolean)
-            .join(" · "),
-        ),
-      ),
-    }),
-  );
+    ),
+  }));
   return <CaptureTable rows={tableRows} showNotes showHint={false} />;
 }
 
@@ -295,6 +372,9 @@ export default function PokemonIntroduction({
   const [key, setKey] = useState(initialKey);
   const [data, setData] = useState<RecordData | null>(null);
   const [error, setError] = useState("");
+  const [pvpCatalog, setPvpCatalog] = useState<PvpCatalog | null>(null);
+  const [pvp, setPvp] = useState<{ key: string; data: PvpData } | null>(null);
+  const [pvpStatus, setPvpStatus] = useState("loading");
   const [retry, setRetry] = useState(0);
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState("single");
@@ -349,6 +429,38 @@ export default function PokemonIntroduction({
       control.abort();
     };
   }, [key, retry]);
+  useEffect(() => {
+    if (!data) return;
+    let stopped = false;
+    setPvpStatus("loading");
+    loadSupplementCatalog()
+      .then(async (bundle) => {
+        if (stopped) return;
+        setPvpCatalog(bundle);
+        let extra: PvpData = {};
+        if (bundle.available.includes(data.key)) {
+          if (pvpCache.has(data.key)) extra = pvpCache.get(data.key)!;
+          else {
+            const response = await fetch(
+              `${import.meta.env.BASE_URL}assets/pvp/${encodeURIComponent(data.key)}.json`,
+            );
+            if (!response.ok) throw Error("recommendations");
+            extra = await response.json();
+            pvpCache.set(data.key, extra);
+          }
+        }
+        if (!stopped) {
+          setPvp({ key: data.key, data: extra });
+          setPvpStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (!stopped) setPvpStatus("error");
+      });
+    return () => {
+      stopped = true;
+    };
+  }, [data, retry]);
   const indexed = useMemo(
     () =>
       catalog.map((x) => {
@@ -392,6 +504,31 @@ export default function PokemonIntroduction({
     setActive(0);
   };
   const m = data?.modes[mode];
+  const historical = pvp?.key === data?.key ? pvp?.data[mode] : undefined;
+  const resolveChoices = (
+    rows: Array<{ ref: string; percentage: number }> = [],
+  ) =>
+    rows.flatMap((row) => {
+      const value = pvpCatalog?.choices[row.ref];
+      return value ? [{ ...value, percentage: row.percentage }] : [];
+    });
+  const recommendedMoves = m?.moves?.length
+    ? m.moves
+    : resolveChoices(historical?.moves);
+  const recommendedItems = m?.items?.length
+    ? m.items
+    : resolveChoices(historical?.items);
+  const historicalTag = historical ? (
+    <span className="dex-history-tag">
+      {historical.label} · {historical.month}
+    </span>
+  ) : null;
+  const recommendationEmpty =
+    pvpStatus === "loading"
+      ? "正在加载推荐…"
+      : pvpStatus === "error"
+        ? "推荐加载失败"
+        : "暂无招式推荐。";
   const sectionsReady = !!data;
   return (
     <div className="pokemon-introduction" id="dex-top">
@@ -671,7 +808,6 @@ export default function PokemonIntroduction({
               )}
             </Section>
             <Section index={2}>
-
               <div className="dex-choice-grid">
                 {data.abilities.map((a) => {
                   const rate = m?.abilities?.find(
@@ -683,7 +819,7 @@ export default function PokemonIntroduction({
                         <h3>{a.nameZh}</h3>
                         <b>{percentage(rate)}</b>
                       </div>
-                      <span className="dex-small-tag">{a.kind}</span>
+                      <AbilityKind kind={a.kind} />
                       <p>{a.detailZh || a.effectZh}</p>
                       {a.detail && (
                         <details>
@@ -698,13 +834,20 @@ export default function PokemonIntroduction({
               {!data.abilities.length && <Empty>该形态特性尚未匹配。</Empty>}
             </Section>
             <Section index={3}>
-
-              <ChoiceCards rows={m?.items ?? []} kind="道具" />
+              {!m?.items?.length && historicalTag}
+              {recommendedItems.length ? (
+                <ChoiceCards rows={recommendedItems} kind="道具" />
+              ) : (
+                <Empty>
+                  {pvpStatus === "loading" ? "正在加载推荐…" : "暂无道具推荐。"}
+                </Empty>
+              )}
             </Section>
             <Section index={4}>
+              {!m?.moves?.length && historicalTag}
 
               <div className="dex-moves">
-                {(m?.moves ?? []).map((x, i) => {
+                {recommendedMoves.map((x, i) => {
                   const status = x.category === "Status";
                   const crit = status
                     ? "不适用"
@@ -775,12 +918,24 @@ export default function PokemonIntroduction({
                           </div>
                         )}
                       </dl>
+                      <MoveDetails
+                        move={x}
+                        metadata={
+                          pvpCatalog?.choices[`9:move:${choiceId(x.name)}`]
+                        }
+                      />
                     </article>
                   );
                 })}
               </div>
-              {!m?.moves?.length && (
-                <Empty>暂无招式推荐。</Empty>
+              {!recommendedMoves.length && <Empty>{recommendationEmpty}</Empty>}
+              {pvpStatus === "error" && (
+                <button
+                  className="dex-nature-button"
+                  onClick={() => setRetry((n) => n + 1)}
+                >
+                  重试推荐
+                </button>
               )}
             </Section>
             <Section index={5}>
@@ -810,7 +965,6 @@ export default function PokemonIntroduction({
                   </article>
                 ))}
               </div>
-
             </Section>
             <Section index={6}>
               {(["sword", "violet"] as const).map((v) => (
@@ -853,10 +1007,8 @@ export default function PokemonIntroduction({
                         ? "当前只有双打排名，可参考双打配置。"
                         : "暂无单打 / 双打排名。"}
               </p>
-
             </Section>
             <Section index={8}>
-
               <div className="dex-choice-grid">
                 {(m?.natures ?? []).map((x, i) => (
                   <article className="dex-choice" key={x.name}>
@@ -884,9 +1036,7 @@ export default function PokemonIntroduction({
                   </article>
                 ))}
               </div>
-              {!m?.natures?.length && (
-                <Empty>暂无性格推荐。</Empty>
-              )}
+              {!m?.natures?.length && <Empty>暂无性格推荐。</Empty>}
               {nature && (
                 <button
                   className="dex-nature-reset"

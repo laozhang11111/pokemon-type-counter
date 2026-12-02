@@ -42,3 +42,19 @@ test('preserves generation identity, full distributions and details across recom
   assert.equal(load('pvp/amoonguss.json').double.format, 'gen9vgc2025regg');
   assert.equal(load('pvp/aegislash-shield.json').single.format, 'gen8ou');
 });
+
+test('keeps verified forms as separate records and excludes borrowed parent usage', () => {
+  const index = load('introduction/index.json').pokemon;
+  assert.equal(index.length, 1385);
+  assert.equal(new Set(index.map((x) => x.key)).size, 1385);
+  for (const key of ['sandslash', 'sandslash-alola', 'arcanine-hisui', 'maushold-family-of-three', 'maushold-family-of-four', 'arceus-fire', 'arceus-water']) assert.ok(index.some((x) => x.key === key), key);
+  for (const entry of audit.forms) {
+    assert.ok(entry.stats && Object.values(entry.stats).every((v) => v > 0 && v <= 255), entry.key);
+    const raw = load(`introduction/${entry.key}.json`);
+    if (raw.parentStats) for (const mode of ['single', 'double']) for (const field of ['moves', 'items']) assert.notEqual(entry[`${mode}_${field}`].source, '宝可梦冠军', entry.key);
+  }
+  assert.notDeepEqual(bundle.profiles['sandslash'].types, bundle.profiles['sandslash-alola'].types);
+  assert.notDeepEqual(bundle.profiles['sandslash'].stats, bundle.profiles['sandslash-alola'].stats);
+  assert.deepEqual(bundle.profiles['arceus-fire'].types, ['fire']);
+  assert.deepEqual(bundle.profiles['arceus-water'].types, ['water']);
+});

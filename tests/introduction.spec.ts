@@ -223,3 +223,43 @@ test("uses audited mainline base stats instead of mismatched imported forms", as
   await expect(page.locator(".dex-stats")).toContainText("种族值 110");
   await expect(page.locator("#dex-3")).toContainText("沙隐");
 });
+
+test("introduces regional forms as separate Pokemon with independent types and stats", async ({
+  page,
+}) => {
+  await openIntro(page);
+  const search = page.getByRole("combobox", { name: "搜索介绍宝可梦" });
+  await search.fill("sandslash");
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero .dex-type-row")).toHaveText("地面");
+  await expect(page.locator(".dex-stats")).toContainText("种族值 110");
+  await expect(page.locator("#dex-3")).toContainText("沙隐");
+  await search.fill("sandslash-alola");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText(
+    "穿山王（阿罗拉的样子）",
+  );
+  await expect(page.locator(".dex-hero .dex-type-row")).toHaveText("冰钢");
+  await expect(page.locator(".dex-stats")).toContainText("种族值 120");
+  await expect(page.locator("#dex-3")).toContainText("雪隐");
+  await search.fill("arcanine-hisui");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("洗翠");
+  await expect(page.locator(".dex-hero .dex-type-row")).toHaveText("火岩石");
+});
+
+test("does not borrow base-form recommendations or rank for Mega forms", async ({
+  page,
+}) => {
+  await openIntro(page);
+  await page
+    .getByRole("combobox", { name: "搜索介绍宝可梦" })
+    .fill("charizard-mega-x");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".dex-hero")).toContainText("超级喷火龙Ｘ");
+  await expect(page.locator("#dex-4 .dex-choice")).toHaveCount(0);
+  await expect(page.locator("#dex-5 .dex-move")).toHaveCount(0);
+  await expect(page.locator("#dex-8")).not.toContainText("#15");
+  await expect(page.locator("#dex-8")).toContainText("暂无排名");
+});

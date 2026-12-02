@@ -65,10 +65,10 @@
     }
   ],
   "counts": {
-    "single": 655,
-    "double": 568
+    "single": 695,
+    "double": 589
   },
-  "catalogEntries": 1509,
+  "catalogEntries": 1513,
   "dexPackage": "@pkmn/dex@0.11.0",
   "metadataSources": {
     "moves": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_flavor_text.csv",

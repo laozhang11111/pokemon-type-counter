@@ -2,8 +2,8 @@
 """Build independently lazy-loaded dex records; preserve original battle data exactly."""
 import csv,json,re,html,collections,pathlib,shutil,argparse
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('--sources',type=pathlib.Path,required=True);parser.add_argument('--champion',type=pathlib.Path,required=True);parser.add_argument('--projection',type=pathlib.Path,required=True);args=parser.parse_args()
-S=args.sources;OUT=ROOT/'public/assets/introduction';OUT.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument('--sources',type=pathlib.Path,required=True);parser.add_argument('--champion',type=pathlib.Path,required=True);parser.add_argument('--projection',type=pathlib.Path,required=True);parser.add_argument('--extra',type=pathlib.Path);parser.add_argument('--output',type=pathlib.Path);args=parser.parse_args()
+S=args.sources;OUT=args.output or ROOT/'public/assets/introduction';OUT.mkdir(parents=True,exist_ok=True)
 def load(n):return json.load(open(S/(n+'.json')))
 def csvrows(n):return list(csv.DictReader(open(S/'csv'/(n+'.csv'))))
 def index(n,k):return {str(x[k]):x for x in load(n)}
@@ -15,6 +15,7 @@ def plain(s):
 names=index('ndex_names','ndex_id'); forms=load('pokemon_forms');fid={x['id']:x for x in forms};fkey={x['identifier']:x for x in forms};national=index('national_pokedexes','id')
 pa={x['identifier']:x for x in csvrows('pokemon')};species={x['id']:x for x in csvrows('pokemon_species')}
 original=json.loads((ROOT/'public/assets/pokemon-data.js').read_text().split('=',1)[1].rstrip(';\n'))
+if args.extra:original.extend(json.load(open(args.extra)))
 # The type-only catalogue omits the female Basculegion because its types are identical.
 if not any(x['key']=='basculegion-female' for x in original):
  original.append({'id':int(pa['basculegion-female']['id']),'key':'basculegion-female','display':'幽尾玄鱼（雌性的样子）','types':['water','ghost']})
@@ -36,6 +37,7 @@ alias.update({'zygarde-10-power-construct':'zygarde-10p','zygarde-50-power-const
 def match(item):
  key=item['key']; pk=pa.get(key); ndex=int(pk['species_id']) if pk else item['id'] if item['id']<=1025 else None
  if not ndex:return None
+ if key in fkey:return fkey[key]
  if item['id']<=1025:return next((f for f in forms if f['ndex_id']==ndex and f['is_default_form']),None)
  candidates=[alias.get(key,key),key.replace('-alola','-alolan').replace('-galar','-galarian').replace('-hisui','-hisuian').replace('-paldea','-paldean'),key.replace('-mega','-mega-evolution'),key.replace('-gmax','-gigantamax')]
  for c in candidates:

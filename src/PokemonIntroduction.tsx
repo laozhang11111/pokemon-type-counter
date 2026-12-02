@@ -517,7 +517,7 @@ export default function PokemonIntroduction({
     setFocused(false);
     setActive(0);
   };
-  const m = data?.modes[mode];
+  const m = data?.parentStats ? undefined : data?.modes[mode];
   const historical = pvp?.key === data?.key ? pvp?.data[mode] : undefined;
   const resolveChoices = (
     rows: Array<{ ref: string; percentage: number }> = [],
@@ -699,12 +699,6 @@ export default function PokemonIntroduction({
                 </button>
               </div>
             </div>
-            {data.parentStats && !historical && (
-              <p className="dex-notice">
-                当前形态的配置比例属于{data.battleName}
-                本体物种整体；不是该形态的独立采用率或排名。
-              </p>
-            )}
             <Section index={0}>
               <div className="dex-hero">
                 <div className="dex-sprite-stage">
@@ -1015,7 +1009,7 @@ export default function PokemonIntroduction({
                   <article key={md}>
                     <span>{md === "single" ? "单打" : "双打"} · 冠军</span>
                     <strong>
-                      {data.modes[md]?.rank
+                      {!data.parentStats && data.modes[md]?.rank
                         ? `#${data.modes[md].rank}`
                         : "暂无排名"}
                     </strong>
@@ -1025,7 +1019,7 @@ export default function PokemonIntroduction({
               </div>
               <p className="dex-fit">
                 {data.parentStats
-                  ? "此处是本体物种整体排名，不能用于判断该形态独立的适用赛制。"
+                  ? "暂无该形态的独立冠军排名。"
                   : data.modes.single?.rank && data.modes.double?.rank
                     ? data.modes.single.rank === data.modes.double.rank
                       ? "两个赛制排名相同，可分别参考对应配置。"

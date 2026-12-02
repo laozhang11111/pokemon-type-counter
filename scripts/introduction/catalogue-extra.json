@@ -1,0 +1,1641 @@
+[
+  {
+    "id": 10061,
+    "key": "floette-eternal",
+    "display": "花叶蒂（永恒之花）",
+    "types": [
+      "fairy"
+    ]
+  },
+  {
+    "id": 10080,
+    "key": "pikachu-rock-star",
+    "display": "皮卡丘（摇滚巨星）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10081,
+    "key": "pikachu-belle",
+    "display": "皮卡丘（贵妇）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10082,
+    "key": "pikachu-pop-star",
+    "display": "皮卡丘（偶像）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10083,
+    "key": "pikachu-phd",
+    "display": "皮卡丘（博士）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10084,
+    "key": "pikachu-libre",
+    "display": "皮卡丘（摔角手）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10085,
+    "key": "pikachu-cosplay",
+    "display": "皮卡丘（换装皮卡丘）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10093,
+    "key": "raticate-totem-alola",
+    "display": "拉达（阿罗拉霸主）",
+    "types": [
+      "dark",
+      "normal"
+    ]
+  },
+  {
+    "id": 10116,
+    "key": "greninja-battle-bond",
+    "display": "甲贺忍蛙（牵绊变身）",
+    "types": [
+      "water",
+      "dark"
+    ]
+  },
+  {
+    "id": 10121,
+    "key": "gumshoos-totem",
+    "display": "猫鼬探长（霸主形态）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10122,
+    "key": "vikavolt-totem",
+    "display": "锹农炮虫（霸主形态）",
+    "types": [
+      "bug",
+      "electric"
+    ]
+  },
+  {
+    "id": 10128,
+    "key": "lurantis-totem",
+    "display": "兰螳花（霸主形态）",
+    "types": [
+      "grass"
+    ]
+  },
+  {
+    "id": 10129,
+    "key": "salazzle-totem",
+    "display": "焰后蜥（霸主形态）",
+    "types": [
+      "poison",
+      "fire"
+    ]
+  },
+  {
+    "id": 10131,
+    "key": "minior-yellow-meteor",
+    "display": "小陨星（流星的样子）",
+    "types": [
+      "rock",
+      "flying"
+    ]
+  },
+  {
+    "id": 10132,
+    "key": "minior-green-meteor",
+    "display": "小陨星（流星的样子）",
+    "types": [
+      "rock",
+      "flying"
+    ]
+  },
+  {
+    "id": 10133,
+    "key": "minior-blue-meteor",
+    "display": "小陨星（流星的样子）",
+    "types": [
+      "rock",
+      "flying"
+    ]
+  },
+  {
+    "id": 10134,
+    "key": "minior-indigo-meteor",
+    "display": "小陨星（流星的样子）",
+    "types": [
+      "rock",
+      "flying"
+    ]
+  },
+  {
+    "id": 10135,
+    "key": "minior-violet-meteor",
+    "display": "小陨星（流星的样子）",
+    "types": [
+      "rock",
+      "flying"
+    ]
+  },
+  {
+    "id": 10144,
+    "key": "mimikyu-totem-disguised",
+    "display": "谜拟丘（霸主·化形）",
+    "types": [
+      "ghost",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10145,
+    "key": "mimikyu-totem-busted",
+    "display": "谜拟丘（霸主·现形）",
+    "types": [
+      "ghost",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10146,
+    "key": "kommo-o-totem",
+    "display": "杖尾鳞甲龙（霸主形态）",
+    "types": [
+      "dragon",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10149,
+    "key": "marowak-totem",
+    "display": "嘎啦嘎啦（霸主形态）",
+    "types": [
+      "fire",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10150,
+    "key": "ribombee-totem",
+    "display": "蝶结萌虻（霸主形态）",
+    "types": [
+      "bug",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10151,
+    "key": "rockruff-own-tempo",
+    "display": "岩狗狗（我行我素）",
+    "types": [
+      "rock"
+    ]
+  },
+  {
+    "id": 10153,
+    "key": "araquanid-totem",
+    "display": "滴蛛霸（霸主形态）",
+    "types": [
+      "water",
+      "bug"
+    ]
+  },
+  {
+    "id": 10154,
+    "key": "togedemaru-totem",
+    "display": "托戈德玛尔（霸主形态）",
+    "types": [
+      "electric",
+      "steel"
+    ]
+  },
+  {
+    "id": 10158,
+    "key": "pikachu-starter",
+    "display": "皮卡丘（搭档形态）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10159,
+    "key": "eevee-starter",
+    "display": "伊布（搭档形态）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10181,
+    "key": "zygarde-10",
+    "display": "基格尔德（１０％形态）",
+    "types": [
+      "dragon",
+      "ground"
+    ]
+  },
+  {
+    "id": 10195,
+    "key": "venusaur-gmax",
+    "display": "妙蛙花（超极巨化）",
+    "types": [
+      "grass",
+      "poison"
+    ]
+  },
+  {
+    "id": 10196,
+    "key": "charizard-gmax",
+    "display": "喷火龙（超极巨化）",
+    "types": [
+      "fire",
+      "flying"
+    ]
+  },
+  {
+    "id": 10197,
+    "key": "blastoise-gmax",
+    "display": "水箭龟（超极巨化）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 10198,
+    "key": "butterfree-gmax",
+    "display": "巴大蝶（超极巨化）",
+    "types": [
+      "bug",
+      "flying"
+    ]
+  },
+  {
+    "id": 10199,
+    "key": "pikachu-gmax",
+    "display": "皮卡丘（超极巨化）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10200,
+    "key": "meowth-gmax",
+    "display": "喵喵（超极巨化）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10201,
+    "key": "machamp-gmax",
+    "display": "怪力（超极巨化）",
+    "types": [
+      "fighting"
+    ]
+  },
+  {
+    "id": 10202,
+    "key": "gengar-gmax",
+    "display": "耿鬼（超极巨化）",
+    "types": [
+      "ghost",
+      "poison"
+    ]
+  },
+  {
+    "id": 10203,
+    "key": "kingler-gmax",
+    "display": "巨钳蟹（超极巨化）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 10204,
+    "key": "lapras-gmax",
+    "display": "拉普拉斯（超极巨化）",
+    "types": [
+      "water",
+      "ice"
+    ]
+  },
+  {
+    "id": 10205,
+    "key": "eevee-gmax",
+    "display": "伊布（超极巨化）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10206,
+    "key": "snorlax-gmax",
+    "display": "卡比兽（超极巨化）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10207,
+    "key": "garbodor-gmax",
+    "display": "灰尘山（超极巨化）",
+    "types": [
+      "poison"
+    ]
+  },
+  {
+    "id": 10208,
+    "key": "melmetal-gmax",
+    "display": "美录梅塔（超极巨化）",
+    "types": [
+      "steel"
+    ]
+  },
+  {
+    "id": 10209,
+    "key": "rillaboom-gmax",
+    "display": "轰擂金刚猩（超极巨化）",
+    "types": [
+      "grass"
+    ]
+  },
+  {
+    "id": 10210,
+    "key": "cinderace-gmax",
+    "display": "闪焰王牌（超极巨化）",
+    "types": [
+      "fire"
+    ]
+  },
+  {
+    "id": 10211,
+    "key": "inteleon-gmax",
+    "display": "千面避役（超极巨化）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 10212,
+    "key": "corviknight-gmax",
+    "display": "钢铠鸦（超极巨化）",
+    "types": [
+      "flying",
+      "steel"
+    ]
+  },
+  {
+    "id": 10213,
+    "key": "orbeetle-gmax",
+    "display": "以欧路普（超极巨化）",
+    "types": [
+      "bug",
+      "psychic"
+    ]
+  },
+  {
+    "id": 10214,
+    "key": "drednaw-gmax",
+    "display": "暴噬龟（超极巨化）",
+    "types": [
+      "water",
+      "rock"
+    ]
+  },
+  {
+    "id": 10215,
+    "key": "coalossal-gmax",
+    "display": "巨炭山（超极巨化）",
+    "types": [
+      "rock",
+      "fire"
+    ]
+  },
+  {
+    "id": 10216,
+    "key": "flapple-gmax",
+    "display": "苹裹龙（超极巨化）",
+    "types": [
+      "grass",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10217,
+    "key": "appletun-gmax",
+    "display": "丰蜜龙（超极巨化）",
+    "types": [
+      "grass",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10218,
+    "key": "sandaconda-gmax",
+    "display": "沙螺蟒（超极巨化）",
+    "types": [
+      "ground"
+    ]
+  },
+  {
+    "id": 10219,
+    "key": "toxtricity-amped-gmax",
+    "display": "颤弦蝾螈（超极巨化）",
+    "types": [
+      "electric",
+      "poison"
+    ]
+  },
+  {
+    "id": 10220,
+    "key": "centiskorch-gmax",
+    "display": "焚焰蚣（超极巨化）",
+    "types": [
+      "fire",
+      "bug"
+    ]
+  },
+  {
+    "id": 10221,
+    "key": "hatterene-gmax",
+    "display": "布莉姆温（超极巨化）",
+    "types": [
+      "psychic",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10222,
+    "key": "grimmsnarl-gmax",
+    "display": "长毛巨魔（超极巨化）",
+    "types": [
+      "dark",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10223,
+    "key": "alcremie-gmax",
+    "display": "霜奶仙（超极巨化）",
+    "types": [
+      "fairy"
+    ]
+  },
+  {
+    "id": 10224,
+    "key": "copperajah-gmax",
+    "display": "大王铜象（超极巨化）",
+    "types": [
+      "steel"
+    ]
+  },
+  {
+    "id": 10225,
+    "key": "duraludon-gmax",
+    "display": "铝钢龙（超极巨化）",
+    "types": [
+      "steel",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10226,
+    "key": "urshifu-single-strike-gmax",
+    "display": "武道熊师（超极巨化）",
+    "types": [
+      "fighting",
+      "dark"
+    ]
+  },
+  {
+    "id": 10227,
+    "key": "urshifu-rapid-strike-gmax",
+    "display": "武道熊师（超极巨化）",
+    "types": [
+      "fighting",
+      "water"
+    ]
+  },
+  {
+    "id": 10228,
+    "key": "toxtricity-low-key-gmax",
+    "display": "颤弦蝾螈（超极巨化）",
+    "types": [
+      "electric",
+      "poison"
+    ]
+  },
+  {
+    "id": 10229,
+    "key": "growlithe-hisui",
+    "display": "卡蒂狗（洗翠的样子）",
+    "types": [
+      "fire",
+      "rock"
+    ]
+  },
+  {
+    "id": 10230,
+    "key": "arcanine-hisui",
+    "display": "风速狗（洗翠的样子）",
+    "types": [
+      "fire",
+      "rock"
+    ]
+  },
+  {
+    "id": 10231,
+    "key": "voltorb-hisui",
+    "display": "霹雳电球（洗翠的样子）",
+    "types": [
+      "electric",
+      "grass"
+    ]
+  },
+  {
+    "id": 10232,
+    "key": "electrode-hisui",
+    "display": "顽皮雷弹（洗翠的样子）",
+    "types": [
+      "electric",
+      "grass"
+    ]
+  },
+  {
+    "id": 10233,
+    "key": "typhlosion-hisui",
+    "display": "火暴兽（洗翠的样子）",
+    "types": [
+      "fire",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10234,
+    "key": "qwilfish-hisui",
+    "display": "千针鱼（洗翠的样子）",
+    "types": [
+      "dark",
+      "poison"
+    ]
+  },
+  {
+    "id": 10235,
+    "key": "sneasel-hisui",
+    "display": "狃拉（洗翠的样子）",
+    "types": [
+      "fighting",
+      "poison"
+    ]
+  },
+  {
+    "id": 10236,
+    "key": "samurott-hisui",
+    "display": "大剑鬼（洗翠的样子）",
+    "types": [
+      "water",
+      "dark"
+    ]
+  },
+  {
+    "id": 10237,
+    "key": "lilligant-hisui",
+    "display": "裙儿小姐（洗翠的样子）",
+    "types": [
+      "grass",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10238,
+    "key": "zorua-hisui",
+    "display": "索罗亚（洗翠的样子）",
+    "types": [
+      "normal",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10239,
+    "key": "zoroark-hisui",
+    "display": "索罗亚克（洗翠的样子）",
+    "types": [
+      "normal",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10240,
+    "key": "braviary-hisui",
+    "display": "勇士雄鹰（洗翠的样子）",
+    "types": [
+      "psychic",
+      "flying"
+    ]
+  },
+  {
+    "id": 10241,
+    "key": "sliggoo-hisui",
+    "display": "黏美儿（洗翠的样子）",
+    "types": [
+      "steel",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10242,
+    "key": "goodra-hisui",
+    "display": "黏美龙（洗翠的样子）",
+    "types": [
+      "steel",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10243,
+    "key": "avalugg-hisui",
+    "display": "冰岩怪（洗翠的样子）",
+    "types": [
+      "ice",
+      "rock"
+    ]
+  },
+  {
+    "id": 10244,
+    "key": "decidueye-hisui",
+    "display": "狙射树枭（洗翠的样子）",
+    "types": [
+      "grass",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10245,
+    "key": "dialga-origin",
+    "display": "帝牙卢卡（起源形态）",
+    "types": [
+      "steel",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10246,
+    "key": "palkia-origin",
+    "display": "帕路奇亚（起源形态）",
+    "types": [
+      "water",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10247,
+    "key": "basculin-white-striped",
+    "display": "野蛮鲈鱼（白条纹的样子）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 10249,
+    "key": "enamorus-therian",
+    "display": "眷恋云（灵兽形态）",
+    "types": [
+      "fairy",
+      "flying"
+    ]
+  },
+  {
+    "id": 10250,
+    "key": "tauros-paldea-combat-breed",
+    "display": "肯泰罗（帕底亚的样子（斗战种））",
+    "types": [
+      "fighting"
+    ]
+  },
+  {
+    "id": 10251,
+    "key": "tauros-paldea-blaze-breed",
+    "display": "肯泰罗（帕底亚的样子（火炽种））",
+    "types": [
+      "fighting",
+      "fire"
+    ]
+  },
+  {
+    "id": 10252,
+    "key": "tauros-paldea-aqua-breed",
+    "display": "肯泰罗（帕底亚的样子（水澜种））",
+    "types": [
+      "fighting",
+      "water"
+    ]
+  },
+  {
+    "id": 10253,
+    "key": "wooper-paldea",
+    "display": "乌波（帕底亚的样子）",
+    "types": [
+      "poison",
+      "ground"
+    ]
+  },
+  {
+    "id": 10254,
+    "key": "oinkologne-female",
+    "display": "飘香豚（雌性的样子）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10255,
+    "key": "dudunsparce-three-segment",
+    "display": "土龙节节（三节形态）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10256,
+    "key": "palafin-hero",
+    "display": "海豚侠（全能形态）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 10257,
+    "key": "maushold-family-of-three",
+    "display": "一家鼠（三只家庭）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10258,
+    "key": "tatsugiri-droopy",
+    "display": "米立龙（下垂姿势）",
+    "types": [
+      "dragon",
+      "water"
+    ]
+  },
+  {
+    "id": 10259,
+    "key": "tatsugiri-stretchy",
+    "display": "米立龙（平挺姿势）",
+    "types": [
+      "dragon",
+      "water"
+    ]
+  },
+  {
+    "id": 10260,
+    "key": "squawkabilly-blue-plumage",
+    "display": "怒鹦哥（蓝羽毛）",
+    "types": [
+      "normal",
+      "flying"
+    ]
+  },
+  {
+    "id": 10261,
+    "key": "squawkabilly-yellow-plumage",
+    "display": "怒鹦哥（黄羽毛）",
+    "types": [
+      "normal",
+      "flying"
+    ]
+  },
+  {
+    "id": 10262,
+    "key": "squawkabilly-white-plumage",
+    "display": "怒鹦哥（白羽毛）",
+    "types": [
+      "normal",
+      "flying"
+    ]
+  },
+  {
+    "id": 10263,
+    "key": "gimmighoul-roaming",
+    "display": "索财灵（徒步形态）",
+    "types": [
+      "ghost"
+    ]
+  },
+  {
+    "id": 10264,
+    "key": "koraidon-limited-build",
+    "display": "故勒顿（受限形态）",
+    "types": [
+      "fighting",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10265,
+    "key": "koraidon-sprinting-build",
+    "display": "故勒顿（疾驰形态）",
+    "types": [
+      "fighting",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10266,
+    "key": "koraidon-swimming-build",
+    "display": "故勒顿（浮水形态）",
+    "types": [
+      "fighting",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10267,
+    "key": "koraidon-gliding-build",
+    "display": "故勒顿（滑翔形态）",
+    "types": [
+      "fighting",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10268,
+    "key": "miraidon-low-power-mode",
+    "display": "密勒顿（低功率模式）",
+    "types": [
+      "electric",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10269,
+    "key": "miraidon-drive-mode",
+    "display": "密勒顿（行驶模式）",
+    "types": [
+      "electric",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10270,
+    "key": "miraidon-aquatic-mode",
+    "display": "密勒顿（水上模式）",
+    "types": [
+      "electric",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10271,
+    "key": "miraidon-glide-mode",
+    "display": "密勒顿（滑翔模式）",
+    "types": [
+      "electric",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10272,
+    "key": "ursaluna-bloodmoon",
+    "display": "月月熊（赫月）",
+    "types": [
+      "ground",
+      "normal"
+    ]
+  },
+  {
+    "id": 10276,
+    "key": "terapagos-terastal",
+    "display": "太乐巴戈斯（太晶形态）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10277,
+    "key": "terapagos-stellar",
+    "display": "太乐巴戈斯（星晶形态）",
+    "types": [
+      "normal"
+    ]
+  },
+  {
+    "id": 10278,
+    "key": "clefable-mega",
+    "display": "皮可西（超级皮可西）",
+    "types": [
+      "fairy",
+      "flying"
+    ]
+  },
+  {
+    "id": 10279,
+    "key": "victreebel-mega",
+    "display": "大食花（超级大食花）",
+    "types": [
+      "grass",
+      "poison"
+    ]
+  },
+  {
+    "id": 10280,
+    "key": "starmie-mega",
+    "display": "宝石海星（超级宝石海星）",
+    "types": [
+      "water",
+      "psychic"
+    ]
+  },
+  {
+    "id": 10281,
+    "key": "dragonite-mega",
+    "display": "快龙（超级快龙）",
+    "types": [
+      "dragon",
+      "flying"
+    ]
+  },
+  {
+    "id": 10282,
+    "key": "meganium-mega",
+    "display": "大竺葵（超级大竺葵）",
+    "types": [
+      "grass",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10283,
+    "key": "feraligatr-mega",
+    "display": "大力鳄（超级大力鳄）",
+    "types": [
+      "water",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10284,
+    "key": "skarmory-mega",
+    "display": "盔甲鸟（超级盔甲鸟）",
+    "types": [
+      "steel",
+      "flying"
+    ]
+  },
+  {
+    "id": 10285,
+    "key": "froslass-mega",
+    "display": "雪妖女（超级雪妖女）",
+    "types": [
+      "ice",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10286,
+    "key": "emboar-mega",
+    "display": "炎武王（超级炎武王）",
+    "types": [
+      "fire",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10287,
+    "key": "excadrill-mega",
+    "display": "龙头地鼠（超级龙头地鼠）",
+    "types": [
+      "ground",
+      "steel"
+    ]
+  },
+  {
+    "id": 10288,
+    "key": "scolipede-mega",
+    "display": "蜈蚣王（超级蜈蚣王）",
+    "types": [
+      "bug",
+      "poison"
+    ]
+  },
+  {
+    "id": 10289,
+    "key": "scrafty-mega",
+    "display": "头巾混混（超级头巾混混）",
+    "types": [
+      "dark",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10290,
+    "key": "eelektross-mega",
+    "display": "麻麻鳗鱼王（超级麻麻鳗鱼王）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10291,
+    "key": "chandelure-mega",
+    "display": "水晶灯火灵（超级水晶灯火灵）",
+    "types": [
+      "ghost",
+      "fire"
+    ]
+  },
+  {
+    "id": 10292,
+    "key": "chesnaught-mega",
+    "display": "布里卡隆（超级布里卡隆）",
+    "types": [
+      "grass",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10293,
+    "key": "delphox-mega",
+    "display": "妖火红狐（超级妖火红狐）",
+    "types": [
+      "fire",
+      "psychic"
+    ]
+  },
+  {
+    "id": 10294,
+    "key": "greninja-mega",
+    "display": "甲贺忍蛙（超级甲贺忍蛙）",
+    "types": [
+      "water",
+      "dark"
+    ]
+  },
+  {
+    "id": 10295,
+    "key": "pyroar-mega",
+    "display": "火炎狮（超级火炎狮）",
+    "types": [
+      "fire",
+      "normal"
+    ]
+  },
+  {
+    "id": 10296,
+    "key": "floette-mega",
+    "display": "花叶蒂（超级花叶蒂）",
+    "types": [
+      "fairy"
+    ]
+  },
+  {
+    "id": 10297,
+    "key": "malamar-mega",
+    "display": "乌贼王（超级乌贼王）",
+    "types": [
+      "dark",
+      "psychic"
+    ]
+  },
+  {
+    "id": 10298,
+    "key": "barbaracle-mega",
+    "display": "龟足巨铠（超级龟足巨铠）",
+    "types": [
+      "rock",
+      "fighting"
+    ]
+  },
+  {
+    "id": 10299,
+    "key": "dragalge-mega",
+    "display": "毒藻龙（超级毒藻龙）",
+    "types": [
+      "poison",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10300,
+    "key": "hawlucha-mega",
+    "display": "摔角鹰人（超级摔角鹰人）",
+    "types": [
+      "fighting",
+      "flying"
+    ]
+  },
+  {
+    "id": 10301,
+    "key": "zygarde-mega",
+    "display": "基格尔德（超级基格尔德）",
+    "types": [
+      "dragon",
+      "ground"
+    ]
+  },
+  {
+    "id": 10302,
+    "key": "drampa-mega",
+    "display": "老翁龙（超级老翁龙）",
+    "types": [
+      "normal",
+      "dragon"
+    ]
+  },
+  {
+    "id": 10303,
+    "key": "falinks-mega",
+    "display": "列阵兵（超级列阵兵）",
+    "types": [
+      "fighting"
+    ]
+  },
+  {
+    "id": 10304,
+    "key": "raichu-mega-x",
+    "display": "雷丘（超级雷丘Ｘ）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10305,
+    "key": "raichu-mega-y",
+    "display": "雷丘（超级雷丘Ｙ）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10306,
+    "key": "chimecho-mega",
+    "display": "风铃铃（超级风铃铃）",
+    "types": [
+      "psychic",
+      "steel"
+    ]
+  },
+  {
+    "id": 10307,
+    "key": "absol-mega-z",
+    "display": "阿勃梭鲁（超级阿勃梭鲁Ｚ）",
+    "types": [
+      "dark",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10308,
+    "key": "staraptor-mega",
+    "display": "姆克鹰（超级姆克鹰）",
+    "types": [
+      "fighting",
+      "flying"
+    ]
+  },
+  {
+    "id": 10309,
+    "key": "garchomp-mega-z",
+    "display": "烈咬陆鲨（超级烈咬陆鲨Ｚ）",
+    "types": [
+      "dragon"
+    ]
+  },
+  {
+    "id": 10310,
+    "key": "lucario-mega-z",
+    "display": "路卡利欧（超级路卡利欧Ｚ）",
+    "types": [
+      "fighting",
+      "steel"
+    ]
+  },
+  {
+    "id": 10311,
+    "key": "heatran-mega",
+    "display": "席多蓝恩（超级席多蓝恩）",
+    "types": [
+      "fire",
+      "steel"
+    ]
+  },
+  {
+    "id": 10312,
+    "key": "darkrai-mega",
+    "display": "达克莱伊（超级达克莱伊）",
+    "types": [
+      "dark"
+    ]
+  },
+  {
+    "id": 10313,
+    "key": "golurk-mega",
+    "display": "泥偶巨人（超级泥偶巨人）",
+    "types": [
+      "ground",
+      "ghost"
+    ]
+  },
+  {
+    "id": 10314,
+    "key": "meowstic-male-mega",
+    "display": "超能妙喵（超级超能妙喵）",
+    "types": [
+      "psychic"
+    ]
+  },
+  {
+    "id": 10315,
+    "key": "crabominable-mega",
+    "display": "好胜毛蟹（超级好胜毛蟹）",
+    "types": [
+      "fighting",
+      "ice"
+    ]
+  },
+  {
+    "id": 10316,
+    "key": "golisopod-mega",
+    "display": "具甲武者（超级具甲武者）",
+    "types": [
+      "bug",
+      "steel"
+    ]
+  },
+  {
+    "id": 10317,
+    "key": "magearna-mega",
+    "display": "玛机雅娜（超级玛机雅娜）",
+    "types": [
+      "steel",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10318,
+    "key": "magearna-original-mega",
+    "display": "玛机雅娜（超级玛机雅娜）",
+    "types": [
+      "steel",
+      "fairy"
+    ]
+  },
+  {
+    "id": 10319,
+    "key": "zeraora-mega",
+    "display": "捷拉奥拉（超级捷拉奥拉）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 10320,
+    "key": "scovillain-mega",
+    "display": "狠辣椒（超级狠辣椒）",
+    "types": [
+      "grass",
+      "fire"
+    ]
+  },
+  {
+    "id": 10321,
+    "key": "glimmora-mega",
+    "display": "晶光花（超级晶光花）",
+    "types": [
+      "rock",
+      "poison"
+    ]
+  },
+  {
+    "id": 10322,
+    "key": "tatsugiri-curly-mega",
+    "display": "米立龙（超级米立龙）",
+    "types": [
+      "dragon",
+      "water"
+    ]
+  },
+  {
+    "id": 10323,
+    "key": "tatsugiri-droopy-mega",
+    "display": "米立龙（超级米立龙）",
+    "types": [
+      "dragon",
+      "water"
+    ]
+  },
+  {
+    "id": 10324,
+    "key": "tatsugiri-stretchy-mega",
+    "display": "米立龙（超级米立龙）",
+    "types": [
+      "dragon",
+      "water"
+    ]
+  },
+  {
+    "id": 10325,
+    "key": "baxcalibur-mega",
+    "display": "戟脊龙（超级戟脊龙）",
+    "types": [
+      "dragon",
+      "ice"
+    ]
+  },
+  {
+    "id": 10326,
+    "key": "meowstic-female-mega",
+    "display": "超能妙喵（超级超能妙喵）",
+    "types": [
+      "psychic"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-fighting",
+    "display": "阿尔宙斯（格斗属性）",
+    "types": [
+      "fighting"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-flying",
+    "display": "阿尔宙斯（飞行属性）",
+    "types": [
+      "flying"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-poison",
+    "display": "阿尔宙斯（毒属性）",
+    "types": [
+      "poison"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-ground",
+    "display": "阿尔宙斯（地面属性）",
+    "types": [
+      "ground"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-rock",
+    "display": "阿尔宙斯（岩石属性）",
+    "types": [
+      "rock"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-bug",
+    "display": "阿尔宙斯（虫属性）",
+    "types": [
+      "bug"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-ghost",
+    "display": "阿尔宙斯（幽灵属性）",
+    "types": [
+      "ghost"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-steel",
+    "display": "阿尔宙斯（钢属性）",
+    "types": [
+      "steel"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-fire",
+    "display": "阿尔宙斯（火属性）",
+    "types": [
+      "fire"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-water",
+    "display": "阿尔宙斯（水属性）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-grass",
+    "display": "阿尔宙斯（草属性）",
+    "types": [
+      "grass"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-electric",
+    "display": "阿尔宙斯（电属性）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-psychic",
+    "display": "阿尔宙斯（超能力属性）",
+    "types": [
+      "psychic"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-ice",
+    "display": "阿尔宙斯（冰属性）",
+    "types": [
+      "ice"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-dragon",
+    "display": "阿尔宙斯（龙属性）",
+    "types": [
+      "dragon"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-dark",
+    "display": "阿尔宙斯（恶属性）",
+    "types": [
+      "dark"
+    ]
+  },
+  {
+    "id": 493,
+    "key": "arceus-fairy",
+    "display": "阿尔宙斯（妖精属性）",
+    "types": [
+      "fairy"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-fighting",
+    "display": "银伴战兽（格斗属性）",
+    "types": [
+      "fighting"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-flying",
+    "display": "银伴战兽（飞行属性）",
+    "types": [
+      "flying"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-poison",
+    "display": "银伴战兽（毒属性）",
+    "types": [
+      "poison"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-ground",
+    "display": "银伴战兽（地面属性）",
+    "types": [
+      "ground"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-rock",
+    "display": "银伴战兽（岩石属性）",
+    "types": [
+      "rock"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-bug",
+    "display": "银伴战兽（虫属性）",
+    "types": [
+      "bug"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-ghost",
+    "display": "银伴战兽（幽灵属性）",
+    "types": [
+      "ghost"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-steel",
+    "display": "银伴战兽（钢属性）",
+    "types": [
+      "steel"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-fire",
+    "display": "银伴战兽（火属性）",
+    "types": [
+      "fire"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-water",
+    "display": "银伴战兽（水属性）",
+    "types": [
+      "water"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-grass",
+    "display": "银伴战兽（草属性）",
+    "types": [
+      "grass"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-electric",
+    "display": "银伴战兽（电属性）",
+    "types": [
+      "electric"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-psychic",
+    "display": "银伴战兽（超能力属性）",
+    "types": [
+      "psychic"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-ice",
+    "display": "银伴战兽（冰属性）",
+    "types": [
+      "ice"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-dragon",
+    "display": "银伴战兽（龙属性）",
+    "types": [
+      "dragon"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-dark",
+    "display": "银伴战兽（恶属性）",
+    "types": [
+      "dark"
+    ]
+  },
+  {
+    "id": 773,
+    "key": "silvally-fairy",
+    "display": "银伴战兽（妖精属性）",
+    "types": [
+      "fairy"
+    ]
+  }
+]

@@ -119,7 +119,7 @@ for entry in entries:
  profiles[entry['key']]=selected
  report={'dex':entry['dex'],'name':entry['name'],'key':entry['key'],'basicSource':selected['source'],'types':selected['types'],'stats':selected['stats'],'abilityNames':[x['nameZh'] for x in selected.get('abilities',original['abilities'])],'typesChanged':selected['types']!=original['types'],'statsChanged':selected['stats']!=original['stats'],'previousStats':original['stats']}
  for mode in ['single','double']:
-  source=result.get(mode);champion=original['modes'].get(mode,{})
+  source=result.get(mode);champion={} if original.get('parentStats') else original['modes'].get(mode,{})
   for field in ['moves','items']:
    report[mode+'_'+field]={'source':source['label'] if source and source.get(field) else '宝可梦冠军' if champion.get(field) else '暂无可靠记录','count':len(source.get(field,[])) if source and source.get(field) else len(champion.get(field) or [])}
  audit.append(report)

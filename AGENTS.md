@@ -95,3 +95,5 @@ When any text-entry control loses focus, dismiss the simulated keyboard. If the 
 
 - Introduction data priority is Scarlet/Violet, then Sword/Shield, then Champions. Audit every national number 1-1025 and preserve exact forms. Apply mainline base types/stats/ability slots and mode-specific moves/items/ability/nature distributions; never use their usage as Champions rank. Show only compact version/format/date badges. If all three lack recommendations, leave them unavailable rather than fabricate builds.
 - Ordinary abilities use a green shield icon; hidden abilities use a purple moon/star icon. Every recommended move has a native details element, collapsed by default, with Chinese mechanism explanations.
+
+- Each form is a separate introduction entry, including regional forms, type-changing forms and verified additional forms. Never substitute a base species distribution or rank for a form flagged parentStats; keep unavailable form-specific data unavailable. The introduction catalogue currently has 1385 unique keys while national coverage remains 1025.

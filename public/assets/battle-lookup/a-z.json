@@ -1,0 +1,4 @@
+{
+"a:zenmode":{"descriptions":{"sv":"ＨＰ变为一半以下时， 样子会改变。","swsh":"ＨＰ变为一半以下时， 样子会改变。"},"pokemon":{"swsh":[["darmanitan","隐藏特性（梦特）"],["darmanitan-galar","隐藏特性（梦特）"],["darmanitan-galar-zen","隐藏特性（梦特）"],["darmanitan-zen","隐藏特性（梦特）"]]}},
+"a:zerotohero":{"descriptions":{"sv":"回到同行队伍后， 会变为全能形态。","champions":"回到同行队伍后，会变为全能形态。"},"pokemon":{"sv":[["palafin","普通特性"],["palafin-hero","普通特性"]],"champions":[["palafin","普通特性位"],["palafin-hero","战斗形态特性"]]}}
+}

@@ -5,6 +5,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 test("looks up a move with version-specific level and methods", async ({ page }) => {
   await page.goto("/pokemon-counter/");
   await page.getByRole("button", { name: /特型和技能介绍/ }).click();
+  await expect(page.getByRole("heading", { name: "招式是什么属性？" })).toHaveCount(0);
   const search = page.getByRole("textbox", { name: "搜索特性或招式" });
   await search.fill("shi wan fu te");
   await search.press("Enter");

@@ -15,7 +15,6 @@ type Details = {
 };
 type Lookup = {
   catalog: Entry[];
-  details: Record<string, Details>;
   pokemon: Record<string, [dex: number, name: string]>;
 };
 
@@ -32,13 +31,18 @@ export default function BattleLookup() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [entry, setEntry] = useState<Entry>();
+  const [detailFailed, setDetailFailed] = useState(false);
+  const [detailAttempt, setDetailAttempt] = useState(0);
+  const [bucketData, setBucketData] = useState<Record<string, Record<string, Details>>>({});
+  const bucket = entry?.id.slice(0, 3).replace(":", "-");
+  const cachedDetails = bucket ? bucketData[bucket] : undefined;
   const [game, setGame] = useState<Game>("sv");
   const [pokemonQuery, setPokemonQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${import.meta.env.BASE_URL}assets/battle-lookup.json`, { signal: controller.signal })
+    fetch(`${import.meta.env.BASE_URL}assets/battle-lookup/index.json`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Lookup data unavailable");
         return response.json() as Promise<Lookup>;
@@ -49,6 +53,23 @@ export default function BattleLookup() {
       });
     return () => controller.abort();
   }, [attempt]);
+
+  useEffect(() => {
+    if (!bucket || cachedDetails) return;
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}assets/battle-lookup/${bucket}.json`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Lookup details unavailable");
+        return response.json() as Promise<Record<string, Details>>;
+      })
+      .then((value) => {
+        if (!controller.signal.aborted) setBucketData((previous) => ({ ...previous, [bucket]: value }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setDetailFailed(true);
+      });
+    return () => controller.abort();
+  }, [bucket, cachedDetails, detailAttempt]);
 
   const searchable = useMemo(() => data?.catalog.map((item) => ({
     item,
@@ -68,7 +89,7 @@ export default function BattleLookup() {
       || a.item.name.localeCompare(b.item.name, "zh-Hans"));
   }, [kind, needle, searchable]);
 
-  const detail = entry && data?.details[entry.id];
+  const detail = entry && cachedDetails?.[entry.id];
   const rows = detail?.pokemon[game] ?? [];
   const pokemonNeedle = normalize(pokemonQuery);
   const filtered = rows.filter(([key]) => {
@@ -80,6 +101,8 @@ export default function BattleLookup() {
 
   function select(item: Entry) {
     setEntry(item);
+    setDetailFailed(false);
+    setDetailAttempt(0);
     setQuery(item.name);
     if (!item.games.includes(game)) {
       setGame(GAMES.find((version) => item.games.includes(version.id))!.id);
@@ -140,6 +163,15 @@ export default function BattleLookup() {
           </>
         )}
       </div>
+
+      {entry && !detail && (
+        <div className="battle-card" role="status">
+          {detailFailed ? <>详情加载失败。 <button type="button" onClick={() => {
+            setDetailFailed(false);
+            setDetailAttempt(detailAttempt + 1);
+          }}>重试</button></> : "正在加载详情…"}
+        </div>
+      )}
 
       {entry && detail && (
         <div className="battle-card">

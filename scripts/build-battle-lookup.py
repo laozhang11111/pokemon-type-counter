@@ -234,8 +234,17 @@ def build(api, pc):
                     by_game[game].append([key, " · ".join(ordered)])
             detail[identifier] = {"descriptions": text, "pokemon": by_game}
 
-    output = ROOT / "public/assets"
-    write(output / "battle-lookup.json", {"catalog": catalog, "details": detail, "pokemon": pokemon})
+    output = ROOT / "public/assets/battle-lookup"
+    output.mkdir(exist_ok=True)
+    write(output / "index.json", {"catalog": catalog, "pokemon": pokemon})
+    buckets = defaultdict(dict)
+    for identifier, value in detail.items():
+        buckets[identifier[:3].replace(":", "-")][identifier] = value
+    for bucket, contents in buckets.items():
+        # A line per entity makes updated records visible in Git diffs.
+        rows = [json.dumps(key) + ":" + json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+                for key, value in contents.items()]
+        (output / f"{bucket}.json").write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
     counts = Counter(game for entry in detail.values() for game in entry["pokemon"])
     print(f"{len(catalog)} entries, {len(pokemon)} Pokémon/forms, entries with Pokémon by game: {dict(counts)}")
     print(f"Champions roster records without a verified moveset: {', '.join(unverified) or 'none'}")

@@ -358,7 +358,7 @@ function PokemonTool() {
         <div hidden={perspective !== "guides"}><GuidesLanding /></div>
         <div hidden={perspective !== "locations"}>{visitedLocations && <SwordLocations onPokemon={(key) => { setProfileKey(key); setVisitedIntroduction(true); setPerspective("introduction"); window.scrollTo({ top: 0 }); }} />}</div>
         <div hidden={perspective !== "introduction"}>{visitedIntroduction && <PokemonIntroduction initialKey={profileKey} />}</div>
-        <div hidden={perspective === "introduction" || perspective === "locations" || perspective === "guides"}>
+        <div hidden={perspective !== "defense" && perspective !== "offense"}>
         {perspective === "defense" ? (
           <section className="search-section" aria-labelledby="search-title">
             <div className="section-heading">

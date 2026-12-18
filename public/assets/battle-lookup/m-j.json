@@ -1,0 +1,7 @@
+{
+"m:jumpkick":{"descriptions":{"swsh":"无法使用这个招式。 虽然忘记之后就再也想不起来了， 但还是建议忘记这个招式。"},"pokemon":{}},
+"m:judgment":{"descriptions":{"sv":"向对手放出无数的光弹。 属性会根据自己 携带的石板不同而改变。","swsh":"向对手放出无数的光弹。 属性会根据自己 携带的石板不同而改变。"},"pokemon":{"sv":[["arceus","Lv. 100"],["arceus-bug","Lv. 100"],["arceus-dark","Lv. 100"],["arceus-dragon","Lv. 100"],["arceus-electric","Lv. 100"],["arceus-fairy","Lv. 100"],["arceus-fighting","Lv. 100"],["arceus-fire","Lv. 100"],["arceus-flying","Lv. 100"],["arceus-ghost","Lv. 100"],["arceus-grass","Lv. 100"],["arceus-ground","Lv. 100"],["arceus-ice","Lv. 100"],["arceus-poison","Lv. 100"],["arceus-psychic","Lv. 100"],["arceus-rock","Lv. 100"],["arceus-steel","Lv. 100"],["arceus-water","Lv. 100"]]}},
+"m:jawlock":{"descriptions":{"sv":"使双方直到一方昏厥为止 无法替换宝可梦。 其中一方退场则可以解除效果。","swsh":"使双方直到一方濒死为止 无法替换宝可梦。 其中一方退场则可以解除效果。","champions":"会让对手和自己陷入紧咬不放状态。"},"pokemon":{"sv":[["chewtle","Lv. 35"],["drednaw","Lv. 39"],["maschiff","Lv. 43"],["mabosstiff","Lv. 48"],["roaringmoon","回忆招式"]],"swsh":[["chewtle","Lv. 35"],["drednaw","Lv. 39"],["drednaw-gmax","Lv. 39"]],"champions":[["mabosstiff","对战训练"]]}},
+"m:junglehealing":{"descriptions":{"sv":"与丛林融为一体， 回复自己和场上同伴的ＨＰ和状态。","swsh":"与丛林融为一体， 回复自己和场上同伴的ＨＰ和状态。"},"pokemon":{"sv":[["zarude","Lv. 90"],["zarude-dada","Lv. 90"]],"swsh":[["zarude","Lv. 90"],["zarude-dada","Lv. 90"]]}},
+"m:jetpunch":{"descriptions":{"sv":"将激流覆盖于拳头， 以肉眼无法辨识的速度打出拳击。 必定能够先制攻击。","champions":"No additional effect."},"pokemon":{"sv":[["palafin","Lv. 1"],["palafin-hero","Lv. 1"]],"champions":[["palafin","对战训练"],["palafin-hero","对战训练"]]}}
+}

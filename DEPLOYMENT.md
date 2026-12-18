@@ -71,4 +71,4 @@ npm run test:sites
 
 ## 特型和技能介绍
 
-第六个标签页可用 `/pokemon-counter/?tab=battle` 直达。查询数据由 `dist/client/assets/battle-lookup.json` 提供，打开该标签页时加载。发布验收检查朱紫、剑盾和宝冠军的招式学习方式，以及特性反查。运行 `npx playwright test tests/battle-lookup.spec.ts` 可重复这两项检查。
+第六个标签页可用 `/pokemon-counter/?tab=battle` 直达。查询数据由 `dist/client/assets/battle-lookup/` 提供，打开标签页时加载索引，选择条目后加载详情。发布验收检查朱紫、剑盾和宝冠军的招式学习方式，以及特性反查。运行 `npx playwright test tests/battle-lookup.spec.ts` 可重复这两项检查。

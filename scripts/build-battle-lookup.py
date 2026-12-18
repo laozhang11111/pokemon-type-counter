@@ -6,6 +6,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from battle_mechanics import ability_facts, compact, move_facts
+
 POKEAPI_REV = "b5b860c21d16c158c53cf5a26bc576fac17ea1e9"
 POKEPC_VERSION = "8.4.1"
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,9 +49,18 @@ def pokemon_id(species):
     return species.get("refs", {}).get("pkApiId")
 
 
-def build(api, pc):
+def build(api, pc, dex):
     champions = pc / "mods/champions"
     roster = read(champions / "roster.json")
+    dex_moves = {
+        game: {row["id"]: row for row in read_dex["moves"] if row.get("exists")}
+        for game, read_dex in (("swsh", dex["8"]), ("sv", dex["9"]))
+    }
+    ability_details = {
+        re.sub(r"[^a-z0-9]", "", name.lower()): text
+        for name, text in read(ROOT / "scripts/introduction/ability-details-zh.json").items()
+    }
+    champ_move_mods = {row["id"]: row for row in read(champions / "moves.json")}
     records = {path.stem: read(path) for path in sorted((pc / "pokemon").glob("*.json"))}
     pokemon_text = read(pc / "i18n/chs/pokemon.json")
     pokemon_en = read(pc / "i18n/eng/pokemon.json")
@@ -153,7 +164,7 @@ def build(api, pc):
         path = champions / "pokemon" / f"{key}.json"
         champ_records[key] = overrides(records[key], read(path)) if path.exists() else records[key]
     champ_moves = set(roster["moves"])
-    unusable = {row["id"] for row in read(champions / "moves.json") if row.get("usable") is False}
+    unusable = {key for key, mod in champ_move_mods.items() if mod.get("usable") is False}
     champ_abilities = set(roster["abilities"])
     unverified = []
 
@@ -212,7 +223,7 @@ def build(api, pc):
                 ):
                     description = None
                 if description:
-                    text[game] = " ".join(description.split())
+                    text[game] = compact(" ".join(description.split()))
             if not games and not text:
                 continue
             identifier = ("m:" if kind == "moves" else "a:") + entry
@@ -232,7 +243,27 @@ def build(api, pc):
                         pokemon[key] = [species["dexNum"], name]
                     ordered = sorted(labels, key=lambda label: (0, int(label[4:])) if label.startswith("Lv. ") else (1, label))
                     by_game[game].append([key, " · ".join(ordered)])
-            detail[identifier] = {"descriptions": text, "pokemon": by_game}
+            facts = {}
+            for game in games:
+                if kind == "abilities":
+                    facts[game] = ability_facts(entry, game, ability_details.get(entry))
+                else:
+                    move = dex_moves.get(game, dex_moves["sv"]).get(entry, {})
+                    if game == "champions":
+                        battle_record = overrides(record, champ_move_mods.get(entry, {}))
+                        flags = set(battle_record.get("classification", []))
+                        flags |= {flag for source, flag in (("sound_based", "sound"), ("ball_bomb", "bullet"))
+                                  if source in flags}
+                    else:
+                        battle_record = {
+                            "type": move.get("type", "").lower(),
+                            "category": move.get("category", "").lower(),
+                            "power": move.get("basePower"), "accuracy": move.get("accuracy"),
+                            "pp": move.get("pp"), "priority": move.get("priority"),
+                        }
+                        flags = set(move.get("flags", {}))
+                    facts[game] = move_facts(entry, game, battle_record, move, flags, roster)
+            detail[identifier] = {"descriptions": text, "facts": facts, "pokemon": by_game}
 
     output = ROOT / "public/assets/battle-lookup"
     output.mkdir(exist_ok=True)
@@ -254,5 +285,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pokeapi_csv", type=Path, help=f"PokeAPI data/v2/csv at {POKEAPI_REV}")
     parser.add_argument("pokepc_data", type=Path, help=f"Data directory of @pokepc/dataset@{POKEPC_VERSION}")
+    parser.add_argument("dex_json", type=Path, help="Versioned moves exported by scripts/introduction/export-pvp-dex.mjs")
     args = parser.parse_args()
-    build(args.pokeapi_csv, args.pokepc_data)
+    build(args.pokeapi_csv, args.pokepc_data, read(args.dex_json))

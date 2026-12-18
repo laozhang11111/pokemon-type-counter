@@ -11,6 +11,7 @@ type Game = typeof GAMES[number]["id"];
 type Entry = { id: string; name: string; en: string; games: Game[] };
 type Details = {
   descriptions: Partial<Record<Game, string>>;
+  facts?: Partial<Record<Game, Record<string, string>>>;
   pokemon: Partial<Record<Game, [key: string, method: string][]>>;
 };
 type Lookup = {
@@ -22,6 +23,54 @@ const PAGE_SIZE = 24;
 
 function normalize(value: string) {
   return value.normalize("NFKC").toLowerCase().replace(/[\s_\-·'’]+/g, "");
+}
+
+function BattleMechanics({ detail, game }: { detail: Details; game: Game }) {
+  const labels = new Map<string, Map<string, string[]>>();
+  const coveredGames = GAMES.filter(({ id }) => detail.facts?.[id]);
+  for (const { id, name } of coveredGames) {
+    for (const [label, value] of Object.entries(detail.facts?.[id] ?? {})) {
+      const groups = labels.get(label) ?? new Map<string, string[]>();
+      groups.set(value, [...(groups.get(value) ?? []), name]);
+      labels.set(label, groups);
+    }
+  }
+  const same = [...labels].filter(([, values]) => values.size === 1);
+  const different = [...labels].filter(([, values]) => values.size > 1);
+  const description = detail.descriptions[game];
+  const hasEffect = detail.facts?.[game]?.["生效方式"];
+  return (
+    <div className="battle-mechanics">
+      {same.length > 0 && (
+        <dl className="battle-facts" aria-label="已核实的对战机制">
+          {same.map(([label, groups]) => {
+            const [[value, names]] = [...groups];
+            return <div key={label}>
+              <dt>{label}{names.length < GAMES.length && <small>{names.join("／")}</small>}</dt>
+              <dd>{value}</dd>
+            </div>;
+          })}
+        </dl>
+      )}
+      {different.length > 0 && (
+        <section className="battle-differences" aria-label="版本差异">
+          <h4>版本差异</h4>
+          <dl className="battle-facts">
+            {different.map(([label, groups]) => <div key={label}>
+              <dt>{label}</dt>
+              {[...groups].map(([value, names]) => <dd key={value}>
+                <strong>{names.join("／")}</strong> {value}
+              </dd>)}
+            </div>)}
+          </dl>
+        </section>
+      )}
+      {description && (hasEffect
+        ? <details className="battle-original"><summary>游戏内说明</summary><p>{description}</p></details>
+        : <p className="battle-description">{description}</p>)}
+      {!description && !labels.size && <p className="battle-description">这个版本暂无效果说明。</p>}
+    </div>
+  );
 }
 
 export default function BattleLookup() {
@@ -184,7 +233,7 @@ export default function BattleLookup() {
               }}>{version.name}</button>
             ))}
           </div>
-          <p className="battle-description">{detail.descriptions[game] ?? "这个版本暂无效果说明。"}</p>
+          <BattleMechanics key={game} detail={detail} game={game} />
           <h4>{entry.id.startsWith("m:") ? "可学会的宝可梦" : "拥有该特性的宝可梦"} · {rows.length}</h4>
           {rows.length ? (
             <>

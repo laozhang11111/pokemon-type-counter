@@ -36,3 +36,38 @@ test("shows hidden abilities and descriptions for the selected game", async ({ p
   await page.getByRole("button", { name: "宝冠军", exact: true }).click();
   await expect(page.getByText("这个版本暂无符合条件的宝可梦记录。")).toBeVisible();
 });
+
+test("shows shared mechanics once and compares verified version differences", async ({ page }) => {
+  await page.goto("/pokemon-counter/?tab=battle");
+  const search = page.getByRole("textbox", { name: "搜索特性或招式" });
+  await search.fill("威吓");
+  await search.press("Enter");
+  await expect(page.getByText(/攻击降低 1 级/)).toHaveCount(1);
+  const differences = page.getByRole("region", { name: "版本差异" });
+  await expect(differences).toContainText("双打结算");
+  await expect(differences).not.toContainText("攻击降低 1 级");
+  await expect(page.getByText(/精神力、迟钝、我行我素、胆量/)).toBeVisible();
+
+  await search.fill("岩崩");
+  await search.press("Enter");
+  await expect(page.getByText("基础威力", { exact: true })).toBeVisible();
+  await expect(page.getByText("75", { exact: true })).toBeVisible();
+  await expect(differences).toContainText("95%");
+  await expect(differences).toContainText("有 30% 的概率使目标畏缩");
+  await expect(differences).toContainText("有 20% 的概率使每个命中的目标畏缩");
+
+  await search.fill("地球上投");
+  await search.press("Enter");
+  await expect(differences).toContainText("数值等于使用者的等级");
+  await expect(differences).toContainText("固定扣除目标 50 HP");
+  await expect(page.getByText("幽灵属性。", { exact: true })).toBeVisible();
+});
+
+test("does not add a version difference section for identical mechanics", async ({ page }) => {
+  await page.goto("/pokemon-counter/?tab=battle");
+  const search = page.getByRole("textbox", { name: "搜索特性或招式" });
+  await search.fill("剑舞");
+  await search.press("Enter");
+  await expect(page.getByText("使自己的攻击提高 2 级。", { exact: true })).toHaveCount(1);
+  await expect(page.getByRole("region", { name: "版本差异" })).toHaveCount(0);
+});

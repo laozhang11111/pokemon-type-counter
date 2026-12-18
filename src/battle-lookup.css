@@ -119,3 +119,58 @@
 .battle-results th:first-child {
   width: 43%;
 }
+
+.battle-mechanics {
+  margin: 16px 0 22px;
+}
+
+.battle-facts {
+  display: grid;
+  gap: 8px 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 0;
+}
+
+.battle-facts > div {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f6f5f1;
+  overflow-wrap: anywhere;
+}
+
+.battle-facts dt {
+  color: #625f58;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.battle-facts dt small {
+  margin-left: 8px;
+}
+
+.battle-facts dd {
+  margin: 4px 0 0;
+  line-height: 1.6;
+}
+
+.battle-facts dd strong {
+  color: #2c5944;
+}
+
+.battle-differences {
+  margin-top: 16px;
+}
+
+.battle-differences .battle-facts {
+  grid-template-columns: 1fr;
+}
+
+.battle-original {
+  margin-top: 12px;
+  color: #625f58;
+  font-size: 14px;
+}
+
+.battle-original summary {
+  cursor: pointer;
+}

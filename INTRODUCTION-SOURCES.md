@@ -73,4 +73,10 @@ Smogon 2025-01 各格式原始地址和 SHA256 在 `scripts/introduction/pvp-man
 - 朱紫和剑盾的招式习得、等级、学习器编号、分世代特性位和游戏说明来自 [PokeAPI CSV](https://github.com/PokeAPI/pokeapi/tree/b5b860c21d16c158c53cf5a26bc576fac17ea1e9/data/v2/csv)，对应版本组 25、20（含扩展内容）。宝可梦范围按 PokéPC 的该版本可用资料筛选，包含可传入的宝可梦。
 - 宝冠军以 [PokéPC Dataset 8.4.1](https://github.com/pokepc/dataset) 的 roster、招式表、特性位覆盖及简中效果为主，缺直接招式表时按 PokeAPI 版本组 32 的确切形态、或超级进化及外观形态的对应本体查训练招式。属于游戏资料快照，随赛季变化。超级米立龙的下垂和伸展形态缺可核实的独立训练表，暂不补值。
 - 苍响和藏玛然特的战斗替换招式依据 [巨兽斩](https://bulbapedia.bulbagarden.net/wiki/Behemoth_Blade_(move)) 和 [巨兽弹](https://bulbapedia.bulbagarden.net/wiki/Behemoth_Bash_(move)) 补充。招式反查以直接习得及已记录的形态替换为主，未展开写生、模仿或挥指等通用机制。
-- 更新方式：准备上述 PokeAPI 提交的 `data/v2/csv` 和 `npm pack @pokepc/dataset@8.4.1` 解压所得的 `package/data`，执行 `python3 scripts/build-battle-lookup.py <CSV目录> <PokéPC data目录>`。生成的 `public/assets/battle-lookup/` 随站点发布。PokéPC 的 MIT 许可见 [数据许可](public/assets/battle-lookup-license.txt)。
+- 更新方式：准备上述 PokeAPI 提交的 `data/v2/csv` 和 `npm pack @pokepc/dataset@8.4.1` 解压所得的 `package/data`，执行 `python3 scripts/build-battle-lookup.py <CSV目录> <PokéPC data目录> <dex.json>`。生成的 `public/assets/battle-lookup/` 随站点发布。PokéPC 的 MIT 许可见 [数据许可](public/assets/battle-lookup-license.txt)。
+
+### 对战机制与版本差异
+
+- 朱紫和剑盾的威力、命中率、优先度、PP、能力等级变化与追加效果来自 `@pkmn/dex@0.11.0` 的第九与第八世代招式数据。执行 `node scripts/introduction/export-pvp-dex.mjs <含该依赖的目录> <dex.json>`，把 `dex.json` 作为反查生成器的第三个参数。
+- 宝冠军的招式参数使用 PokéPC 的版本覆盖。差异说明另对照 [宝冠军对战改动](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Champions#Changes_from_Scarlet_and_Violet_and_Generation_VIII)、[宝冠军异常状态](https://www.serebii.net/pokemonchampions/statusconditions.shtml)、[宝冠军可用招式](https://www.serebii.net/pokemonchampions/moves.shtml) 和 [朱紫特性改动](https://www.serebii.net/scarletviolet/updatedabilities.shtml)。同一机制的游戏内说明措辞不同，页面仍只对照已核实的数值和规则变化。
+- 基础威力为招式参数，实际掉血受宝可梦能力、属性相克和对战条件影响。固定伤害和部分特殊伤害公式单独说明。免疫列覆盖常见属性、特性和道具；特殊局面仍需结合场地、招式和双方特性判断。

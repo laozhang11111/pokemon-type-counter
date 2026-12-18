@@ -170,14 +170,14 @@ export default function BattleLookup() {
         }}>
           <label>
             搜索特性或招式
-            <input value={query} placeholder="例如：静电、十万伏特" autoComplete="off" onChange={(event) => {
+            <input value={query} disabled={!data} placeholder="例如：静电、十万伏特" autoComplete="off" onChange={(event) => {
               setQuery(event.target.value);
               setEntry(undefined);
             }} />
           </label>
           <label>
             类别
-            <select value={kind} onChange={(event) => {
+            <select value={kind} disabled={!data} onChange={(event) => {
               setKind(event.target.value);
               setEntry(undefined);
               setQuery("");

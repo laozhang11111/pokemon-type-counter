@@ -67,3 +67,10 @@ Smogon 2025-01 各格式原始地址和 SHA256 在 `scripts/introduction/pvp-man
 新增191个可核验条目（含洗翠/帕底亚形态、超极巨化、三只家庭一家鼠、阿尔宙斯/银伴战兽不同属性等），全国编号仍为1025种，总目录1385个独立键。来源为缓存PokeAPI的独立Pokemon ID以及有明确属性差异的形态；名称由pokemon_form_names中文名称补充。新条目与旧条目各自保存属性、能力、配招和获取记录。超级形态原先标记parentStats的本体汇总配置不再进入推荐及排名显示。
 
 复现：读取 `scripts/introduction/catalogue-extra.json`，运行 `scripts/build-introduction-data.py` 时增加 `--extra` 与临时 `--output`，再用 `scripts/build-extra-form-records.py --sources DEX_SOURCE_CACHE --generated TEMP_OUTPUT` 合并新增条目，并重新导出分世代Dex及生成PVP校验资料。新增条目的种族值以精确PokeAPI Pokemon ID读取，避免原始投影形态重名错配。
+
+## 特性和招式反查
+
+- 朱紫和剑盾的招式习得、等级、学习器编号、分世代特性位和游戏说明来自 [PokeAPI CSV](https://github.com/PokeAPI/pokeapi/tree/b5b860c21d16c158c53cf5a26bc576fac17ea1e9/data/v2/csv)，对应版本组 25、20（含扩展内容）。宝可梦范围按 PokéPC 的该版本可用资料筛选，包含可传入的宝可梦。
+- 宝冠军以 [PokéPC Dataset 8.4.1](https://github.com/pokepc/dataset) 的 roster、招式表、特性位覆盖及简中效果为主，缺直接招式表时按 PokeAPI 版本组 32 的确切形态、或超级进化及外观形态的对应本体查训练招式。属于游戏资料快照，随赛季变化。超级米立龙的下垂和伸展形态缺可核实的独立训练表，暂不补值。
+- 苍响和藏玛然特的战斗替换招式依据 [巨兽斩](https://bulbapedia.bulbagarden.net/wiki/Behemoth_Blade_(move)) 和 [巨兽弹](https://bulbapedia.bulbagarden.net/wiki/Behemoth_Bash_(move)) 补充。招式反查以直接习得及已记录的形态替换为主，未展开写生、模仿或挥指等通用机制。
+- 更新方式：准备上述 PokeAPI 提交的 `data/v2/csv` 和 `npm pack @pokepc/dataset@8.4.1` 解压所得的 `package/data`，执行 `python3 scripts/build-battle-lookup.py <CSV目录> <PokéPC data目录>`。生成的 `public/assets/battle-lookup.json` 随站点发布。PokéPC 的 MIT 许可见 [数据许可](public/assets/battle-lookup-license.txt)。

@@ -1,0 +1,121 @@
+.battle-lookup {
+  display: grid;
+  gap: 16px;
+}
+
+.battle-card {
+  min-width: 0;
+  padding: clamp(14px, 4vw, 24px);
+  border: 1px solid #d7d5ce;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.battle-card h2,
+.battle-card h3,
+.battle-card h4 {
+  margin: 0 0 12px;
+}
+
+.battle-card h3 small,
+.battle-results small,
+.battle-note,
+.battle-matches span {
+  color: #625f58;
+}
+
+.battle-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.battle-card label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.battle-card input,
+.battle-card select,
+.battle-card button {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d7d5ce;
+  border-radius: 8px;
+  background: #faf9f6;
+  color: #292824;
+  font: inherit;
+}
+
+.battle-card input {
+  width: 100%;
+  font-size: 16px;
+}
+
+.battle-card button {
+  cursor: pointer;
+}
+
+.battle-suggestions,
+.battle-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.battle-suggestions,
+.battle-matches,
+.battle-more {
+  margin-top: 12px;
+}
+
+.battle-versions button[aria-pressed="true"] {
+  border-color: #2c5944;
+  background: #2c5944;
+  color: white;
+}
+
+.battle-matches {
+  max-height: 280px;
+  overflow: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.battle-matches button {
+  width: 100%;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.battle-description {
+  margin: 14px 0 20px;
+  line-height: 1.6;
+}
+
+.battle-note {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.battle-results {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.battle-results th,
+.battle-results td {
+  padding: 9px 5px;
+  border-bottom: 1px solid #e6e3db;
+  overflow-wrap: anywhere;
+}
+
+.battle-results th:first-child {
+  width: 43%;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { pinyin } from "pinyin-pro";
 import PokemonIntroduction from "./PokemonIntroduction";
+import BattleLookup from "./BattleLookup";
 import SwordLocations from "./SwordLocations";
 import { GuidesLanding, RestrictedSparringGuide } from "./Guides";
 
@@ -39,7 +40,7 @@ type EffectRow = {
 };
 
 type SelectionSource = "search" | "type" | null;
-type Perspective = "defense" | "offense" | "introduction" | "locations" | "guides";
+type Perspective = "defense" | "offense" | "introduction" | "locations" | "guides" | "battle";
 
 const TYPES: Array<{ key: TypeKey; label: string }> = [
   { key: "normal", label: "普通" },
@@ -198,7 +199,11 @@ export default function Prototype() {
     ? <RestrictedSparringGuide /> : <PokemonTool />;
 }
 function PokemonTool() {
-  const [perspective, setPerspective] = useState<Perspective>(() => new URLSearchParams(window.location.search).get("tab") === "guides" ? "guides" : "defense");
+  const [perspective, setPerspective] = useState<Perspective>(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    return tab === "guides" || tab === "battle" ? tab : "defense";
+  });
+  const [visitedBattle, setVisitedBattle] = useState(perspective === "battle");
   const [profileKey, setProfileKey] = useState("charizard");
   const [visitedIntroduction, setVisitedIntroduction] = useState(false);
   const [visitedLocations, setVisitedLocations] = useState(false);
@@ -346,8 +351,10 @@ function PokemonTool() {
           <button type="button" className={perspective === "introduction" ? "is-active" : ""} aria-pressed={perspective === "introduction"} onClick={() => { setVisitedIntroduction(true); setPerspective("introduction"); }}><strong>宝可梦介绍</strong><span>图鉴、获取与对战配置</span></button>
           <button type="button" className={perspective === "locations" ? "is-active" : ""} aria-pressed={perspective === "locations"} onClick={() => { setVisitedLocations(true); setPerspective("locations"); }}><strong>按剑版地点查</strong><span>天气、概率与捕捉地点</span></button>
           <button type="button" className={perspective === "guides" ? "is-active" : ""} aria-pressed={perspective === "guides"} onClick={() => setPerspective("guides")}><strong>攻略</strong><span>通关队伍与对战指南</span></button>
+          <button type="button" className={perspective === "battle" ? "is-active" : ""} aria-pressed={perspective === "battle"} onClick={() => { setVisitedBattle(true); setPerspective("battle"); }}><strong>特型和技能介绍</strong><span>查特性、招式与学习等级</span></button>
         </section>
 
+        <div hidden={perspective !== "battle"}>{visitedBattle && <BattleLookup />}</div>
         <div hidden={perspective !== "guides"}><GuidesLanding /></div>
         <div hidden={perspective !== "locations"}>{visitedLocations && <SwordLocations onPokemon={(key) => { setProfileKey(key); setVisitedIntroduction(true); setPerspective("introduction"); window.scrollTo({ top: 0 }); }} />}</div>
         <div hidden={perspective !== "introduction"}>{visitedIntroduction && <PokemonIntroduction initialKey={profileKey} />}</div>

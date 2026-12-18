@@ -68,3 +68,7 @@ npm run test:sites
 ## 攻略tab与制约比试
 
 第五tab“攻略”包含剑盾「制约比试」链接，独立SPA页面 `/pokemon-counter/guides/restricted-sparring/`，返回链接到`?tab=guides`。发布验收包含该深链接的直接打开/刷新、18个属性表、54个队伍位置、216个招式条目、移动端锚点及原查询状态保持。规则与配置验证说明位于`scripts/guides/RESTRICTED-SPARRING.md`。
+
+## 特型和技能介绍
+
+第六个标签页可用 `/pokemon-counter/?tab=battle` 直达。查询数据由 `dist/client/assets/battle-lookup.json` 提供，打开该标签页时加载。发布验收检查朱紫、剑盾和宝冠军的招式学习方式，以及特性反查。运行 `npx playwright test tests/battle-lookup.spec.ts` 可重复这两项检查。
